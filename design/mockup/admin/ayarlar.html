@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ayarlar — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+.sec{scroll-margin-top:90px}
+.sec>h3{font-family:var(--head);font-size:22px;text-transform:uppercase;margin:6px 0 10px;display:flex;align-items:center;gap:10px}
+.sec>h3 svg{width:20px;height:20px;color:var(--cyan)}
+.sec+.sec{margin-top:26px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:10px;color:var(--muted);font-weight:600;font-size:13.5px}
+.toc a svg{width:17px;height:17px}
+.toc a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.toc a.on{color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 3px 0 0 var(--magenta)}
+.bigsw{display:flex;align-items:center;gap:16px;padding:16px;border-radius:14px;border:1.5px solid rgba(69,212,106,.35);background:rgba(69,212,106,.06)}
+.bigsw.off{border-color:rgba(240,68,82,.4);background:rgba(240,68,82,.06)}
+.bigsw .tx{flex:1}
+.bigsw b{display:block;font-size:15px}
+.bigsw small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.brst{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.brst a{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05)}
+.brst a i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.brst a i.off{background:var(--red)}
+.brst a:hover{background:rgba(255,255,255,.1)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.unit{position:relative}
+.unit .in{padding-right:64px}
+.unit span{position:absolute;right:12px;top:12px;color:var(--muted);font-size:13px;font-weight:600}
+.vid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:center}
+.vid .pv{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000 center/cover;border:1px solid var(--line)}
+.vid .pv video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .pv i{position:absolute;left:8px;top:8px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;color:#170B2E;background:var(--yellow)}
+.vid .tx{font-size:12.5px;color:var(--muted)}
+.vid .tx b{color:#fff;display:block;font-size:13.5px;margin-bottom:4px}
+.vid .tx .btns{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.heroprev{position:relative;border-radius:14px;overflow:hidden;min-height:170px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(20,10,41,.1),rgba(20,10,41,.92)),url(../_img/hero/hero-sample-poster.webp) center/cover;border:1px solid var(--line);margin-top:12px}
+.heroprev h2{font-family:var(--head);font-size:34px;text-transform:uppercase;line-height:.95}
+.heroprev h2 em{font-style:normal;color:var(--yellow)}
+.heroprev p{color:#E6DDF5;font-size:12.5px;margin-top:8px;max-width:420px}
+.soc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 12px;align-items:center}
+.soc label{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.soc label svg{width:17px;height:17px;color:var(--muted)}
+.cnt{margin-left:8px;font-size:11.5px;color:var(--faint);font-weight:700;letter-spacing:0;text-transform:none}
+.cnt.over{color:#FF9AA2}
+.serp{padding:14px;border-radius:12px;background:#fff;color:#202124;margin-top:12px;font-family:Arial,sans-serif}
+.serp small{display:block;color:#4d5156;font-size:12px}
+.serp b{display:block;color:#1a0dab;font-size:18px;font-weight:400;margin:4px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.serp p{font-size:13px;color:#4d5156;line-height:1.45}
+.ruprog{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ruprog div{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.ruprog .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.ruprog .bar i{display:block;height:100%;background:var(--yellow);border-radius:4px}
+.ruprog small{color:var(--muted);text-align:right;font-weight:700}
+.last{font-size:12.5px;color:var(--muted)}
+.last b{color:#fff}
+@media (max-width:1100px){.eside .tocbox{display:none}}
+@media (max-width:700px){.g3{grid-template-columns:1fr}.vid{grid-template-columns:1fr}.soc{grid-template-columns:1fr;gap:4px}.soc label{margin-top:8px}.ruprog div{grid-template-columns:96px 1fr 52px}}
+</style>
+</head>
+<body class="adm" data-page="ayarlar">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topEdit" hidden></div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+<script src="../branches-data.js"></script>
+<script src="../menu-data.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var I=ICON, ev=document.getElementById("editView");
+  var S={
+    globalOpen:true, closedAz:"Rezervasiya müvəqqəti qəbul edilmir. Yer üçün filiala zəng edin.", closedRu:"",
+    maxPeople:20, daysAhead:14, minLead:30, thanksAz:"İstəyiniz qəbul edildi! Filial tezliklə sizinlə əlaqə saxlayacaq.", thanksRu:"",
+    heroAz:"Oyna. İzlə.\n*Dadını çıxar.*", heroRu:"", leadAz:"PlayStation, rahat VIP otaqlar, böyük ekranda canlı futbol və dadlı mətbəx — Bakının 3 nöqtəsində.", leadRu:"",
+    floatAz:"Bu gün oynamağa gəlirsən?", floatRu:"", video:"../_img/hero/hero-sample.mp4", videoSample:true,
+    ig:"https://instagram.com/dortmundgamecenter", tt:"", fb:"", yt:"", callBranch:"bakixanov", email:"",
+    titleAz:"Dortmund Game Center & Lounge — PlayStation klub, Bakı", titleRu:"",
+    descAz:"PlayStation 3/4, VIP otaqlar, böyük ekranda canlı futbol və mətbəx. Əhmədli, Xalqlar dostluğu, Bakıxanov. Onlayn rezervasiya.", descRu:"",
+    ogImg:"../_img/art/zal.svg", ruOn:true
+  };
+  var SECS=[["rezervasiya","cal","Rezervasiya"],["ana","home","Ana səhifə"],["elaqe","phone","Əlaqə və sosial"],["seo","globe","Google və paylaşım"],["dil","layers","Dillər"]];
+  var nItems=0; MENU.forEach(function(c){nItems+=c.items.length;});
+
+  function unit(id,v,u,lbl){return '<div class="fl"><label class="lbl" for="'+id+'">'+lbl+'</label><div class="unit"><input class="in" id="'+id+'" inputmode="numeric" value="'+v+'"><span>'+u+'</span></div></div>';}
+  function counted(id,label,az,ru,max,multi,ph){ return langBlock(id,label+' <span class="cnt" data-cnt="'+id+'" data-max="'+max+'"></span>',az,ru,multi,ph); }
+  function render(){
+    var main=
+      '<section class="sec" id="rezervasiya"><h3>'+I.cal+'Rezervasiya</h3>'+
+        '<div class="fgrp"><div class="bigsw'+(S.globalOpen?'':' off')+'" id="gBox" data-nodirty><div class="tx"><b>Ümumi açar — saytdan rezervasiya</b><small id="gTx"></small></div>'+
+          '<button type="button" class="sw" role="switch" id="gSw" aria-checked="'+S.globalOpen+'" aria-label="Ümumi rezervasiya açarı"></button></div>'+
+          '<div class="brst">'+BRANCHES.map(function(b){return '<a href="filiallar.html?filial='+b.slug+'"><i class="'+(b.reservationOpen?'':'off')+'"></i>'+esc(b.name)+': '+(b.reservationOpen?'açıq':'bağlı')+'</a>'}).join("")+'</div>'+
+          '<p class="hint">Açar dərhal işləyir. Bağlananda bütün filiallarda forma bağlanır; açılanda filiallar əvvəlki vəziyyətinə qayıdır. Filial açarları — Filiallar və Rezervasiyalar ekranında.</p></div>'+
+        '<div class="fgrp"><h4>'+I.note+'Mətnlər</h4>'+langBlock("sCl","Forma bağlı olanda",S.closedAz,S.closedRu,true,"Müştəriyə göstərilən izah")+
+          langBlock("sTh","Göndərildikdən sonra",S.thanksAz,S.thanksRu,true,"Təsdiq ekranındakı mətn")+'</div>'+
+        '<div class="fgrp"><h4>'+I.gear+'Forma qaydaları</h4><div class="g3">'+unit("sMax",S.maxPeople,"nəfər","Ən çox nəfər")+unit("sDays",S.daysAhead,"gün","Neçə gün qabağa")+unit("sLead",S.minLead,"dəq","Ən az qabaqcadan")+'</div>'+
+          '<p class="hint" style="margin-top:0">Məs. “30 dəq” — saat 18:00-da ən tezi 18:30-a yer ayırmaq olar. Daha böyük qrup üçün formada “filiala zəng et” yazılır.</p></div></section>'+
+      '<section class="sec" id="ana"><h3>'+I.home+'Ana səhifə</h3>'+
+        '<div class="fgrp"><h4>'+I.edit+'Başlıq və mətn</h4>'+langBlock("sH","Böyük başlıq *",S.heroAz,S.heroRu,true,"Oyna. İzlə. Dadını çıxar.")+
+          '<p class="hint" style="margin:-6px 0 12px">Yeni sətir = Enter. Sarı rəngli hissəni *ulduz* içinə al: <b>*Dadını çıxar.*</b></p>'+
+          langBlock("sLd","Başlığın altındakı mətn",S.leadAz,S.leadRu,true,"1–2 cümlə")+langBlock("sFl","Üzən düymənin yanındakı yazı",S.floatAz,S.floatRu,false,"Bu gün oynamağa gəlirsən?")+
+          '<div class="heroprev" id="hPv"></div></div>'+
+        '<div class="fgrp"><h4>'+I.play+'Arxa fon videosu</h4><div class="vid"><div class="pv"><video id="sVid" src="'+S.video+'" poster="../_img/hero/hero-sample-poster.webp" muted loop playsinline preload="metadata"></video>'+(S.videoSample?'<i>müvəqqəti</i>':'')+'</div>'+
+          '<div class="tx"><b id="vName">'+(S.videoSample?'hero-sample.mp4 · 1,6 MB · 10 san':'')+'</b>Tövsiyə: 1280×720, 8–15 saniyə, səssiz, 4 MB-a qədər. Poster (ilk kadr) avtomatik çıxarılır. Az animasiya və ya data qənaəti rejimində videonun yerinə poster göstərilir.'+
+          '<div class="btns"><label class="btn btn-ghost xs" style="cursor:pointer">'+I.upload+'<span>Video yüklə</span><input type="file" id="sVidIn" accept="video/mp4,video/webm,video/quicktime" hidden></label>'+
+          '<button type="button" class="btn btn-ghost xs" id="vPlay">'+I.play+'<span>Oynat</span></button></div></div></div></div></section>'+
+      '<section class="sec" id="elaqe"><h3>'+I.phone+'Əlaqə və sosial</h3>'+
+        '<div class="fgrp"><h4>'+I.phone+'Telefon</h4><label class="lbl" for="sCall">Telefonda aşağıdakı “Zəng et” düyməsi</label><select class="fsel" id="sCall" style="width:100%">'+
+          BRANCHES.map(function(b){return '<option value="'+b.slug+'"'+(S.callBranch===b.slug?' selected':'')+'>'+esc(b.name)+' — '+esc(b.phone)+'</option>'}).join("")+'</select>'+
+          '<p class="hint">Filial səhifələrində həmişə həmin filialın nömrəsi göstərilir — bu, yalnız ümumi səhifələr üçündür.</p></div>'+
+        '<div class="fgrp"><h4>'+I.link+'Sosial şəbəkələr</h4><div class="soc">'+
+          [["sIg","ig","Instagram",S.ig,"https://instagram.com/…"],["sTt","note","TikTok",S.tt,"https://tiktok.com/@…"],["sFb","users","Facebook",S.fb,"https://facebook.com/…"],["sYt","play","YouTube",S.yt,"https://youtube.com/@…"]].map(function(x){
+            return '<label for="'+x[0]+'">'+I[x[1]]+x[2]+'</label><input class="in" id="'+x[0]+'" inputmode="url" value="'+esc(x[3])+'" placeholder="'+x[4]+'">';}).join("")+'</div>'+
+          '<p class="hint">Boş qalan şəbəkə saytda görünmür. Instagram linki həm də qalereya və kampaniya səhifələrinin sonundakı zolaqda işlənir.</p></div></section>'+
+      '<section class="sec" id="seo"><h3>'+I.globe+'Google və paylaşım</h3>'+
+        '<div class="fgrp"><h4>'+I.search+'Google-da görünüş</h4>'+counted("sT","Sayt başlığı",S.titleAz,S.titleRu,60,false,"Dortmund Game Center & Lounge")+
+          counted("sD","Qısa təsvir",S.descAz,S.descRu,160,true,"Google axtarışında başlığın altında")+'<div class="serp" id="serp"></div></div>'+
+        imgBlock("Paylaşım şəkli",S.ogImg,"WhatsApp, Instagram və Facebook-da link paylaşılanda görünür. 1200×630 tövsiyə olunur.")+'</section>'+
+      '<section class="sec" id="dil"><h3>'+I.layers+'Dillər</h3>'+
+        '<div class="fgrp"><div class="swrow"><div><b>Rusca versiya saytda</b><small>Söndürsən AZ/RU düyməsi gizlənir, sayt yalnız azərbaycanca açılır.</small></div><button type="button" class="sw" role="switch" id="sRu" aria-checked="'+S.ruOn+'" aria-label="Rusca versiya"></button></div>'+
+          '<div class="ruprog">'+[["Menyu",0,nItems],["Kampaniyalar",0,7],["Matçlar",0,0],["FAQ",0,7],["Filiallar",0,3],["Ayarlar",0,6]].map(function(r){
+            var pc=r[2]?Math.round(r[1]/r[2]*100):100; return '<div><span>'+r[0]+'</span><span class="bar"><i style="width:'+pc+'%"></i></span><small>'+r[1]+'/'+r[2]+'</small></div>';}).join("")+'</div>'+
+          '<p class="hint">Rusca mətn boş qalan yerdə saytda azərbaycanca göstərilir. Matç adları tərcümə tələb etmir.</p></div></section>';
+    var side=
+      '<div class="fgrp tocbox"><h4>'+I.burger+'Bölmələr</h4><nav class="toc" id="toc">'+SECS.map(function(s){return '<a href="#'+s[0]+'" data-toc="'+s[0]+'">'+I[s[1]]+s[2]+'</a>'}).join("")+'</nav></div>'+
+      '<div class="fgrp"><p class="last">Son dəyişiklik: <b>Admin 2</b> · 3 gün əvvəl<br>Dəyişikliklər saytda dərhal görünür.</p></div>';
+    EP.show({back:null,crumbs:[[null,"Sistem"]],kicker:"",title:"Ayarlar",main:main,side:side,focus:false,keepScroll:true,
+      onAction:function(a){ if(a==="save") save(); },onLeave:function(){ render(); toast("Dəyişikliklər ləğv edildi"); }});
+    glob(); pv(); spy();
+  }
+  function glob(){
+    var on=document.getElementById("gSw").getAttribute("aria-checked")==="true";
+    document.getElementById("gBox").classList.toggle("off",!on);
+    document.getElementById("gTx").textContent=on?"Açıqdır — filiallar öz açarlarına görə qəbul edir":"Bağlıdır — saytda forma əvəzinə filial telefonları göstərilir";
+  }
+  function heroHtml(s){return esc(s).replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/\n/g,"<br>");}
+  function pv(){
+    document.getElementById("hPv").innerHTML='<h2>'+heroHtml(val("sHAz")||"Başlıq")+'</h2><p>'+esc(val("sLdAz"))+'</p>';
+    document.getElementById("serp").innerHTML='<small>dortmundgamecenter.az</small><b>'+esc(val("sTAz")||"Başlıq")+'</b><p>'+esc(val("sDAz"))+'</p>';
+    ev.querySelectorAll("[data-cnt]").forEach(function(c){ var id=c.dataset.cnt, mx=+c.dataset.max, az=document.getElementById(id+"Az"), ru=document.getElementById(id+"Ru"), el=ru.hidden?az:ru, n=el.value.length;
+      c.textContent=n+" / "+mx; c.classList.toggle("over",n>mx); });
+  }
+  ev.addEventListener("input",pv); ev.addEventListener("click",function(e){ if(e.target.closest("[data-lang-t]")) setTimeout(pv,0); });
+  ev.addEventListener("click",function(e){
+    var g=e.target.closest("#gSw");
+    if(g){ var on=g.getAttribute("aria-checked")==="true";
+      if(on) ask("Hamısını bağla?","Saytda bütün filiallar üçün rezervasiya forması bağlanacaq. Məsələn, bayram günləri üçün.","Bağla",true).then(function(ok){ if(ok){ g.setAttribute("aria-checked","false"); S.globalOpen=false; glob(); toast("Rezervasiya bütün filiallarda bağlandı"); } });
+      else { g.setAttribute("aria-checked","true"); S.globalOpen=true; glob(); toast("Rezervasiya yenidən açıldı"); }
+      return; }
+    var r=e.target.closest("#sRu"); if(r){ r.setAttribute("aria-checked",r.getAttribute("aria-checked")!=="true"); EP.markDirty(); return; }
+    var p=e.target.closest("#vPlay"); if(p){ var v=document.getElementById("sVid"); if(v.paused){ v.play(); p.querySelector("span").textContent="Dayandır"; } else { v.pause(); p.querySelector("span").textContent="Oynat"; } return; }
+    var t=e.target.closest("[data-toc]"); if(t){ e.preventDefault(); document.getElementById(t.dataset.toc).scrollIntoView({behavior:"smooth",block:"start"}); history.replaceState(null,"","#"+t.dataset.toc); }
+  });
+  ev.addEventListener("change",function(e){
+    if(e.target.id==="sVidIn"&&e.target.files[0]){ var f=e.target.files[0], v=document.getElementById("sVid");
+      if(f.size>8*1048576){ toast("Video çox böyükdür ("+(f.size/1048576).toFixed(1).replace(".",",")+" MB) — 4 MB-a qədər tövsiyə olunur, 8 MB-dan böyük qəbul edilmir"); e.target.value=""; return; }
+      v.src=URL.createObjectURL(f); var tag=ev.querySelector(".vid .pv i"); if(tag) tag.remove();
+      document.getElementById("vName").textContent=f.name+" · "+(f.size/1048576).toFixed(1).replace(".",",")+" MB"; toast("Video seçildi — yadda saxlayanda yüklənəcək"); }
+  });
+  pickImage(ev,function(src){ S._og=src; });
+  function spy(){
+    if(!("IntersectionObserver" in window)) return;
+    var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ document.querySelectorAll("[data-toc]").forEach(function(a){a.classList.toggle("on",a.dataset.toc===x.target.id)}); } }); },{rootMargin:"-30% 0px -60% 0px"});
+    ev.querySelectorAll(".sec").forEach(function(s){io.observe(s)});
+  }
+  function save(){
+    clearErrs(ev); var bad=null;
+    if(!val("sHAz")){ showAz("sH"); bad=fieldErr("sHAz","Başlıq boş ola bilməz."); }
+    [["sMax",1,100],["sDays",1,90],["sLead",0,600]].forEach(function(x){ var v=val(x[0]); if(!/^\d+$/.test(v)||+v<x[1]||+v>x[2]){ var e=fieldErr(x[0],x[1]+" – "+x[2]+" arası rəqəm yaz."); bad=bad||e; } });
+    ["sIg","sTt","sFb","sYt"].forEach(function(id){ var v=val(id); if(v&&!/^https?:\/\/\S+\.\S+/.test(v)){ var e=fieldErr(id,"Tam link yaz: https://…"); bad=bad||e; } });
+    if(val("sTAz").length>60){ var e1=fieldErr("sTAz","Google 60 simvoldan sonrasını kəsir — qısalt."); bad=bad||e1; }
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    ["Az","Ru"].forEach(function(L){ S["closed"+L]=val("sCl"+L); S["thanks"+L]=val("sTh"+L); S["hero"+L]=val("sH"+L); S["lead"+L]=val("sLd"+L); S["float"+L]=val("sFl"+L); S["title"+L]=val("sT"+L); S["desc"+L]=val("sD"+L); });
+    S.maxPeople=+val("sMax"); S.daysAhead=+val("sDays"); S.minLead=+val("sLead"); S.ig=val("sIg"); S.tt=val("sTt"); S.fb=val("sFb"); S.yt=val("sYt"); S.callBranch=val("sCall");
+    S.ruOn=document.getElementById("sRu").getAttribute("aria-checked")==="true";
+    EP.clean(); toast("Ayarlar yadda saxlandı — saytda yeniləndi");
+  }
+  renderSide(4);
+  render();
+  if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t) setTimeout(function(){ t.scrollIntoView({block:"start"}); },60); }
+})();
+</script>
+</body>
+</html>

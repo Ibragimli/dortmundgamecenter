@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menyu — Dortmund Game Center (maket)</title>
+<link rel="icon" href="../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ---------- page head ---------- */
+.tools{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;align-items:center}
+.search{position:relative;flex:1 1 320px;max-width:520px}
+.search input{width:100%;height:52px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);padding:0 48px 0 50px;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(60,200,240,0.14)}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:none;align-items:center;justify-content:center;color:var(--muted)}
+.search .clr:hover{background:rgba(255,255,255,.08);color:#fff}
+.search.has .clr{display:flex}
+.branch{display:flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.branch button{height:42px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.branch button.on{background:#fff;color:var(--bg)}
+.branch-sel{display:none;position:relative}
+.branch-sel select{appearance:none;height:52px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);padding:0 44px 0 46px;font-weight:600;font-size:14px;width:100%}
+.branch-sel svg{position:absolute;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none}
+.branch-sel .pin{left:18px;color:var(--cyan)}.branch-sel .chev{right:18px;color:var(--muted)}
+
+/* ---------- mobile chip bar ---------- */
+.chips{display:none;position:sticky;top:var(--hdr);z-index:40;background:rgba(23,11,46,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.chips .row{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+.chips .row::-webkit-scrollbar{display:none}
+.chips a{white-space:nowrap;padding:9px 15px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);background:var(--bg-2);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.chips a.on{background:var(--magenta);border-color:var(--magenta);color:#fff;box-shadow:0 4px 16px -4px rgba(208,40,154,0.55)}
+.chips a .gi{width:14px;height:14px;color:var(--cyan)}
+.chips a.on .gi{color:#fff}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:250px 1fr;gap:36px;padding-top:20px}
+.side{position:sticky;top:calc(var(--hdr) + 24px);align-self:start;max-height:calc(100vh - var(--hdr) - 48px);overflow:auto;scrollbar-width:thin;padding-right:6px}
+.side h6{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:22px 0 8px 12px;display:flex;align-items:center;gap:8px}
+.side h6:first-child{margin-top:0}
+.side a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;color:var(--muted);transition:background .15s,color .15s}
+.side a:hover{background:rgba(255,255,255,.05);color:#fff}
+.side a.on{background:var(--surface-2);color:#fff;box-shadow:inset 3px 0 0 var(--magenta)}
+.side a small{font-size:12px;color:var(--faint);font-weight:600}
+.side a.dim{opacity:.35}
+
+/* ---------- groups & categories ---------- */
+.group{margin-bottom:12px}
+.gbanner{position:relative;overflow:hidden;border-radius:22px;padding:22px 24px;margin-bottom:18px;display:flex;align-items:center;gap:20px;
+  background:radial-gradient(80% 140% at 100% 0,rgba(60,200,240,0.23),transparent 60%),linear-gradient(120deg,#3B2275,#1F1043);border:1px solid rgba(255,255,255,.12)}
+.gbanner .pad{width:56px;height:56px;border-radius:16px;background:rgba(23,11,46,0.5);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid rgba(60,200,240,0.41)}
+.gbanner .pad svg{width:30px;height:30px;color:var(--cyan)}
+.gbanner h2{font-size:30px}
+.gbanner p{color:var(--muted);font-size:14px;margin-top:4px}
+.gbanner p b{color:var(--yellow)}
+.gtitle{display:flex;align-items:center;gap:12px;margin:32px 0 16px}
+.gtitle h2{font-size:34px}
+.gtitle::after{content:"";flex:1;height:1px;background:var(--line)}
+.cat{scroll-margin-top:calc(var(--hdr) + 20px);margin-bottom:28px}
+.cat-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.cat-h img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.cat-h h3{font-family:var(--head);font-size:24px;text-transform:uppercase;letter-spacing:.01em}
+.cat-h>span{font-size:13px;color:var(--faint);font-weight:600}
+
+/* regular items */
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.it{display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 16px 10px 10px;transition:border-color .2s,background .2s,transform .15s;width:100%}
+.it:hover{border-color:rgba(255,255,255,.24);background:#2A1857}
+.it:active{transform:scale(.99)}
+.it img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none;background:var(--bg-2)}
+.it .b{flex:1;min-width:0}
+.it h4{font-size:15px;font-weight:600;line-height:1.3}
+.it p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.it .pr{font-family:var(--head);font-size:22px;font-weight:700;white-space:nowrap}
+
+/* set cards: base styles live in shared.css */
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+mark{background:rgba(208,40,154,0.27);color:#fff;border-radius:3px;padding:0 1px}
+
+/* search results / empty */
+.res{display:none;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding:12px 16px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.res.show{display:flex}
+.res b{color:#fff}
+.empty{display:none;text-align:center;padding:60px 20px}
+.empty.show{display:block}
+.empty .ico{width:84px;height:84px;margin:0 auto 18px;border-radius:24px;background:var(--surface);display:flex;align-items:center;justify-content:center}
+.empty h3{font-family:var(--head);font-size:30px;text-transform:uppercase}
+.empty p{color:var(--muted);margin-top:6px}
+.empty .sug{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.empty .sug button{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:70;background:#fff;color:var(--bg);font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 16px 40px -10px rgba(0,0,0,.6);transition:transform .25s,opacity .25s;pointer-events:none;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- detail dialog ---------- */
+dialog{margin:auto;border:0;padding:0;background:transparent;color:var(--text);max-width:880px;width:calc(100% - 40px)}
+dialog::backdrop{background:rgba(10,6,18,0.72);backdrop-filter:blur(6px)}
+.dlg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid rgba(255,255,255,.14);border-radius:26px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.8)}
+.dlg .ph{position:relative;background:var(--bg-2);aspect-ratio:1/1}
+.dlg .ph img{width:100%;height:100%;object-fit:cover}
+.dlg .ph .ps{position:absolute;top:16px;left:16px;font-size:13px;padding:8px 12px}
+.dlg .b{padding:30px;display:flex;flex-direction:column;gap:14px}
+.dlg .cat-n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.dlg h2{font-size:40px}
+.dlg p{color:var(--muted);font-size:15px}
+.dlg .facts{display:flex;flex-wrap:wrap;gap:8px}
+.dlg .facts span{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px}
+.dlg .facts .warn{border-color:rgba(245,200,66,0.5);color:var(--yellow)}
+.dlg .price{font-family:var(--head);font-size:44px;font-weight:700;margin-top:auto}
+.dlg .acts{display:flex;gap:10px}
+.dlg .acts .btn{flex:1 1 auto;white-space:nowrap}
+.dlg .acts .btn-primary{flex-grow:2}
+.dlg .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(23,11,46,0.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:2;border:1px solid var(--line)}
+.dlg .x svg{width:18px;height:18px}
+.grab{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){.sets{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;padding-top:8px}
+  .side{display:none}
+  .chips{display:block}
+  .branch{display:none}
+  .branch-sel{display:block;flex:1 1 200px}
+}
+@media (max-width:640px){
+  .tools{flex-direction:column;align-items:stretch}
+  .search{max-width:none;flex:none}
+  .branch-sel{flex:none}
+  .items{grid-template-columns:1fr}
+  .sets{grid-template-columns:1fr;gap:12px}
+  .gbanner{padding:18px;gap:14px;align-items:flex-start}
+  .gbanner .pad{width:44px;height:44px}
+  .gbanner h2{font-size:24px}
+  .gtitle h2{font-size:28px}
+  /* bottom sheet */
+  dialog{width:100%;max-width:none;margin:auto 0 0;max-height:92vh}
+  .dlg{grid-template-columns:1fr;border-radius:26px 26px 0 0;max-height:92vh;overflow:auto}
+  .dlg .ph{aspect-ratio:4/3}
+  .dlg .b{padding:22px 20px 28px}
+  .dlg h2{font-size:32px}
+  .dlg .price{font-size:36px}
+  .dlg .acts{flex-direction:column}
+  .dlg .acts .btn{flex:none;width:100%}
+  .grab{display:block;position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.55);z-index:2}
+  dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+  @keyframes up{from{transform:translateY(40%)}to{transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="../../assets/brand/logo.svg" alt="Dortmund Game Center"></a>
+    <nav class="nav">
+      <a href="menu.html" class="on">Menyu</a>
+      <a href="index.html#kampaniyalar">Kampaniyalar</a>
+      <a href="index.html#matclar">Matçlar</a>
+      <a href="index.html#filiallar">Filiallar</a>
+      <a href="index.html#qalereya">Qalereya</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil"><button class="on">AZ</button><button>RU</button></div>
+    <a class="btn btn-primary btn-sm" href="rezervasiya.html">Rezervasiya</a>
+    <button class="burger" aria-label="Naviqasiya"><span></span></button>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow"><i class="sh sh-plus"></i><i class="sh sh-sq"></i><i class="sh sh-tr"></i><i class="sh sh-ci"></i> <span id="stat"></span></span>
+    <h1 class="h">Menyu</h1>
+    <p class="sub">PlayStation setləri, fast food, qəlyanaltılar və içkilər. Məhsula toxun — tərkibini və böyük şəklini gör.</p>
+    <div class="tools">
+      <label class="search" id="searchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Axtar: burger, çay, Set 5…" autocomplete="off" aria-label="Menyuda axtar">
+        <button class="clr" id="clr" type="button" aria-label="Təmizlə"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </label>
+      <div class="branch" role="group" aria-label="Filial">
+        <button class="on" data-b="">Bütün filiallar</button>
+        <button data-b="Bakıxanov">Bakıxanov</button>
+        <button data-b="Əhmədli">Əhmədli</button>
+        <button data-b="Xalqlar dostluğu">Xalqlar dostluğu</button>
+      </div>
+      <label class="branch-sel">
+        <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <select id="branchSel" aria-label="Filial">
+          <option value="">Bütün filiallar</option><option>Bakıxanov</option><option>Əhmədli</option><option>Xalqlar dostluğu</option>
+        </select>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+  </div>
+</section>
+
+<nav class="chips" aria-label="Kateqoriyalar"><div class="row" id="chips"></div></nav>
+
+<main class="wrap layout">
+  <aside class="side" id="side" aria-label="Kateqoriyalar"></aside>
+  <div>
+    <div class="res" id="res"><span id="resTxt"></span><button class="link" id="resClr" type="button">Axtarışı təmizlə</button></div>
+    <div id="content"></div>
+    <div class="empty" id="empty">
+      <div class="ico"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B3A3D6" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg></div>
+      <h3>Heç nə tapılmadı</h3>
+      <p>Başqa söz yoxla və ya bunlardan birini seç:</p>
+      <div class="sug"><button>Burger</button><button>Çay</button><button>Pivə</button><button>Naqets</button></div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="../../assets/brand/logo.svg" alt="Dortmund Game Center"><p>Dortmund Game Center &amp; Lounge — PlayStation, VIP otaqlar, canlı futbol və mətbəx.</p></div>
+    <div><h5>Filiallar</h5><ul><li><b>Bakıxanov</b>(070) 363 09 09</li><li><b>Əhmədli</b>(055) 815 77 99</li><li><b>Xalqlar dostluğu</b>(077) 494 64 94</li></ul></div>
+    <div><h5>Sayt</h5><ul><li>Menyu</li><li>Kampaniyalar</li><li>Matçlar</li><li>Qalereya</li><li>Rezervasiya</li></ul></div>
+    <div><h5>Bizi izlə</h5><ul><li>Instagram · @dortmundgamecenter</li><li>AZ · RU</li></ul></div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-ghost" href="#" id="toTop" aria-label="Yuxarı"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  <a class="btn btn-primary" href="rezervasiya.html">Rezervasiya et</a>
+</div>
+
+<dialog id="dlg" aria-labelledby="dName">
+  <div class="dlg">
+    <div class="ph"><span class="grab"></span><img id="dImg" alt=""><span class="ps" id="dPs"></span></div>
+    <div class="b">
+      <div class="cat-n" id="dCat"></div>
+      <h2 class="h" id="dName"></h2>
+      <p id="dDesc"></p>
+      <div class="facts" id="dFacts"></div>
+      <div class="price" id="dPrice"></div>
+      <div class="acts" id="dActs"></div>
+    </div>
+    <button class="x" id="dX" aria-label="Bağla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+
+<script src="menu-data.js"></script>
+<script>
+(function(){
+  var MENU = window.MENU, AZ = "az";
+  var PAD = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 6h10a5 5 0 0 1 4.9 6l-.9 4.2a2.5 2.5 0 0 1-4.3 1.1L14.5 15h-5l-2.2 2.3A2.5 2.5 0 0 1 3 16.2L2.1 12A5 5 0 0 1 7 6Zm1 3v2H6v2h2v2h2v-2h2v-2h-2V9H8Zm8.5 1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>';
+  var GROUPS = [
+    {key:"ps", title:"PlayStation setləri", test:function(c){return c.ps}},
+    {key:"food", title:"Mətbəx", test:function(c){return !c.ps && ["isti-ickiler","soyuq-ickiler","piveler"].indexOf(c.slug)<0}},
+    {key:"drinks", title:"İçkilər", test:function(c){return ["isti-ickiler","soyuq-ickiler","piveler"].indexOf(c.slug)>=0}}
+  ];
+  var byId = {};
+  MENU.forEach(function(c){c.items.forEach(function(i){i.cat=c; byId[i.id]=i;});});
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+  function low(s){return String(s).toLocaleLowerCase(AZ);}
+  function fold(s){return low(s).replace(/ə/g,"e").replace(/ı/g,"i").replace(/ş/g,"s").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ü/g,"u");}
+  function nm(s){return esc(s).replace(/PlayStation/g,'<span lang="en">PlayStation</span>');}
+  function price(p){var n=Number(p);return (n%1===0?String(n):n.toFixed(2))+'<span class="cur">₼</span>';}
+  function psBadge(ps){return ps==="?" ? '<span class="ps warn">'+PAD+'PS · müddət?</span>' : '<span class="ps">'+PAD+'PS '+esc(ps)+'</span>';}
+  function hl(text,q){
+    text=String(text); if(!q) return esc(text);
+    var f=fold(text), i=f.indexOf(q); if(i<0) return esc(text);
+    return esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+q.length))+"</mark>"+esc(text.slice(i+q.length));
+  }
+
+  var total = MENU.reduce(function(a,c){return a+c.items.length},0);
+  document.getElementById("stat").textContent = total+" məhsul · "+MENU.length+" kateqoriya";
+
+  /* render */
+  function render(q){
+    var html="", shown=0;
+    GROUPS.forEach(function(g){
+      var cats=MENU.filter(g.test), body="";
+      cats.forEach(function(c){
+        var items=c.items.filter(function(i){return !q || fold(i.name+" "+i.desc).indexOf(q)>=0;});
+        c._n=items.length; if(!items.length) return; shown+=items.length;
+        body+='<section class="cat" id="'+c.slug+'"><div class="cat-h">'+(c.icon?'<img src="'+c.icon+'" alt="">':'')+'<h3>'+nm(c.name)+'</h3><span>'+items.length+'</span></div>';
+        if(c.ps){
+          body+='<div class="sets">'+items.map(function(i){
+            return '<button class="st" data-id="'+i.id+'"><div class="ph"><img loading="lazy" src="'+i.img+'" alt="">'+psBadge(i.ps)+'</div>'+
+              '<div class="b"><h4>'+hl(i.name,q)+'</h4><p>'+hl(i.desc,q)+'</p><div class="f"><span class="price">'+price(i.price)+'</span><span class="more">Ətraflı →</span></div></div></button>';
+          }).join("")+'</div>';
+        }else{
+          body+='<div class="items">'+items.map(function(i){
+            return '<button class="it" data-id="'+i.id+'"><img loading="lazy" src="'+i.img+'" alt=""><div class="b"><h4>'+hl(i.name,q)+'</h4>'+(i.desc?'<p>'+hl(i.desc,q)+'</p>':'')+'</div><span class="pr">'+price(i.price)+'</span></button>';
+          }).join("")+'</div>';
+        }
+        body+='</section>';
+      });
+      if(!body) return;
+      if(g.key==="ps"){
+        html+='<div class="group"><div class="gbanner"><div class="pad">'+PAD+'</div><div><h2 class="h"><span lang="en">PlayStation</span> setləri</h2><p>Hər setə PS3/PS4 oyun vaxtı daxildir · Setlər <b>13:00 – 19:00</b> arası keçərlidir</p></div></div>'+body+'</div>';
+      }else{
+        html+='<div class="group"><div class="gtitle"><h2 class="h">'+g.title+'</h2></div>'+body+'</div>';
+      }
+    });
+    document.getElementById("content").innerHTML=html;
+    document.getElementById("empty").classList.toggle("show",!shown);
+    var res=document.getElementById("res");
+    res.classList.toggle("show",!!q && shown>0);
+    document.getElementById("resTxt").innerHTML='<b>'+shown+'</b> nəticə tapıldı';
+    renderNav(q);
+    observe();
+  }
+
+  /* sidebar + chips */
+  function renderNav(q){
+    var side="", chips="";
+    GROUPS.forEach(function(g,gi){
+      var cats=MENU.filter(g.test);
+      side+='<h6>'+(gi===0?'<i class="sh sh-plus"></i>':gi===1?'<i class="sh sh-tr"></i>':'<i class="sh sh-ci"></i>')+nm(g.title)+'</h6>';
+      cats.forEach(function(c){
+        var n=q?c._n:c.items.length;
+        side+='<a href="#'+c.slug+'" data-s="'+c.slug+'"'+(q&&!n?' class="dim"':'')+'>'+esc(c.name)+'<small>'+n+'</small></a>';
+        if(!q||n) chips+='<a href="#'+c.slug+'" data-s="'+c.slug+'">'+(c.ps?'<svg class="gi" viewBox="0 0 24 24" fill="currentColor">'+PAD.slice(PAD.indexOf("<path"))+'':"")+esc(c.name.replace(" + PlayStation"," + PS"))+'</a>';
+      });
+    });
+    document.getElementById("side").innerHTML=side;
+    document.getElementById("chips").innerHTML=chips;
+  }
+
+  /* scroll spy */
+  var io;
+  function setActive(slug){
+    document.querySelectorAll("#side a, #chips a").forEach(function(a){a.classList.toggle("on",a.dataset.s===slug);});
+    var chip=document.querySelector('#chips a[data-s="'+slug+'"]');
+    if(chip){var row=chip.parentNode; row.scrollTo({left:chip.offsetLeft-row.clientWidth/2+chip.clientWidth/2,behavior:"smooth"});}
+  }
+  function observe(){
+    if(io) io.disconnect();
+    var vis={};
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){vis[e.target.id]=e.isIntersecting?e.boundingClientRect.top:undefined;});
+      var best=null,bt=Infinity;
+      Object.keys(vis).forEach(function(k){if(vis[k]!==undefined && Math.abs(vis[k])<bt){bt=Math.abs(vis[k]);best=k;}});
+      if(best) setActive(best);
+    },{rootMargin:"-120px 0px -55% 0px"});
+    document.querySelectorAll(".cat").forEach(function(s){io.observe(s);});
+  }
+
+  /* search */
+  var qEl=document.getElementById("q"), box=document.getElementById("searchBox"), t;
+  function doSearch(){ var q=fold(qEl.value.trim()); box.classList.toggle("has",!!qEl.value); render(q); }
+  qEl.addEventListener("input",function(){clearTimeout(t);t=setTimeout(doSearch,120);});
+  function clearQ(){qEl.value="";doSearch();qEl.focus();}
+  document.getElementById("clr").addEventListener("click",clearQ);
+  document.getElementById("resClr").addEventListener("click",clearQ);
+  document.querySelectorAll(".empty .sug button").forEach(function(b){b.addEventListener("click",function(){qEl.value=b.textContent;doSearch();});});
+
+  /* branch */
+  var toastEl=document.getElementById("toast"), tt;
+  function toast(msg){toastEl.innerHTML=msg;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("show")},2200);}
+  function pickBranch(b){
+    document.querySelectorAll(".branch button").forEach(function(x){x.classList.toggle("on",x.dataset.b===b);});
+    document.getElementById("branchSel").value=b;
+    toast(b ? '<i class="sh sh-tr"></i> <b>'+esc(b)+'</b>&nbsp;filialının menyusu' : 'Bütün filialların menyusu');
+  }
+  document.querySelectorAll(".branch button").forEach(function(x){x.addEventListener("click",function(){pickBranch(x.dataset.b);});});
+  document.getElementById("branchSel").addEventListener("change",function(e){pickBranch(e.target.value);});
+
+  /* detail dialog */
+  var dlg=document.getElementById("dlg");
+  function open(id){
+    var i=byId[id]; if(!i) return;
+    document.getElementById("dImg").src=i.imgLg;
+    document.getElementById("dImg").alt=i.name;
+    var ps=document.getElementById("dPs");
+    if(i.ps){ps.outerHTML=psBadge(i.ps).replace('<span class="ps','<span id="dPs" class="ps');}
+    else{ps.hidden=true;}
+    document.getElementById("dPs").hidden=!i.ps;
+    document.getElementById("dCat").innerHTML=nm(i.cat.name);
+    document.getElementById("dName").textContent=i.name;
+    var d=document.getElementById("dDesc"); d.textContent=i.desc; d.hidden=!i.desc;
+    var f="";
+    if(i.ps){
+      f+= i.ps==="?" ? '<span class="warn">PS müddəti menyuda yazılmayıb</span>' : '<span>'+PAD.replace('<svg','<svg width="16" height="16" style="color:var(--cyan)"')+'PS3 / PS4 · '+esc(i.ps)+'</span>';
+      f+='<span><i class="sh sh-sq"></i> 13:00 – 19:00</span><span><i class="sh sh-tr"></i> Zal və VIP</span>';
+    }
+    document.getElementById("dFacts").innerHTML=f;
+    document.getElementById("dPrice").innerHTML=price(i.price);
+    document.getElementById("dActs").innerHTML = i.ps
+      ? '<a class="btn btn-primary" href="rezervasiya.html?set='+i.id+'">Bu setlə rezervasiya et</a><button class="btn btn-ghost" data-close>Bağla</button>'
+      : '<button class="btn btn-ghost" data-close>Bağla</button>';
+    dlg.showModal();
+  }
+  document.getElementById("content").addEventListener("click",function(e){var b=e.target.closest("[data-id]"); if(b) open(b.dataset.id);});
+  dlg.addEventListener("click",function(e){ if(e.target===dlg || e.target.closest("[data-close]") || e.target.closest("#dX")) dlg.close(); });
+
+  document.getElementById("toTop").addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});});
+
+  render("");
+  // shareable links: menu.html?q=burger  /  menu.html?open=<item id>
+  var sp=new URLSearchParams(location.search);
+  if(sp.get("q")){qEl.value=sp.get("q");doSearch();}
+  if(sp.get("open")) open(sp.get("open"));
+})();
+</script>
+</body>
+</html>

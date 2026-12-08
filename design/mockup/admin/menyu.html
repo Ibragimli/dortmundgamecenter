@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menyu — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+.ed{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+
+/* categories column */
+.cats{position:sticky;top:86px;padding:10px;max-height:calc(100vh - 104px);overflow-y:auto}
+.cats .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 10px}
+.cats .hd h2{font-family:var(--head);font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+.cat{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px 8px 6px;border-radius:12px;text-align:left;font-weight:600;font-size:13.5px;color:var(--muted);transition:background .15s,color .15s}
+.cat:hover{background:rgba(255,255,255,.05);color:#fff}
+.cat.on{background:var(--surface-2);color:#fff}
+.cat .grip{width:16px;height:16px;color:var(--faint);cursor:grab;flex:none;opacity:0;transition:opacity .15s}
+.cat:hover .grip,.cat.on .grip{opacity:1}
+.cat img{width:30px;height:30px;border-radius:8px;object-fit:cover;flex:none;background:var(--bg-2)}
+.cat .nm{flex:1;min-width:0;line-height:1.25}
+.cat .nm em{display:block;font-style:normal;font-size:11px;color:var(--faint);font-weight:600}
+.cat .n{font-size:11.5px;font-weight:800;color:var(--faint)}
+.cat.off .nm{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+.cat .eo{width:15px;height:15px;color:var(--faint)}
+.cat.drop-before::before,.mi.drop-before::before{content:"";position:absolute;left:8px;right:8px;top:-2px;height:3px;border-radius:2px;background:var(--cyan)}
+.cat.drop-after::after,.mi.drop-after::after{content:"";position:absolute;left:8px;right:8px;bottom:-2px;height:3px;border-radius:2px;background:var(--cyan)}
+.cats .add{margin-top:8px;width:100%;justify-content:flex-start}
+
+/* right pane */
+.pane{min-width:0}
+.chd{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:14px}
+.chd img{width:56px;height:56px;border-radius:14px;object-fit:cover;background:var(--bg-2)}
+.chd .t{flex:1;min-width:0}
+.chd h2{font-family:var(--head);font-size:26px;text-transform:uppercase;line-height:1.05}
+.chd .t small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.chd .acts{display:flex;align-items:center;gap:10px}
+.chd .vis{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.tagps{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#7FDDF7;background:rgba(60,200,240,.12);border:1px solid rgba(60,200,240,.3);padding:2px 8px;border-radius:7px;vertical-align:4px;margin-left:8px;font-family:var(--body)}
+.tagps svg{width:14px;height:14px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar2 .sp{flex:1}
+
+/* item rows */
+.list{border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.mi{position:relative;display:grid;grid-template-columns:18px 56px minmax(0,1fr) 92px 96px 128px 84px;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-top:1px solid var(--line)}
+.mi:first-child{border-top:0}
+.mi:hover{background:rgba(255,255,255,.03)}
+.mi.dragging{opacity:.35}
+.mi .grip{width:18px;height:18px;color:var(--faint);cursor:grab}
+.mi .th{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--bg-2)}
+.mi .nm{min-width:0}
+.mi .nm a{display:block;font-weight:700;font-size:14.5px}
+.mi .nm a:hover{color:var(--cyan)}
+.mi .nm small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.mi .nm .tags{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.tg.cat2{color:var(--muted);background:rgba(255,255,255,.06)}
+.tg.psm{display:none;color:#7FDDF7;background:rgba(60,200,240,.12)}
+.mi .psd{font-size:12.5px;font-weight:700;color:#7FDDF7;display:flex;align-items:center;gap:5px}
+.mi .psd svg{width:16px;height:16px}
+.mi .psd.q{color:var(--yellow)}
+.mi .psd.none{color:var(--faint);font-weight:600}
+.pr{height:38px;padding:0 10px;border-radius:10px;border:1px dashed transparent;font-family:var(--head);font-size:21px;font-weight:600;text-align:left;transition:border-color .15s,background .15s}
+.pr:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+.pr .cur{font-size:15px}
+.pr-in{width:92px;height:38px;border-radius:10px;border:1.5px solid var(--cyan);background:var(--bg-2);color:#fff;font:600 18px var(--head);padding:0 10px}
+.stsel{height:34px;font-size:12.5px;padding:0 30px 0 10px;width:100%}
+.stsel.out{color:#F8D777;border-color:rgba(245,200,66,.45)}
+.stsel.hidden{color:var(--faint);border-style:dashed}
+.mi.st-hidden .th,.mi.st-hidden .nm{opacity:.45}
+.mi.st-out .th{filter:grayscale(1);opacity:.7}
+.mi .acts{display:flex;gap:6px;justify-content:flex-end}
+.mi .acts .iconbtn{width:36px;height:36px}
+.addrow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-top:1px dashed rgba(255,255,255,.14);color:var(--muted);font-weight:700;font-size:13.5px}
+.addrow:hover{color:#fff;background:rgba(255,255,255,.03)}
+.addrow svg{width:18px;height:18px}
+
+@media (max-width:1240px){
+  .mi{grid-template-columns:18px 52px minmax(0,1fr) 92px 120px 84px}
+  .mi .psd{display:none}
+  .mi .nm .tags .tg.psm{display:inline-block}
+}
+@media (max-width:980px){
+  .ed{grid-template-columns:1fr}
+  .cats{position:static;max-height:none;background:none;border:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .cats::-webkit-scrollbar{display:none}
+  .cats .hd,.cats .add{display:none}
+  .cat{flex:none;width:auto;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px}
+  .cat .grip,.cat .n{display:none}
+  .cat img{width:26px;height:26px;border-radius:50%}
+  .cat .nm{white-space:nowrap}
+  .cat .nm em{display:none}
+}
+@media (max-width:700px){
+  #topList .btn-ghost span{display:none}
+  #topList .btn-ghost{width:40px;padding:0}
+  .chd{flex-wrap:wrap;padding:14px}
+  .chd img{width:46px;height:46px}
+  .chd h2{font-size:21px}
+  .chd .acts{width:100%;justify-content:space-between}
+  .bar2 .search{width:100%}
+  .mi{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"th nm pr" "th st ac";gap:6px 12px;padding:12px}
+  .mi .grip{display:none}
+  .mi .th{grid-area:th;width:48px;height:48px;align-self:start}
+  .mi .nm{grid-area:nm}
+  .mi .pr{grid-area:pr;justify-self:end}
+  .mi .stw{grid-area:st}
+  .mi .acts{grid-area:ac}
+  .mi .nm small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .stsel{width:auto}
+}
+</style>
+</head>
+<body class="adm" data-page="menyu">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topList">
+      <button class="iconbtn burger" data-burger aria-label="Menyu"></button>
+      <div><h1>Menyu</h1><div class="sub" id="stats"></div></div>
+      <div class="sp"></div>
+      <a class="btn btn-ghost sm" id="siteLink" href="../menu.html" target="_blank" rel="noopener"></a>
+      <a class="btn btn-primary sm" id="newItem" href="?mehsul=yeni"></a>
+    </div>
+    <div class="top" id="topEdit" hidden></div>
+
+    <div id="listView">
+      <div class="ed">
+        <nav class="card cats" id="cats" aria-label="Kateqoriyalar"></nav>
+        <section class="pane">
+          <div class="card chd" id="chd"></div>
+          <div class="bar2">
+            <div class="tabs" id="fTabs" role="tablist" aria-label="Vəziyyət"></div>
+            <div class="sp"></div>
+            <label class="search"><span id="sIc"></span><input class="in" id="q" placeholder="Bütün menyuda axtar" aria-label="Menyuda axtar"></label>
+          </div>
+          <div class="list" id="list"></div>
+        </section>
+      </div>
+    </div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+<script src="../branches-data.js"></script>
+<script src="../menu-data.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var I=ICON, BR=BRANCHES, ALLBR=BR.map(function(b){return b.slug});
+  /* working copy of the menu with the fields the admin can edit (spec 5.1) */
+  var CATS=MENU.map(function(c){
+    return {id:c.slug,az:c.name,ru:"",ps:!!c.ps,icon:"../"+c.icon,hidden:false,
+      items:c.items.map(function(i){
+        return {id:i.id,az:i.name,ru:"",descAz:i.desc||"",descRu:"",price:parseFloat(i.price),img:"../"+i.img,
+                ps:c.ps?(i.ps==="?"?"?":(i.ps||"2 saat")):"",people:"",hours:"",zal:"",vip:"",state:"on",branches:ALLBR.slice()};
+      })};
+  });
+  var cur=CATS[0].id, filt="all", query="", openPop=null, uid=90000;
+  var STATE={on:"Satışda",out:"Bitib",hidden:"Gizli"};
+  var ev=document.getElementById("editView"), E=null; // E = state of the open edit page
+
+  document.querySelector("[data-burger]").innerHTML=I.burger;
+  document.getElementById("sIc").outerHTML=I.search;
+  document.getElementById("siteLink").innerHTML=I.ext+'<span>Saytda bax</span>';
+  document.getElementById("newItem").innerHTML=I.plus+'<span>Məhsul</span>';
+
+  function cat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];}
+  function findItem(id){for(var i=0;i<CATS.length;i++)for(var k=0;k<CATS[i].items.length;k++)if(CATS[i].items[k].id===id)return {c:CATS[i],i:CATS[i].items[k]};}
+  function money(v){return (Math.round(v*100)/100).toString();}
+  function all(){return CATS.reduce(function(a,c){return a.concat(c.items.map(function(i){return {c:c,i:i}}))},[]);}
+  function nm(s){return esc(s).replace(/PlayStation/g,'<span lang="en">PlayStation</span>');}
+  function fold(s){return s.toLowerCase().replace(/ə/g,"e").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ğ/g,"g").replace(/ş/g,"s").replace(/ç/g,"c").replace(/i̇/g,"i");}
+  function toastU(msg,fn){ toastUndo(msg,function(){fn();renderAll();}); }
+
+  /* ================= list view ================= */
+  function stats(){
+    var a=all(), ru=a.filter(function(x){return x.i.ru}).length;
+    document.getElementById("stats").textContent=CATS.length+" kateqoriya · "+a.length+" məhsul · RU tərcümə: "+ru+"/"+a.length;
+  }
+  function renderCats(){
+    var h='<div class="hd"><h2>Kateqoriyalar</h2><small style="color:var(--faint);font-size:11.5px">sürüklə — sıra</small></div>';
+    h+=CATS.map(function(c){
+      var on=c.id===cur&&!query;
+      return '<button class="cat'+(on?' on':'')+(c.hidden?' off':'')+'" data-cat="'+c.id+'" draggable="true"'+(on?' aria-current="true"':'')+'>'+
+        '<span class="grip" aria-hidden="true">'+I.grip+'</span><img src="'+c.icon+'" alt=""><span class="nm">'+nm(c.az)+(c.hidden?'<em>saytda gizli</em>':'')+'</span>'+
+        (c.hidden?'<span class="eo">'+I.eyeoff+'</span>':'')+'<span class="n">'+c.items.length+'</span></button>';
+    }).join("");
+    h+='<a class="btn btn-ghost sm add" href="?kateqoriya=yeni" data-nav>'+I.plus+'Kateqoriya əlavə et</a>';
+    document.getElementById("cats").innerHTML=h;
+  }
+  function renderHead(){
+    var ph=document.getElementById("chd");
+    if(query){ ph.innerHTML='<div class="t"><h2>Axtarış: “'+esc(query)+'”</h2><small>Bütün kateqoriyalarda</small></div><button class="btn btn-ghost sm" data-act="clearQ">'+I.x+'Təmizlə</button>'; return; }
+    var c=cat(cur);
+    ph.innerHTML='<img src="'+c.icon+'" alt=""><div class="t"><h2>'+nm(c.az)+(c.ps?'<span class="tagps">'+I.gamepad+'PS setləri</span>':'')+'</h2>'+
+      '<small>'+(c.ru?'RU: '+esc(c.ru):'<span style="color:var(--yellow)">RU adı yoxdur — saytda AZ göstərilir</span>')+' · '+c.items.length+' məhsul</small></div>'+
+      '<div class="acts"><label class="vis"><button class="sw" role="switch" aria-checked="'+!c.hidden+'" data-act="catVis" aria-label="Kateqoriya saytda görünür"></button>Saytda</label>'+
+      '<a class="iconbtn" href="?kateqoriya='+c.id+'" data-nav aria-label="Kateqoriyanı redaktə et" title="Kateqoriyanı redaktə et">'+I.edit+'</a></div>';
+  }
+  function rowsData(){
+    return query?all().filter(function(x){return fold(x.i.az+" "+x.i.descAz+" "+x.i.ru).indexOf(fold(query))>=0;})
+                :cat(cur).items.map(function(i){return {c:cat(cur),i:i}});
+  }
+  function pass(x,f){return f==="all"||(f==="noru"?!x.i.ru:x.i.state===f);}
+  function renderList(){
+    var src=rowsData();
+    var T=[["all","Hamısı"],["on","Satışda"],["out","Bitib"],["hidden","Gizli"],["noru","RU-suz"]];
+    document.getElementById("fTabs").innerHTML=T.map(function(t){
+      return '<button role="tab" aria-selected="'+(filt===t[0])+'" class="'+(filt===t[0]?'on':'')+'" data-f="'+t[0]+'">'+t[1]+'<small>'+src.filter(function(x){return pass(x,t[0])}).length+'</small></button>';
+    }).join("");
+    var rows=src.filter(function(x){return pass(x,filt)});
+    var h=rows.map(function(x){return row(x.i,x.c)}).join("");
+    if(!rows.length) h='<div class="empty"><b>'+(query?'Heç nə tapılmadı':'Məhsul yoxdur')+'</b>'+(query?'Başqa söz yoxla.':'Bu filtrdə məhsul yoxdur.')+'</div>';
+    if(!query) h+='<a class="addrow" href="?mehsul=yeni&amp;kat='+cur+'" data-nav>'+I.plus+'Bu kateqoriyaya məhsul əlavə et</a>';
+    document.getElementById("list").innerHTML=h;
+  }
+  function row(i,c){
+    var brTag=i.branches.length<ALLBR.length?'<span class="tg br">'+i.branches.map(function(s){return BR.filter(function(b){return b.slug===s})[0].name}).join(", ")+'</span>':'';
+    var ps=c.ps?(i.ps==="?"?'<span class="psd q">'+I.gamepad+'PS ?</span>':i.ps==="Yoxdur"||!i.ps?'<span class="psd none">PS yox</span>':'<span class="psd">'+I.gamepad+esc(i.ps)+'</span>'):'<span class="psd none">—</span>';
+    var href='?mehsul='+i.id;
+    return '<div class="mi st-'+i.state+'" data-id="'+i.id+'" draggable="'+!query+'">'+
+      '<span class="grip" aria-hidden="true">'+I.grip+'</span>'+
+      '<img class="th" src="'+i.img+'" alt="" loading="lazy">'+
+      '<div class="nm"><a href="'+href+'" data-nav>'+nm(i.az)+'</a><small>'+esc(i.descAz||"Təsvir yoxdur")+'</small><div class="tags">'+
+        (query?'<span class="tg cat2">'+nm(c.az)+'</span>':'')+(c.ps?'<span class="tg psm">'+(i.ps==="?"?"PS ?":esc(i.ps||"PS yox"))+'</span>':'')+
+        (i.ru?'':'<span class="tg ru">RU yoxdur</span>')+brTag+'</div></div>'+
+      ps+
+      '<button class="pr" data-act="price" title="Qiyməti dəyiş">'+money(i.price)+'<span class="cur"> ₼</span></button>'+
+      '<span class="stw"><select class="fsel stsel '+i.state+'" data-act="state" aria-label="'+esc(i.az)+' — vəziyyət">'+
+        Object.keys(STATE).map(function(k){return '<option value="'+k+'"'+(i.state===k?' selected':'')+'>'+STATE[k]+'</option>'}).join("")+'</select></span>'+
+      '<span class="acts"><a class="iconbtn" href="'+href+'" data-nav aria-label="'+esc(i.az)+' — redaktə et">'+I.edit+'</a>'+
+      '<button class="iconbtn" data-act="more" aria-label="Daha çox" aria-haspopup="menu">'+I.more+'</button></span></div>';
+  }
+  function renderAll(){ stats(); renderCats(); renderHead(); renderList(); }
+
+  /* list interactions */
+  document.addEventListener("click",function(e){
+    if(openPop&&!e.target.closest(".pop")&&!e.target.closest('[data-act="more"]')){openPop.remove();openPop=null;}
+    var nav=e.target.closest("[data-nav]");
+    if(nav&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); fromList=true; go(nav.getAttribute("href")); return; }
+    if(EP.active) return;
+    var cb=e.target.closest("[data-cat]");
+    if(cb){ cur=cb.dataset.cat; query=""; document.getElementById("q").value=""; filt="all"; history.replaceState(null,"","?kat="+cur); renderAll(); return; }
+    var f=e.target.closest("[data-f]"); if(f){ filt=f.dataset.f; renderList(); return; }
+    var a=e.target.closest("[data-act]"); if(!a) return;
+    var rowEl=a.closest(".mi"), it=rowEl&&findItem(rowEl.dataset.id);
+    switch(a.dataset.act){
+      case "catVis": var c=cat(cur); c.hidden=!c.hidden; renderAll(); toast(c.hidden?c.az+" saytda gizlədildi":c.az+" saytda göstərilir"); break;
+      case "clearQ": query=""; document.getElementById("q").value=""; renderAll(); break;
+      case "price": editPrice(a,it.i); break;
+      case "more": morePop(rowEl,it); break;
+    }
+  });
+  document.getElementById("newItem").addEventListener("click",function(e){ e.preventDefault(); fromList=true; go("?mehsul=yeni&kat="+(query?CATS[0].id:cur)); });
+  document.addEventListener("change",function(e){
+    if(e.target.dataset.act!=="state") return;
+    var it=findItem(e.target.closest(".mi").dataset.id), old=it.i.state; it.i.state=e.target.value; renderList();
+    toastU(it.i.az+": "+STATE[it.i.state].toLowerCase()+(it.i.state==="out"?" — saytda “bitib” yazılır":it.i.state==="hidden"?" — saytda görünmür":""),function(){it.i.state=old;});
+  });
+  document.getElementById("q").addEventListener("input",function(e){ query=e.target.value.trim(); filt="all"; renderAll(); });
+
+  function editPrice(btn,i){
+    var inp=document.createElement("input"); inp.className="pr-in"; inp.inputMode="decimal"; inp.value=money(i.price); inp.setAttribute("aria-label","Yeni qiymət");
+    btn.replaceWith(inp); inp.focus(); inp.select();
+    var done=false;
+    function commit(save){ if(done) return; done=true;
+      var v=parseFloat(inp.value.replace(",","."));
+      if(save&&!isNaN(v)&&v>=0&&v!==i.price){ var old=i.price; i.price=v; toastU(i.az+": qiymət "+money(old)+" → "+money(v)+" ₼",function(){i.price=old;}); }
+      renderList(); }
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter")commit(true); if(e.key==="Escape")commit(false); });
+    inp.addEventListener("blur",function(){commit(true);});
+  }
+  function morePop(rowEl,it){
+    if(openPop){openPop.remove();openPop=null;}
+    var list=it.c.items, k=list.indexOf(it.i);
+    var p=document.createElement("div"); p.className="pop"; p.setAttribute("role","menu");
+    p.innerHTML=(query?'':'<button role="menuitem" data-m="up"'+(k===0?' disabled style="opacity:.4"':'')+'>'+I.up+'Yuxarı</button><button role="menuitem" data-m="down"'+(k===list.length-1?' disabled style="opacity:.4"':'')+'>'+I.down+'Aşağı</button><hr>')+
+      '<button role="menuitem" data-m="copy">'+I.copy+'Kopyasını yarat</button><button role="menuitem" class="bad" data-m="del">'+I.trash+'Sil</button>';
+    rowEl.appendChild(p); openPop=p; p.querySelector("button:not([disabled])").focus();
+    p.addEventListener("click",function(e){
+      var b=e.target.closest("[data-m]"); if(!b||b.disabled) return; p.remove(); openPop=null;
+      if(b.dataset.m==="up"||b.dataset.m==="down"){ var j=k+(b.dataset.m==="up"?-1:1); list.splice(j,0,list.splice(k,1)[0]); renderList(); toast("Sıra yeniləndi"); }
+      if(b.dataset.m==="copy"){ var cp=JSON.parse(JSON.stringify(it.i)); cp.id=String(uid++); cp.az=it.i.az+" (kopya)"; cp.state="hidden"; list.splice(k+1,0,cp); renderAll(); toast("Kopya yaradıldı — gizli vəziyyətdədir, indi düzəliş et"); fromList=true; go("?mehsul="+cp.id); }
+      if(b.dataset.m==="del") delItem(it);
+    });
+  }
+  function delItem(it){
+    ask3(esc(it.i.az)+" silinsin?","Silinən məhsul geri qaytarılmır. Müvəqqəti çıxarmaq istəyirsənsə, <b style='color:#fff'>gizlət</b> — sonra yenidən aça bilərsən.",
+      [["cancel","Ləğv et","btn-ghost"],["hide","Gizlət","btn-ghost"],["del","Həmişəlik sil","btn-bad"]]).then(function(r){
+      if(!r) return;
+      if(r.a==="hide"){ it.i.state="hidden"; if(EP.active){EP.dirty=false;backToList(it.c.id);} renderAll(); toast(it.i.az+" gizlədildi"); }
+      if(r.a==="del"){ var list=it.c.items,k=list.indexOf(it.i); list.splice(k,1); if(EP.active){EP.dirty=false;backToList(it.c.id);} renderAll(); toastU(it.i.az+" silindi",function(){list.splice(k,0,it.i);}); }
+    });
+  }
+
+  /* drag & drop (items and categories) */
+  var drag=null;
+  function dropPos(el,e){var r=el.getBoundingClientRect();return e.clientY<r.top+r.height/2?"before":"after";}
+  function clearDrop(){document.querySelectorAll(".drop-before,.drop-after").forEach(function(x){x.classList.remove("drop-before","drop-after")});}
+  document.addEventListener("dragstart",function(e){
+    var it=e.target.closest&&e.target.closest(".mi[draggable=true]"), c=e.target.closest&&e.target.closest(".cat");
+    if(it){drag={t:"it",id:it.dataset.id};it.classList.add("dragging");} else if(c){drag={t:"cat",id:c.dataset.cat};} else return;
+    e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain",drag.id);
+  });
+  document.addEventListener("dragover",function(e){
+    if(!drag) return; var el=e.target.closest(drag.t==="it"?".mi":".cat"); if(!el) return;
+    e.preventDefault(); clearDrop(); el.classList.add("drop-"+dropPos(el,e));
+  });
+  document.addEventListener("drop",function(e){
+    if(!drag) return; var el=e.target.closest(drag.t==="it"?".mi":".cat"); if(!el){clearDrop();return;}
+    e.preventDefault(); var pos=dropPos(el,e);
+    if(drag.t==="it"){ var list=cat(cur).items, a=findItem(drag.id).i, b=findItem(el.dataset.id).i;
+      if(a!==b){ list.splice(list.indexOf(a),1); list.splice(list.indexOf(b)+(pos==="after"?1:0),0,a); toast("Sıra yeniləndi — saytda da belə görünəcək"); } renderList(); }
+    else { var A=cat(drag.id), B=cat(el.dataset.cat);
+      if(A!==B){ CATS.splice(CATS.indexOf(A),1); CATS.splice(CATS.indexOf(B)+(pos==="after"?1:0),0,A); toast("Kateqoriya sırası yeniləndi"); } renderCats(); }
+    clearDrop(); drag=null;
+  });
+  document.addEventListener("dragend",function(){ clearDrop(); drag=null; document.querySelectorAll(".dragging").forEach(function(x){x.classList.remove("dragging")}); });
+
+  /* ================= edit pages ================= */
+  var fromList=false;
+  function backToList(catId){ if(fromList){ fromList=false; history.back(); } else go("menyu.html?kat="+(catId||cur)); }
+
+  /* item page */
+  function openItem(i,c){
+    var isNew=!i;
+    if(isNew) i={id:String(uid++),az:"",ru:"",descAz:"",descRu:"",price:"",img:"",ps:c.ps?"2 saat":"",people:"",hours:"",zal:"",vip:"",state:"on",branches:ALLBR.slice()};
+    E={mode:"item",i:i,c:c,isNew:isNew,img:i.img};
+    var catOpts=CATS.map(function(x){return '<option value="'+x.id+'"'+(x===c?' selected':'')+'>'+esc(x.az)+'</option>'}).join("");
+    var main=
+      '<div class="fgrp"><h4>'+I.edit+'Ad və təsvir</h4>'+langBlock("fN","Ad *",i.az,i.ru,false,"məs. Set 10")+langBlock("fD","Təsvir / tərkib",i.descAz,i.descRu,true,"məs. 2 tost, 2 kartof fri, 2 kola")+
+        '<div class="g2"><div class="fl"><label class="lbl" for="fP">Qiymət *</label><div class="money"><input class="in" id="fP" inputmode="decimal" value="'+(i.price===""?"":money(i.price))+'" placeholder="0"><span>₼</span></div></div>'+
+        '<div class="fl"><label class="lbl" for="fC">Kateqoriya</label><select class="fsel" id="fC" style="width:100%">'+catOpts+'</select></div></div></div>'+
+      imgBlock("Şəkil",i.img,"JPG, PNG və ya WebP. Sayt üçün avtomatik kiçildilir (480 və 900 px), orijinal saxlanılır.")+
+      '<div class="fgrp" id="setGrp"'+(c.ps?'':' hidden')+'><h4>'+I.gamepad+'<span lang="en">PlayStation</span> seti</h4>'+
+        '<div class="g2"><div class="fl"><label class="lbl" for="fPs">PS müddəti</label><select class="fsel" id="fPs" style="width:100%">'+
+          ["1 saat","2 saat","3 saat","Limitsiz","Yoxdur","?"].map(function(o){return '<option value="'+o+'"'+(i.ps===o?' selected':'')+'>'+(o==="?"?"Dəqiqləşdirilir (saytda “?”)":o)+'</option>'}).join("")+'</select></div>'+
+          '<div class="fl"><label class="lbl" for="fPp">Neçə nəfərlik</label><input class="in" id="fPp" value="'+esc(i.people)+'" placeholder="məs. 2–4 (istəyə bağlı)"></div></div>'+
+        '<div class="fl"><label class="lbl" for="fH">Keçərli saatlar</label><input class="in" id="fH" value="'+esc(i.hours)+'" placeholder="Boş = bütün gün · məs. 13:00–19:00"><p class="hint">Rezervasiya formasında bu saatdan kənar seçiləndə müştəriyə xəbərdarlıq çıxır.</p></div>'+
+        '<div class="g2"><div class="fl"><label class="lbl" for="fZ">Zal qiyməti</label><div class="money"><input class="in" id="fZ" inputmode="decimal" value="'+esc(i.zal)+'" placeholder="istəyə bağlı"><span>₼</span></div></div>'+
+          '<div class="fl"><label class="lbl" for="fV">VIP qiyməti</label><div class="money"><input class="in" id="fV" inputmode="decimal" value="'+esc(i.vip)+'" placeholder="istəyə bağlı"><span>₼</span></div></div></div>'+
+        '<p class="hint" style="margin-top:0">Zal/VIP qiyməti boşdursa saytda əsas qiymət göstərilir.</p></div>'+
+      branchBlock(i.branches);
+    var side=
+      '<div class="fgrp"><h4>'+I.eye+'Saytda vəziyyəti</h4><div class="states">'+
+        '<label><input type="radio" name="st" value="on"'+(i.state==="on"?' checked':'')+'>Satışda<small>Normal görünür</small></label>'+
+        '<label><input type="radio" name="st" value="out"'+(i.state==="out"?' checked':'')+'>Bitib<small>Görünür, “hazırda yoxdur” yazılır</small></label>'+
+        '<label><input type="radio" name="st" value="hidden"'+(i.state==="hidden"?' checked':'')+'>Gizli<small>Saytda görünmür</small></label></div></div>'+
+      '<div class="fgrp pvbox"><h4>'+I.ext+'Saytda belə görünəcək</h4><div id="pv"></div><p class="note">Yazdıqca yenilənir. <b>Yadda saxla</b> basılan kimi saytda görünür.</p></div>'+
+      (isNew?'':'<button type="button" class="danger" data-a="del">'+I.trash+'Məhsulu sil</button>');
+    EP.show({back:"menyu.html?kat="+c.id,crumb:"Menyu",kicker:isNew?"Yeni məhsul":nm(c.az),title:isNew?"Yeni məhsul":nm(i.az),docTitle:isNew?"Yeni məhsul":i.az,
+      main:main,side:side,saveLabel:isNew?"Əlavə et":"Yadda saxla",focus:isNew,
+      onAction:function(a){ if(a==="save") saveItem(); if(a==="del") delItem({c:E.c,i:E.i}); },
+      onLeave:function(){ backToList(E.c.id); }});
+    preview();
+  }
+  function preview(){
+    if(!E||E.mode!=="item") return;
+    var c=cat(val("fC")), name=val("fNAz")||"Məhsulun adı", desc=val("fDAz")||"Təsvir", p=parseFloat(val("fP").replace(",",".")), ps=val("fPs"), img=E.img;
+    var st=(ev.querySelector('input[name=st]:checked')||{}).value;
+    document.getElementById("setGrp").hidden=!c.ps;
+    document.getElementById("epTitle").innerHTML=val("fNAz")?nm(val("fNAz")):(E.isNew?"Yeni məhsul":"—");
+    document.getElementById("pv").innerHTML='<div class="st"'+(st==="hidden"?' style="opacity:.35"':'')+'><div class="ph">'+(img?'<img src="'+img+'" alt=""'+(st==="out"?' style="filter:grayscale(1)"':'')+'>':'<div class="placeholder" data-art="zal" style="width:100%;height:100%"></div>')+
+      (c.ps&&ps&&ps!=="Yoxdur"?'<span class="ps'+(ps==="?"?' warn':'')+'">'+I.gamepad+'PS '+esc(ps)+'</span>':'')+'</div>'+
+      '<div class="b"><h4>'+nm(name)+'</h4><p>'+esc(desc)+'</p><div class="f"><span class="price">'+(isNaN(p)?'?':money(p))+'<span class="cur">₼</span></span>'+
+      '<span class="more">'+(st==="out"?'<span style="color:var(--yellow)">Hazırda yoxdur</span>':st==="hidden"?'<span style="color:var(--faint)">Gizli</span>':'Ətraflı →')+'</span></div></div></div>';
+  }
+  ev.addEventListener("input",preview); ev.addEventListener("change",preview);
+  pickImage(ev,function(src){ if(E){E.img=src; preview();} });
+  function saveItem(){
+    clearErrs(ev);
+    var bad=null, i=E.i, price=parseFloat(val("fP").replace(",","."));
+    if(!val("fNAz")){ showAz("fN"); bad=fieldErr("fNAz","Azərbaycanca ad mütləqdir."); }
+    if(isNaN(price)||price<0){ var e2=fieldErr("fP","Qiyməti rəqəmlə yaz, məs. 19 və ya 4.5"); bad=bad||e2; }
+    var brs=checkedBranches(ev); document.getElementById("brErr").hidden=!!brs.length; if(!brs.length) bad=bad||document.getElementById("brErr");
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    var nc=cat(val("fC"));
+    i.az=val("fNAz"); i.ru=val("fNRu"); i.descAz=val("fDAz"); i.descRu=val("fDRu"); i.price=price; i.branches=brs;
+    i.state=ev.querySelector("input[name=st]:checked").value; i.img=E.img||"../_img/art/zal.svg";
+    if(nc.ps){ i.ps=val("fPs"); i.people=val("fPp"); i.hours=val("fH"); i.zal=val("fZ"); i.vip=val("fV"); }
+    if(E.isNew) nc.items.push(i); else if(nc!==E.c){ E.c.items.splice(E.c.items.indexOf(i),1); nc.items.push(i); }
+    var wasNew=E.isNew; cur=nc.id; query=""; document.getElementById("q").value=""; EP.dirty=false; E.c=nc; backToList(nc.id);
+    toast(wasNew?i.az+" əlavə edildi — saytda görünür":"Yadda saxlandı — saytda yeniləndi");
+  }
+
+  /* category page */
+  function openCat(c){
+    var isNew=!c;
+    if(isNew) c={id:"cat"+(uid++),az:"",ru:"",ps:false,icon:"",hidden:false,items:[]};
+    E={mode:"cat",c:c,isNew:isNew,img:c.icon};
+    var main='<div class="fgrp"><h4>'+I.edit+'Ad</h4>'+langBlock("cN","Ad *",c.az,c.ru,false,"məs. Qəlyan, Pizza")+'</div>'+
+      imgBlock("İkon şəkli",c.icon,"Menyuda kateqoriya adının yanında kiçik dairə kimi görünür.")+
+      '<div class="fgrp"><h4>'+I.gamepad+'Növ</h4><label class="ck" style="height:auto;padding:12px;align-items:flex-start"><input type="checkbox" id="cPs"'+(c.ps?' checked':'')+' style="margin-top:2px">'+
+        '<span><b style="display:block"><span lang="en">PlayStation</span> setləri kateqoriyası</b><small style="color:var(--muted);font-weight:500">Məhsullarda PS müddəti, nəfər sayı, keçərli saatlar və Zal/VIP qiyməti sahələri açılır. Bu kateqoriyalar menyunun əvvəlində göstərilir.</small></span></label></div>';
+    var side='<div class="fgrp"><h4>'+I.eye+'Saytda</h4><label style="display:flex;align-items:center;gap:10px;font-weight:600"><button type="button" class="sw" role="switch" aria-checked="'+!c.hidden+'" id="cVis" aria-label="Saytda görünür"></button>Kateqoriya saytda görünür</label>'+
+        '<p class="hint">Gizli kateqoriyanın məhsulları da saytda görünmür, amma silinmir.</p></div>'+
+      (isNew?'':'<div class="fgrp"><h4>'+I.menu+'Məhsullar</h4><p style="font-size:14px">Bu kateqoriyada <b>'+c.items.length+'</b> məhsul var.</p></div>'+
+        '<button type="button" class="danger" data-a="del">'+I.trash+'Kateqoriyanı sil</button>');
+    EP.show({back:"menyu.html?kat="+(isNew?cur:c.id),crumb:"Menyu",kicker:"Kateqoriya",title:isNew?"Yeni kateqoriya":nm(c.az),docTitle:isNew?"Yeni kateqoriya":c.az,
+      main:main,side:side,saveLabel:isNew?"Əlavə et":"Yadda saxla",focus:isNew,
+      onAction:function(a){ if(a==="save") saveCat(); if(a==="del") delCat(E.c); },
+      onLeave:function(){ backToList(E.isNew?cur:E.c.id); }});
+    document.getElementById("cVis").onclick=function(){ this.setAttribute("aria-checked",this.getAttribute("aria-checked")!=="true"); EP.markDirty(); };
+  }
+  function saveCat(){
+    clearErrs(ev);
+    if(!val("cNAz")){ showAz("cN"); firstErr(fieldErr("cNAz","Azərbaycanca ad mütləqdir.")); return; }
+    var c=E.c; c.az=val("cNAz"); c.ru=val("cNRu"); c.ps=document.getElementById("cPs").checked; c.hidden=document.getElementById("cVis").getAttribute("aria-checked")!=="true";
+    c.icon=E.img||"../_img/art/zal.svg";
+    var wasNew=E.isNew; if(wasNew) CATS.push(c);
+    cur=c.id; query=""; EP.dirty=false; fromList=false; go("menyu.html?kat="+c.id);
+    toast(wasNew?c.az+" kateqoriyası yaradıldı — indi məhsul əlavə et":"Kateqoriya yadda saxlandı");
+  }
+  function delCat(c){
+    var others=CATS.filter(function(x){return x!==c});
+    function doDel(to){ var k=CATS.indexOf(c); CATS.splice(k,1); cur=(to||CATS[Math.max(0,k-1)]).id; EP.dirty=false; fromList=false; go("menyu.html?kat="+cur);
+      toast(to?"Məhsullar “"+to.az+"” kateqoriyasına köçürüldü, kateqoriya silindi":c.az+" silindi"); }
+    if(!c.items.length){ ask(esc(c.az)+" silinsin?","Kateqoriya boşdur.","Sil",true).then(function(ok){ if(ok) doDel(); }); return; }
+    ask3(esc(c.az)+" silinsin?","Bu kateqoriyada <b style='color:#fff'>"+c.items.length+" məhsul</b> var. Onları başqa kateqoriyaya köçürə və ya kateqoriyanı sadəcə gizlədə bilərsən.<div style='margin-top:12px'><label class='lbl' for='mvTo'>Məhsulları köçür</label><select class='fsel' id='mvTo' style='width:100%'>"+
+      others.map(function(x){return "<option value='"+x.id+"'>"+esc(x.az)+"</option>"}).join("")+"</select></div>",
+      [["cancel","Ləğv et","btn-ghost"],["hide","Gizlət","btn-ghost"],["move","Köçür və sil","btn-primary"],["all","Hamısını sil","btn-bad"]]).then(function(r){
+      if(!r) return;
+      if(r.a==="hide"){ c.hidden=true; EP.dirty=false; fromList=false; go("menyu.html?kat="+c.id); toast(c.az+" gizlədildi"); return; }
+      if(r.a==="move"){ var to=cat(r.m.querySelector("#mvTo").value); to.items=to.items.concat(c.items); c.items=[]; doDel(to); return; }
+      if(r.a==="all") doDel();
+    });
+  }
+
+  /* ================= router ================= */
+  window.route=function(){
+    var q=new URLSearchParams(location.search);
+    if(q.get("kat")&&cat(q.get("kat"))) cur=q.get("kat");
+    var m=q.get("mehsul"), k=q.get("kateqoriya");
+    if(m){ if(m==="yeni"){ openItem(null,cat(q.get("kat"))||cat(cur)); return; } var f=findItem(m); if(f){ cur=f.c.id; openItem(f.i,f.c); return; } }
+    if(k){ if(k==="yeni"){ openCat(null); return; } if(cat(k)){ cur=k; openCat(cat(k)); return; } }
+    E=null; EP.hide(); document.title="Menyu — Dortmund Game Center Admin (maket)"; renderAll();
+  };
+  renderSide(4); // the reservations badge comes from the server in the real panel
+  route();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FAQ — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;max-width:1200px}
+.list{border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.fq{position:relative;display:grid;grid-template-columns:18px 28px minmax(0,1fr) auto 84px;align-items:center;gap:14px;padding:14px 14px 14px 10px;border-top:1px solid var(--line)}
+.fq:first-child{border-top:0;border-radius:16px 16px 0 0}
+.fq:hover{background:rgba(255,255,255,.03)}
+.fq .grip{width:18px;height:18px;color:var(--faint);cursor:grab}
+.fq .n{font-family:var(--head);font-size:20px;color:var(--faint);text-align:center}
+.fq .q{min-width:0}
+.fq .q a{font-weight:700;font-size:15px}
+.fq .q a:hover{color:var(--cyan)}
+.fq .q small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fq .q .tags{display:flex;gap:6px;margin-top:6px}
+.fq.off .q,.fq.off .n{opacity:.45}
+.fq .acts{display:flex;gap:6px;justify-content:flex-end}
+.fq .acts .iconbtn{width:36px;height:36px}
+.secard h4{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.secard h4 svg{width:16px;height:16px;color:var(--cyan)}
+.secard{padding:16px}
+.secard .t{font-family:var(--head);font-size:22px;text-transform:uppercase;line-height:1.05;margin-bottom:6px}
+.secard p{color:var(--muted);font-size:13px;margin-bottom:12px}
+/* editor */
+.tb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:-4px 0 8px}
+.tb button{height:30px;min-width:32px;padding:0 9px;border-radius:8px;border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--muted)}
+.tb button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tb .fsel{height:30px;font-size:12.5px;border-radius:8px;padding:0 28px 0 9px;background-position:right 8px center}
+.tb small{color:var(--faint);font-size:11.5px;margin-left:auto}
+/* preview: same accordion as the home page */
+.qprev{border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:2px 14px}
+.qprev details{border-top:1px solid var(--line)}
+.qprev details:first-child{border-top:0}
+.qprev summary{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-weight:700;font-size:14px;cursor:pointer}
+.qprev summary::-webkit-details-marker{display:none}
+.qprev summary i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--muted);font-size:14px}
+.qprev details p{color:var(--muted);font-size:13px;padding:0 0 12px}
+.qprev details p a{color:var(--cyan);text-decoration:underline}
+.qprev details.me summary{color:#fff}
+.qprev details:not(.me){opacity:.45}
+@media (max-width:1100px){.lay{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .fq{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q sw" "q ac";gap:6px 10px;padding:12px}
+  .fq .grip,.fq .n{display:none}
+  .fq .q{grid-area:q}.fq .sw{grid-area:sw;justify-self:end}.fq .acts{grid-area:ac}
+  .fq .q small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  #topList .btn-ghost span{display:none}
+  #topList .btn-ghost{width:40px;padding:0}
+}
+</style>
+</head>
+<body class="adm" data-page="faq">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topList">
+      <button class="iconbtn burger" data-burger aria-label="Menyu"></button>
+      <div><h1>FAQ</h1><div class="sub" id="stats"></div></div>
+      <div class="sp"></div>
+      <a class="btn btn-ghost sm" id="siteLink" href="../index.html#faq" target="_blank" rel="noopener"></a>
+      <a class="btn btn-primary sm" id="newBtn" href="?sual=yeni" data-nav></a>
+    </div>
+    <div class="top" id="topEdit" hidden></div>
+
+    <div id="listView">
+      <div class="lay">
+        <div>
+          <div class="list" id="list"></div>
+          <p class="legend" id="legend"></p>
+        </div>
+        <aside class="card secard" id="secCard"></aside>
+      </div>
+    </div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+<script src="../branches-data.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var I=ICON, ev=document.getElementById("editView"), E=null, fromList=false, uid=1;
+  /* same 7 questions as the home page. Answers use two simple marks: **qalın** and [mətn](link) */
+  var Q=[
+    ["Ödəniş necə olur?","Yerində — saytdan yalnız rezervasiya **istəyi** göndərilir. Filial səninlə əlaqə saxlayıb təsdiqləyir."],
+    ["Zal ilə VIP otağın fərqi nədir?","Zal — ümumi salon, böyük ekranlar. VIP — dostlarınla ayrıca otaq. Hansı otağın veriləcəyini filial təyin edir."],
+    ["Hansı konsollar var?","Hər üç filialda PS3 və PS4."],
+    ["Setlərə oyun vaxtı daxildir?","Bəli, PlayStation setlərinə oyun vaxtı daxildir — müddət hər setin kartında yazılıb (əksəriyyətində 2 saat)."],
+    ["Gündüz endirimi nə vaxtdır?","Hər gün 13:00–19:00, bütün filiallarda. Zal və VIP üçün qiymətlər fərqlidir."],
+    ["Neçə nəfərlik yer ayırmaq olar?","Formada 1-dən 20 nəfərə qədər seçə bilərsən. Daha böyük qrup üçün filiala zəng et."],
+    ["Matçlar hansı filialda göstərilir?","Hər matçın hansı filialda göstəriləcəyi [Matçlar](matclar.html) səhifəsində yazılıb. Oradan birbaşa yer də ayıra bilərsən."]
+  ].map(function(x,k){return {id:"q"+(k+1),qAz:x[0],qRu:"",aAz:x[1],aRu:"",hidden:false};});
+  var SEC={eyeAz:"Bilmək istədikləriniz",eyeRu:"",hAz:"Tez-tez verilən suallar",hRu:"",tAz:"Cavabını tapmadın? Bizə birbaşa yaz — ən yaxın filial cavab verəcək.",tRu:"",wa:"ehmedli"};
+  var PAGES=[["menu.html","Menyu"],["filiallar.html","Filiallar"],["matclar.html","Matçlar"],["kampaniyalar.html","Kampaniyalar"],["qalereya.html","Qalereya"],["rezervasiya.html","Rezervasiya forması"]];
+
+  document.querySelector("[data-burger]").innerHTML=I.burger;
+  document.getElementById("siteLink").innerHTML=I.ext+'<span>Saytda bax</span>';
+  document.getElementById("newBtn").innerHTML=I.plus+'<span>Sual</span>';
+
+  function find(id){for(var i=0;i<Q.length;i++)if(Q[i].id===id)return Q[i];}
+  /* **bold** and [text](url) -> safe HTML (everything else escaped) */
+  function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,t,u){return /^(https?:|[a-z0-9-]+\.html|tel:|#)/i.test(u)?'<a href="'+u+'">'+t+'</a>':t;});}
+  function plain(s){return s.replace(/\*\*(.+?)\*\*/g,"$1").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");}
+
+  /* ---------- list ---------- */
+  function renderList(){
+    var vis=Q.filter(function(q){return !q.hidden}).length, n=0;
+    var h=Q.map(function(q){
+      if(!q.hidden) n++;
+      return '<div class="fq'+(q.hidden?' off':'')+'" data-id="'+q.id+'" draggable="true">'+
+        '<span class="grip" aria-hidden="true">'+I.grip+'</span><span class="n">'+(q.hidden?'–':n)+'</span>'+
+        '<div class="q"><a href="?sual='+q.id+'" data-nav>'+esc(q.qAz)+'</a><small>'+esc(plain(q.aAz))+'</small>'+
+          '<div class="tags">'+(q.qRu&&q.aRu?'':'<span class="tg ru">RU yoxdur</span>')+(q.hidden?'<span class="tg off">Gizli</span>':'')+'</div></div>'+
+        '<button class="sw" role="switch" aria-checked="'+!q.hidden+'" data-act="vis" aria-label="Saytda göstər: '+esc(q.qAz)+'" title="Saytda göstər / gizlət"></button>'+
+        '<span class="acts"><a class="iconbtn" href="?sual='+q.id+'" data-nav aria-label="Redaktə et">'+I.edit+'</a><button class="iconbtn" data-act="more" data-pop aria-label="Daha çox" aria-haspopup="menu">'+I.more+'</button></span></div>';
+    }).join("");
+    if(!Q.length) h='<div class="empty"><b>Sual yoxdur</b>Ana səhifədə FAQ bölməsi gizlənəcək.</div>';
+    h+='<a class="addrow" href="?sual=yeni" data-nav>'+I.plus+'Sual əlavə et</a>';
+    document.getElementById("list").innerHTML=h;
+    document.getElementById("stats").textContent=Q.length+" sual · "+vis+" saytda · ana səhifənin sonunda göstərilir";
+    document.getElementById("legend").innerHTML=I.grip+'Sıranı sürükləyərək dəyiş — saytda da belə düzülür. Birinci sual saytda açıq gəlir.'+
+      (vis>8?' <span class="tg warn">'+vis+' sual — 8-dən çoxu ana səhifəni uzadır</span>':'');
+    var wa=BRANCHES.filter(function(b){return b.slug===SEC.wa})[0];
+    document.getElementById("secCard").innerHTML='<h4>'+I.edit+'Bölmənin mətni</h4><div class="t">'+esc(SEC.hAz)+'</div><p>'+esc(SEC.tAz)+'</p>'+
+      '<div class="kvs" style="margin-bottom:14px"><dt>WhatsApp düyməsi</dt><dd>'+(wa?esc(wa.name)+' · '+esc(wa.phone):'yoxdur')+'</dd><dt>Rusca</dt><dd>'+(SEC.hRu?'var':'<span class="tg ru">yoxdur</span>')+'</dd></div>'+
+      '<a class="btn btn-ghost sm" href="?bolme=metn" data-nav style="width:100%">'+I.edit+'<span>Dəyiş</span></a>';
+  }
+  document.addEventListener("click",function(e){
+    var nav=e.target.closest("[data-nav]");
+    if(nav&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); EP.guard(function(){ fromList=!EP.active; go(nav.getAttribute("href")); }); return; }
+    if(EP.active) return;
+    var a=e.target.closest("[data-act]"); if(!a) return;
+    var row=a.closest(".fq"), q=find(row.dataset.id);
+    if(a.dataset.act==="vis"){ q.hidden=!q.hidden; renderList(); toastUndo((q.hidden?"Gizlədildi: ":"Saytda göstərilir: ")+q.qAz,function(){q.hidden=!q.hidden;renderList();}); }
+    if(a.dataset.act==="more"){
+      var k=Q.indexOf(q);
+      popMenu(row,[["up","up","Yuxarı"],["down","down","Aşağı"],["copy","copy","Kopyasını yarat"],"hr",["del","trash","Sil",1]],function(m){
+        if(m==="up"&&k>0){ Q.splice(k,1); Q.splice(k-1,0,q); renderList(); }
+        if(m==="down"&&k<Q.length-1){ Q.splice(k,1); Q.splice(k+1,0,q); renderList(); }
+        if(m==="copy"){ var c=JSON.parse(JSON.stringify(q)); c.id="n"+(uid++); c.qAz+=" (kopya)"; c.hidden=true; Q.splice(k+1,0,c); renderList(); fromList=true; go("?sual="+c.id); toast("Kopya yaradıldı — gizli vəziyyətdədir"); }
+        if(m==="del") del(q);
+      });
+    }
+  });
+  sortable(document.getElementById("list"),".fq",function(a,b,after){ moveItem(Q,find(a),find(b),after); renderList(); toast("Sıra yeniləndi"); });
+  function del(q){
+    ask3("Sual silinsin?","“"+esc(q.qAz)+"” saytdan və paneldən silinəcək. Müvəqqəti çıxarmaq istəyirsənsə, <b style='color:#fff'>gizlət</b>.",
+      [["cancel","Ləğv et","btn-ghost"],["hide","Gizlət","btn-ghost"],["del","Sil","btn-bad"]]).then(function(r){
+      if(!r) return;
+      if(r.a==="hide"){ q.hidden=true; leaveTo(); toast("Gizlədildi"); }
+      if(r.a==="del"){ var k=Q.indexOf(q); Q.splice(k,1); leaveTo(); toastUndo("Sual silindi",function(){Q.splice(k,0,q);renderList();}); }
+    });
+  }
+  function leaveTo(){ if(EP.active){ EP.dirty=false; backToList(); } else renderList(); }
+  function backToList(){ if(fromList){ fromList=false; history.back(); } else go("faq.html"); }
+
+  /* ---------- question page ---------- */
+  function toolbar(id){
+    return '<div class="tb" data-tb="'+id+'"><button type="button" data-fmt="b" title="Qalın (seçilmiş mətn)"><b>B</b></button>'+
+      '<select class="fsel" data-link aria-label="Link əlavə et"><option value="">+ Link…</option>'+PAGES.map(function(p){return '<option value="'+p[0]+'">'+p[1]+' səhifəsi</option>'}).join("")+'<option value="url">Başqa ünvan…</option></select>'+
+      '<small>**qalın** · [mətn](link)</small></div>';
+  }
+  function openEdit(q){
+    var isNew=!q; if(isNew) q={id:"n"+(uid++),qAz:"",qRu:"",aAz:"",aRu:"",hidden:false};
+    E={q:q,isNew:isNew};
+    var main='<div class="fgrp"><h4>'+I.help+'Sual</h4>'+langBlock("fQ","Sual *",q.qAz,q.qRu,false,"məs. Ad günü keçirmək olar?")+'</div>'+
+      '<div class="fgrp"><h4>'+I.note+'Cavab</h4>'+toolbar("fA")+langBlock("fA","Cavab *",q.aAz,q.aRu,true,"Qısa və aydın: 1–3 cümlə")+
+      '<p class="hint">Mətni seçib <b>B</b> bas — qalın olur. Saytın səhifəsinə keçid üçün “+ Link” seç.</p></div>';
+    var pos=Q.indexOf(q)<0?Q.filter(function(x){return !x.hidden}).length+1:Q.filter(function(x){return !x.hidden}).indexOf(q)+1;
+    var side='<div class="fgrp"><h4>'+I.eye+'Saytda</h4><div class="states">'+
+        '<label><input type="radio" name="fv" value="show"'+(q.hidden?'':' checked')+'>Göstər<small>Ana səhifənin FAQ bölməsində</small></label>'+
+        '<label><input type="radio" name="fv" value="hide"'+(q.hidden?' checked':'')+'>Gizli<small>Saytda görünmür, silinmir</small></label></div></div>'+
+      '<div class="fgrp pvbox"><h4>'+I.ext+'Saytda belə görünəcək</h4><div class="qprev" id="fPv"></div><p class="note">Sırası: <b id="fPos">'+(pos||1)+'</b> · sıranı siyahıda sürükləyərək dəyiş.</p></div>'+
+      (isNew?'':'<button type="button" class="danger" data-a="del">'+I.trash+'Sualı sil</button>');
+    EP.show({back:"faq.html",crumb:"FAQ",kicker:isNew?"Yeni":"Sual",title:isNew?"Yeni sual":esc(q.qAz),docTitle:isNew?"Yeni sual":q.qAz,
+      main:main,side:side,saveLabel:isNew?"Əlavə et":"Yadda saxla",focus:isNew,
+      onAction:function(a){ if(a==="save") save(); if(a==="del") del(E.q); },onLeave:backToList});
+    preview();
+  }
+  function preview(){
+    if(!E||E.sec) return;
+    var qa=val("fQAz"), aa=val("fAAz"), list=Q.filter(function(x){return !x.hidden&&x!==E.q}).slice(0,2);
+    var me='<details class="me" open><summary>'+esc(qa||"Sual")+'<i>–</i></summary><p>'+(aa?md(aa):'Cavab')+'</p></details>';
+    document.getElementById("fPv").innerHTML=list.map(function(x){return '<details><summary>'+esc(x.qAz)+'<i>+</i></summary></details>'}).join("")+me;
+    document.getElementById("epTitle").textContent=qa||(E.isNew?"Yeni sual":"—");
+  }
+  ev.addEventListener("input",preview); ev.addEventListener("change",preview);
+  /* toolbar: bold + link insert, on the language that is open */
+  function activeTa(box){ var id=box.dataset.tb; var ru=document.getElementById(id+"Ru"); return ru&&!ru.hidden?ru:document.getElementById(id+"Az"); }
+  function wrap(ta,before,after,ph){
+    var s=ta.selectionStart,e=ta.selectionEnd,sel=ta.value.slice(s,e)||ph;
+    ta.value=ta.value.slice(0,s)+before+sel+after+ta.value.slice(e); ta.focus(); ta.setSelectionRange(s+before.length,s+before.length+sel.length);
+    ta.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  ev.addEventListener("click",function(e){ var b=e.target.closest("[data-fmt]"); if(!b) return; wrap(activeTa(b.closest("[data-tb]")),"**","**","qalın mətn"); });
+  ev.addEventListener("change",function(e){
+    if(!e.target.matches("[data-link]")) return; var v=e.target.value, box=e.target.closest("[data-tb]"); e.target.value=""; if(!v) return;
+    var ta=activeTa(box);
+    if(v==="url"){ wrap(ta,"[","](https://)","mətn"); return; }
+    var name=PAGES.filter(function(p){return p[0]===v})[0][1]; wrap(ta,"[","]("+v+")",name);
+  });
+  function save(){
+    clearErrs(ev); var bad=null, qa=val("fQAz"), aa=val("fAAz");
+    if(!qa){ showAz("fQ"); bad=fieldErr("fQAz","Azərbaycanca sual mütləqdir."); }
+    if(!aa){ var e2=fieldErr("fAAz","Cavabı yaz."); if(!bad) showAz("fA"); bad=bad||e2; }
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    var q=E.q; q.qAz=qa; q.qRu=val("fQRu"); q.aAz=aa; q.aRu=val("fARu"); q.hidden=ev.querySelector("input[name=fv]:checked").value==="hide";
+    var wasNew=E.isNew; if(wasNew) Q.push(q);
+    EP.dirty=false; backToList(); toast(wasNew?"Sual əlavə edildi — siyahının sonunda":"Yadda saxlandı — saytda yeniləndi");
+  }
+
+  /* ---------- section text page ---------- */
+  function openSection(){
+    E={sec:true};
+    var main='<div class="fgrp"><h4>'+I.edit+'Mətn</h4>'+langBlock("sE","Kiçik başlıq",SEC.eyeAz,SEC.eyeRu,false,"Bilmək istədikləriniz")+
+        langBlock("sH","Başlıq *",SEC.hAz,SEC.hRu,false,"Tez-tez verilən suallar")+langBlock("sT","Mətn",SEC.tAz,SEC.tRu,true,"Başlığın altındakı qısa mətn")+'</div>'+
+      '<div class="fgrp"><h4>'+I.wa+'WhatsApp düyməsi</h4><select class="fsel" id="sWa" style="width:100%"><option value="">Düymə olmasın</option>'+
+        BRANCHES.map(function(b){return '<option value="'+b.slug+'"'+(SEC.wa===b.slug?' selected':'')+'>'+esc(b.name)+' — '+esc(b.phone)+'</option>'}).join("")+'</select>'+
+        '<p class="hint">Nömrə filialın səhifəsindən götürülür — orada dəyişsən, burada da dəyişir.</p></div>';
+    var side='<div class="fgrp pvbox"><h4>'+I.ext+'Saytda belə görünəcək</h4><div id="sPv"></div></div>';
+    EP.show({back:"faq.html",crumb:"FAQ",kicker:"Bölmə",title:"Bölmənin mətni",main:main,side:side,focus:false,
+      onAction:function(a){ if(a!=="save") return; clearErrs(ev);
+        if(!val("sHAz")){ showAz("sH"); firstErr(fieldErr("sHAz","Başlıq mütləqdir.")); return; }
+        SEC={eyeAz:val("sEAz"),eyeRu:val("sERu"),hAz:val("sHAz"),hRu:val("sHRu"),tAz:val("sTAz"),tRu:val("sTRu"),wa:val("sWa")};
+        EP.dirty=false; backToList(); toast("Yadda saxlandı — saytda yeniləndi"); },
+      onLeave:backToList});
+    secPv();
+  }
+  function secPv(){
+    if(!E||!E.sec) return; var wa=BRANCHES.filter(function(b){return b.slug===val("sWa")})[0];
+    document.getElementById("sPv").innerHTML='<span class="eyebrow" style="font-size:11px">'+esc(val("sEAz"))+'</span>'+
+      '<div style="font-family:var(--head);font-size:26px;text-transform:uppercase;line-height:1.05;margin:6px 0 8px">'+esc(val("sHAz")||"Başlıq")+'</div>'+
+      '<p style="color:var(--muted);font-size:13px;margin-bottom:10px">'+esc(val("sTAz"))+'</p>'+
+      (wa?'<span class="btn btn-ghost xs" style="color:var(--green)">'+I.wa+'<span style="color:#fff">WhatsApp-da yaz</span></span>':'');
+  }
+  ev.addEventListener("input",secPv); ev.addEventListener("change",secPv);
+
+  window.route=function(){
+    var p=new URLSearchParams(location.search), s=p.get("sual");
+    if(p.get("bolme")){ openSection(); return; }
+    if(s){ if(s==="yeni"){ openEdit(null); return; } if(find(s)){ openEdit(find(s)); return; } }
+    E=null; EP.hide(); document.title="FAQ — Dortmund Game Center Admin (maket)"; renderList();
+  };
+  renderSide(4);
+  route();
+})();
+</script>
+</body>
+</html>

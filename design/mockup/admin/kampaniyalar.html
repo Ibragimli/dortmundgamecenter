@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kampaniyalar — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar2 .sp{flex:1}
+.list{border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.cr{position:relative;display:grid;grid-template-columns:18px 64px minmax(0,1fr) 190px 128px 40px 84px;align-items:center;gap:14px;padding:12px 14px 12px 10px;border-top:1px solid var(--line)}
+.cr:first-child{border-top:0}
+.cr:hover{background:rgba(255,255,255,.03)}
+.cr.dragging{opacity:.35}
+.cr.drop-before::before{content:"";position:absolute;left:8px;right:8px;top:-2px;height:3px;border-radius:2px;background:var(--cyan)}
+.cr.drop-after::after{content:"";position:absolute;left:8px;right:8px;bottom:-2px;height:3px;border-radius:2px;background:var(--cyan)}
+.cr .grip{width:18px;height:18px;color:var(--faint);cursor:grab}
+.sw8{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 26%,#261650) center/cover;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
+.sw8 svg{width:28px;height:28px}
+.cr .nm{min-width:0}
+.cr .nm a{font-weight:700;font-size:15px}
+.cr .nm a:hover{color:var(--cyan)}
+.cr .nm .bd{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:6px;margin-right:8px;vertical-align:2px;color:#170B2E;background:var(--c)}
+.cr .nm small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr .nm .tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tg.smp{color:var(--muted);background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.2)}
+.cr .wn{font-size:13px;font-weight:600}
+.cr .wn small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:3px}
+.pill.act{color:#7BE79A;background:rgba(69,212,106,.12);border-color:rgba(69,212,106,.35)}
+.pill.soon{color:#7FDDF7;background:rgba(60,200,240,.12);border-color:rgba(60,200,240,.35)}
+.pill.end{color:var(--faint);background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.pill.draft{color:#F8D777;background:rgba(245,200,66,.1);border-color:rgba(245,200,66,.35)}
+.star{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:var(--faint);transition:color .15s,background .15s}
+.star:hover{background:rgba(255,255,255,.06);color:#fff}
+.star svg{width:20px;height:20px}
+.star.on{color:var(--yellow)}
+.star.on svg{fill:var(--yellow)}
+.cr .acts{display:flex;gap:6px;justify-content:flex-end}
+.cr .acts .iconbtn{width:36px;height:36px}
+.cr.st-end .sw8,.cr.st-end .nm,.cr.st-draft .sw8{opacity:.5}
+.addrow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-top:1px dashed rgba(255,255,255,.14);color:var(--muted);font-weight:700;font-size:13.5px}
+.addrow:hover{color:#fff;background:rgba(255,255,255,.03)}
+.addrow svg{width:18px;height:18px}
+.legend{font-size:12.5px;color:var(--muted);margin-top:10px;display:flex;gap:6px;align-items:center}
+.legend svg{width:15px;height:15px;color:var(--yellow);fill:var(--yellow)}
+
+/* editor bits */
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches label{position:relative;width:44px;height:44px;border-radius:12px;cursor:pointer;background:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+.swatches input,.shapes input,.dayc input,.zoneo input{position:absolute;opacity:0;pointer-events:none}
+.swatches label:has(input:checked){outline:3px solid #fff;outline-offset:3px}
+.swatches label:has(input:focus-visible),.shapes label:has(input:focus-visible),.dayc label:has(input:focus-visible),.zoneo label:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:3px}
+.shapes{display:flex;gap:10px}
+.shapes label{width:52px;height:52px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.shapes label svg{width:26px;height:26px}
+.shapes label:has(input:checked){border-color:#fff;background:rgba(255,255,255,.08)}
+.seg3{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg3 label{flex:1;min-width:140px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);cursor:pointer;font-weight:700;font-size:13.5px}
+.seg3 label small{font-weight:500;color:var(--muted);font-size:11.5px}
+.seg3 input{position:absolute;opacity:0;pointer-events:none}
+.seg3 label:has(input:checked){border-color:var(--magenta);background:rgba(208,40,154,.1)}
+.dayc{display:flex;gap:6px;flex-wrap:wrap}
+.dayc label{min-width:46px;height:40px;padding:0 10px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.dayc label:has(input:checked){border-color:var(--cyan);background:rgba(60,200,240,.12);color:#fff}
+.quick{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
+.quick button{font-size:12px;font-weight:700;color:var(--cyan);padding:4px 8px;border-radius:8px;background:rgba(60,200,240,.08)}
+.quick button:hover{background:rgba(60,200,240,.16)}
+.when-out{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);font-size:14px}
+.when-out span{color:var(--muted);font-size:12.5px;font-weight:600}
+.zoneo{display:flex;gap:6px}
+.zoneo label{flex:1;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.zoneo label:has(input:checked){border-color:var(--magenta);color:#fff;background:rgba(208,40,154,.12)}
+.feat{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.feat input{width:18px;height:18px;accent-color:var(--yellow);margin-top:2px}
+.feat b{display:block}
+.feat small{color:var(--muted);font-size:12px}
+/* preview card (same look as kampaniyalar.html on the site) */
+.cprev{position:relative;overflow:hidden;border-radius:18px;padding:18px;min-height:220px;display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--c) 24%,#2A1858),#1D1038 75%);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.cprev .wm{position:absolute;right:-18px;top:-18px;width:120px;height:120px;color:var(--c);opacity:.18}
+.cprev .im{margin:-18px -18px 6px;height:130px;background:center/cover}
+.cprev .bd{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:7px;color:#170B2E;background:var(--c)}
+.cprev h3{font-family:var(--head);font-size:26px;text-transform:uppercase;line-height:1.05}
+.cprev p{color:var(--muted);font-size:13.5px}
+.cprev .w{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.cprev .w span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08)}
+.cprev .cta{align-self:flex-start;margin-top:6px;font-size:13px;font-weight:700;color:#fff;background:var(--magenta);padding:8px 14px;border-radius:999px}
+.stline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+
+@media (max-width:1240px){
+  .cr{grid-template-columns:18px 56px minmax(0,1fr) 150px 120px 40px 84px}
+  .sw8{width:56px;height:56px}
+}
+@media (max-width:980px){
+  .cr{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"sw nm st" "sw wn ac";gap:6px 12px}
+  .cr .grip{display:none}
+  .cr .sw8{grid-area:sw;align-self:start}
+  .cr .nm{grid-area:nm}
+  .cr .wn{grid-area:wn}
+  .cr .stc{grid-area:st;justify-self:end}
+  .cr .star{display:none}
+  .cr .acts{grid-area:ac}
+}
+@media (max-width:700px){
+  #topList .btn-ghost span{display:none}
+  #topList .btn-ghost{width:40px;padding:0}
+  .cr .wn small{display:none}
+}
+</style>
+</head>
+<body class="adm" data-page="kampaniyalar">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topList">
+      <button class="iconbtn burger" data-burger aria-label="Menyu"></button>
+      <div><h1>Kampaniyalar</h1><div class="sub" id="stats"></div></div>
+      <div class="sp"></div>
+      <a class="btn btn-ghost sm" id="siteLink" href="../kampaniyalar.html" target="_blank" rel="noopener"></a>
+      <a class="btn btn-primary sm" id="newBtn" href="?kampaniya=yeni" data-nav></a>
+    </div>
+    <div class="top" id="topEdit" hidden></div>
+
+    <div id="listView">
+      <div class="bar2">
+        <div class="tabs" id="fTabs" role="tablist" aria-label="Vəziyyət"></div>
+        <div class="sp"></div>
+        <select class="fsel" id="fBr" aria-label="Filial"></select>
+      </div>
+      <div class="list" id="list"></div>
+      <p class="legend"><span id="legIc"></span>Ulduzlu kampaniya ana səhifədə göstərilir (yalnız biri). Sıranı sürükləyərək dəyiş — saytda da belə düzülür.</p>
+    </div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+<script src="../branches-data.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var I=ICON, BR=BRANCHES, ALL=BR.map(function(b){return b.slug});
+  var COLORS={yellow:"#F5C842",cyan:"#3CC8F0",magenta:"#D0289A",green:"#45D46A",red:"#F04452"};
+  var SH={
+    plus:'<svg viewBox="0 0 40 40"><path fill="currentColor" d="M15 0h10v15h15v10H25v15H15V25H0V15h15z"/></svg>',
+    sq:'<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" fill="none" stroke="currentColor" stroke-width="7"/></svg>',
+    tr:'<svg viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" d="M20 6 36 35H4z"/></svg>',
+    ci:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="7"/></svg>'
+  };
+  var DAYS=[[1,"B.e."],[2,"Ç.a."],[3,"Ç."],[4,"C.a."],[5,"C."],[6,"Ş."],[0,"B."]];
+  function d(s){return s||"";}
+  /* same campaigns as the public mockup (kampaniyalar.html); only "Gündüz setləri" is real */
+  var C=[
+    {id:"gunduz",sample:false,color:"yellow",shape:"plus",badgeAz:"Xüsusi endirim",titleAz:"Gündüz setləri",textAz:"Fast food + PlayStation setləri günorta saatlarında xüsusi qiymətlə. Zal və VIP üçün ayrıca qiymətlər.",
+     termsAz:"Setlər yalnız göstərilən saatlarda keçərlidir.",img:"../_img/menu/09-fast-food-ve-playstation-setleri__set-2-lg.webp",period:"always",start:"",end:"",days:[0,1,2,3,4,5,6],from:"13:00",to:"19:00",branches:ALL.slice(),zone:"both",cta:"menu",hidden:false},
+    {id:"mac",sample:true,color:"red",shape:"ci",badgeAz:"Matç günü",titleAz:"Matç gecəsi seti",textAz:"Böyük matç günlərində zal üçün xüsusi set — dostlarla birlikdə izləmək üçün.",termsAz:"",img:"",period:"range",start:"2026-12-01",end:"2026-12-10",days:[0,1,2,3,4,5,6],from:"",to:"",branches:ALL.slice(),zone:"Zal",cta:"rez",hidden:false},
+    {id:"adgunu",sample:true,color:"cyan",shape:"sq",badgeAz:"Ad günü",titleAz:"Ad günü paketi",textAz:"Ad gününü VIP otaqda qeyd et — paket şərtlərini filialdan öyrən.",termsAz:"",img:"",period:"always",start:"",end:"",days:[0,1,2,3,4,5,6],from:"",to:"",branches:ALL.slice(),zone:"VIP",cta:"rez",hidden:false},
+    {id:"telebe",sample:true,color:"green",shape:"tr",badgeAz:"Tələbə",titleAz:"Tələbə endirimi",textAz:"Tələbə biletini göstər — həftə içi günorta saatlarında xüsusi təklif.",termsAz:"",img:"",period:"range",start:"",end:"2027-01-31",days:[1,2,3,4,5],from:"",to:"",branches:["ehmedli","xalqlar-dostlugu"],zone:"Zal",cta:"rez",hidden:false},
+    {id:"yeniil",sample:true,color:"magenta",shape:"plus",badgeAz:"Bayram",titleAz:"Yeni il gecəsi",textAz:"31 dekabr gecəsi PlayStation turniri və bayram menyusu.",termsAz:"",img:"",period:"range",start:"2026-12-31",end:"2026-12-31",days:[0,1,2,3,4,5,6],from:"",to:"",branches:ALL.slice(),zone:"both",cta:"rez",hidden:false},
+    {id:"fifa",sample:true,color:"cyan",shape:"sq",badgeAz:"Turnir",titleAz:"FIFA turniri",textAz:"Ayın son şənbəsi — qeydiyyat filialda.",termsAz:"",img:"",period:"range",start:"2026-12-27",end:"2026-12-27",days:[0,1,2,3,4,5,6],from:"",to:"",branches:["bakixanov"],zone:"Zal",cta:"rez",hidden:false},
+    {id:"payiz",sample:true,color:"green",shape:"ci",badgeAz:"Endirim",titleAz:"Payız həftəsonları",textAz:"Həftəsonu səhər saatlarında zal üçün xüsusi qiymət.",termsAz:"",img:"",period:"range",start:"2026-10-01",end:"2026-11-30",days:[6,0],from:"12:00",to:"15:00",branches:ALL.slice(),zone:"Zal",cta:"rez",hidden:false}
+  ].map(function(c){ c.titleRu=c.badgeRu=c.textRu=c.termsRu=""; return c; });
+  var featured="gunduz", filt="all", brF="", uid=1, ev=document.getElementById("editView"), E=null, fromList=false;
+
+  document.querySelector("[data-burger]").innerHTML=I.burger;
+  document.getElementById("siteLink").innerHTML=I.ext+'<span>Saytda bax</span>';
+  document.getElementById("newBtn").innerHTML=I.plus+'<span>Kampaniya</span>';
+  document.getElementById("legIc").outerHTML=I.star;
+  document.getElementById("fBr").innerHTML='<option value="">Bütün filiallar</option>'+BR.map(function(b){return '<option value="'+b.slug+'">'+esc(b.name)+'</option>'}).join("");
+
+  /* ---------- dates & the automatic "when" text ---------- */
+  var MON=AZD.MON;
+  var DAT={aprel:"aprelə"}, ABL={aprel:"apreldən"}; // vowel harmony exceptions
+  function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+  function today(){var t=new Date();t.setHours(0,0,0,0);return t;}
+  function dm(s){var x=pd(s);return x.getDate()+" "+MON[x.getMonth()]+(x.getFullYear()!==today().getFullYear()&&x.getFullYear()!==today().getFullYear()+1?" "+x.getFullYear():"");}
+  function untilTxt(s){var x=pd(s),m=MON[x.getMonth()];return x.getDate()+" "+(DAT[m]||m+"a")+" qədər";}
+  function fromTxt(s){var x=pd(s),m=MON[x.getMonth()];return x.getDate()+" "+(ABL[m]||m+"dan");}
+  function daysTxt(ds){
+    var s=ds.slice().sort().join(",");
+    if(ds.length===7) return "Hər gün"; if(s==="1,2,3,4,5") return "Həftə içi"; if(s==="0,6") return "Həftəsonu";
+    return DAYS.filter(function(x){return ds.indexOf(x[0])>=0}).map(function(x){return x[1]}).join(", ");
+  }
+  function whenTxt(c){
+    var parts=[];
+    if(c.period==="range"){
+      if(c.start&&c.end){ if(c.start===c.end) parts.push(dm(c.start)); else { var a=pd(c.start),b=pd(c.end);
+        parts.push(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?a.getDate()+" – "+dm(c.end):dm(c.start)+" – "+dm(c.end)); } }
+      else if(c.end) parts.push(untilTxt(c.end)); else if(c.start) parts.push(fromTxt(c.start));
+    }
+    if(c.days.length&&c.days.length<7) parts.push(daysTxt(c.days)); else if(!parts.length) parts.push(c.from?"Hər gün":"Daimi");
+    if(c.from&&c.to) parts.push(c.from+" – "+c.to);
+    return parts.join(" · ");
+  }
+  function status(c){
+    if(c.hidden) return {k:"draft",t:"Gizli"};
+    var t=today();
+    if(c.period==="range"&&c.start&&pd(c.start)>t) return {k:"soon",t:"Tezliklə",sub:fromTxt(c.start)};
+    if(c.period==="range"&&c.end&&pd(c.end)<t) return {k:"end",t:"Bitib",sub:"saytda görünmür"};
+    if(c.period==="range"&&c.end){ var left=Math.round((pd(c.end)-t)/864e5); if(left<=3) return {k:"act",t:"Aktiv",sub:left===0?"bu gün bitir":"son "+(left+1)+" gün"}; }
+    return {k:"act",t:"Aktiv"};
+  }
+  function brTxt(list){return list.length===ALL.length?"Bütün filiallar":list.map(function(s){return BR.filter(function(b){return b.slug===s})[0].name}).join(", ");}
+  function zoneTxt(z){return z==="both"?"Zal və VIP":z;}
+  function find(id){for(var i=0;i<C.length;i++)if(C[i].id===id)return C[i];}
+
+  /* ---------- list ---------- */
+  function renderList(){
+    var src=C.filter(function(c){return !brF||c.branches.indexOf(brF)>=0});
+    var T=[["all","Hamısı"],["act","Aktiv"],["soon","Tezliklə"],["end","Bitib"],["draft","Gizli"]];
+    document.getElementById("fTabs").innerHTML=T.map(function(t){
+      var n=src.filter(function(c){return t[0]==="all"||status(c).k===t[0]}).length;
+      return '<button role="tab" aria-selected="'+(filt===t[0])+'" class="'+(filt===t[0]?'on':'')+'" data-f="'+t[0]+'">'+t[1]+'<small>'+n+'</small></button>';
+    }).join("");
+    var rows=src.filter(function(c){return filt==="all"||status(c).k===filt});
+    var h=rows.map(function(c){
+      var st=status(c), col=COLORS[c.color];
+      return '<div class="cr st-'+st.k+'" data-id="'+c.id+'" draggable="true" style="--c:'+col+'">'+
+        '<span class="grip" aria-hidden="true">'+I.grip+'</span>'+
+        '<div class="sw8"'+(c.img?' style="background-image:url('+c.img+')"':'')+'>'+(c.img?'':SH[c.shape])+'</div>'+
+        '<div class="nm"><span class="bd">'+esc(c.badgeAz||"Kampaniya")+'</span><a href="?kampaniya='+c.id+'" data-nav>'+esc(c.titleAz)+'</a><small>'+esc(c.textAz)+'</small>'+
+          '<div class="tags">'+(c.sample?'<span class="tg smp">nümunə</span>':'')+(c.titleRu?'':'<span class="tg ru">RU yoxdur</span>')+'</div></div>'+
+        '<div class="wn">'+esc(whenTxt(c))+'<small>'+esc(brTxt(c.branches))+' · '+zoneTxt(c.zone)+'</small></div>'+
+        '<div class="stc"><span class="pill '+st.k+'">'+st.t+'</span>'+(st.sub?'<small style="display:block;font-size:11.5px;color:var(--faint);margin-top:4px">'+st.sub+'</small>':'')+'</div>'+
+        '<button class="star'+(featured===c.id?' on':'')+'" data-act="feat" aria-pressed="'+(featured===c.id)+'" aria-label="Ana səhifədə göstər" title="Ana səhifədə göstər">'+I.star+'</button>'+
+        '<span class="acts"><a class="iconbtn" href="?kampaniya='+c.id+'" data-nav aria-label="Redaktə et">'+I.edit+'</a><button class="iconbtn" data-act="more" aria-label="Daha çox" aria-haspopup="menu">'+I.more+'</button></span></div>';
+    }).join("");
+    if(!rows.length) h='<div class="empty"><b>Kampaniya yoxdur</b>Bu filtrdə kampaniya tapılmadı.</div>';
+    h+='<a class="addrow" href="?kampaniya=yeni" data-nav>'+I.plus+'Kampaniya əlavə et</a>';
+    document.getElementById("list").innerHTML=h;
+    var act=C.filter(function(c){return status(c).k==="act"}).length;
+    document.getElementById("stats").textContent=C.length+" kampaniya · "+act+" aktiv · bitənlər saytdan avtomatik gizlənir";
+  }
+
+  var openPop=null;
+  document.addEventListener("click",function(e){
+    if(openPop&&!e.target.closest(".pop")&&!e.target.closest('[data-act="more"]')){openPop.remove();openPop=null;}
+    var nav=e.target.closest("[data-nav]");
+    if(nav&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); fromList=true; go(nav.getAttribute("href")); return; }
+    if(EP.active) return;
+    var f=e.target.closest("[data-f]"); if(f){ filt=f.dataset.f; renderList(); return; }
+    var a=e.target.closest("[data-act]"); if(!a) return;
+    var row=a.closest(".cr"), c=row&&find(row.dataset.id);
+    if(a.dataset.act==="feat"){ var old=featured; if(featured===c.id) return; featured=c.id; renderList();
+      toastUndo("“"+c.titleAz+"” ana səhifədə göstərilir",function(){featured=old;renderList();}); }
+    if(a.dataset.act==="more") more(row,c);
+  });
+  document.getElementById("fBr").addEventListener("change",function(e){brF=e.target.value;renderList();});
+  function more(row,c){
+    if(openPop){openPop.remove();openPop=null;}
+    var p=document.createElement("div"); p.className="pop"; p.setAttribute("role","menu");
+    p.innerHTML='<button role="menuitem" data-m="vis">'+(c.hidden?I.eye+'Saytda göstər':I.eyeoff+'Gizlət')+'</button><button role="menuitem" data-m="copy">'+I.copy+'Kopyasını yarat</button><hr><button role="menuitem" class="bad" data-m="del">'+I.trash+'Sil</button>';
+    row.appendChild(p); openPop=p; p.querySelector("button").focus();
+    p.addEventListener("click",function(e){
+      var b=e.target.closest("[data-m]"); if(!b) return; p.remove(); openPop=null;
+      if(b.dataset.m==="vis"){ c.hidden=!c.hidden; renderList(); toastUndo(c.titleAz+(c.hidden?" gizlədildi":" saytda göstərilir"),function(){c.hidden=!c.hidden;renderList();}); }
+      if(b.dataset.m==="copy"){ var cp=JSON.parse(JSON.stringify(c)); cp.id="k"+(uid++); cp.titleAz=c.titleAz+" (kopya)"; cp.hidden=true; cp.sample=false; C.splice(C.indexOf(c)+1,0,cp); renderList(); toast("Kopya yaradıldı — gizli vəziyyətdədir"); fromList=true; go("?kampaniya="+cp.id); }
+      if(b.dataset.m==="del") del(c);
+    });
+  }
+  function del(c){
+    ask3(esc(c.titleAz)+" silinsin?","Silinən kampaniya geri qaytarılmır. Sonra yenidən işlətmək istəyirsənsə, <b style='color:#fff'>gizlət</b>.",
+      [["cancel","Ləğv et","btn-ghost"],["hide","Gizlət","btn-ghost"],["del","Həmişəlik sil","btn-bad"]]).then(function(r){
+      if(!r) return;
+      if(r.a==="hide"){ c.hidden=true; leaveTo(); toast(c.titleAz+" gizlədildi"); }
+      if(r.a==="del"){ var k=C.indexOf(c); C.splice(k,1); var wasF=featured===c.id; if(wasF) featured=null; leaveTo();
+        toastUndo(c.titleAz+" silindi"+(wasF?" — ana səhifə üçün başqa kampaniyanı ulduzla":""),function(){C.splice(k,0,c);if(wasF)featured=c.id;renderList();}); }
+    });
+  }
+  function leaveTo(){ if(EP.active){ EP.dirty=false; backToList(); } else renderList(); }
+
+  /* drag to reorder */
+  var drag=null;
+  function pos(el,e){var r=el.getBoundingClientRect();return e.clientY<r.top+r.height/2?"before":"after";}
+  function clr(){document.querySelectorAll(".drop-before,.drop-after").forEach(function(x){x.classList.remove("drop-before","drop-after")});}
+  document.addEventListener("dragstart",function(e){var r=e.target.closest&&e.target.closest(".cr");if(!r)return;drag=r.dataset.id;r.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",drag);});
+  document.addEventListener("dragover",function(e){if(!drag)return;var el=e.target.closest(".cr");if(!el)return;e.preventDefault();clr();el.classList.add("drop-"+pos(el,e));});
+  document.addEventListener("drop",function(e){if(!drag)return;var el=e.target.closest(".cr");if(!el){clr();return;}e.preventDefault();
+    var a=find(drag),b=find(el.dataset.id); if(a!==b){C.splice(C.indexOf(a),1);C.splice(C.indexOf(b)+(pos(el,e)==="after"?1:0),0,a);toast("Sıra yeniləndi");} clr();drag=null;renderList();});
+  document.addEventListener("dragend",function(){clr();drag=null;document.querySelectorAll(".dragging").forEach(function(x){x.classList.remove("dragging")});});
+
+  /* ---------- edit page ---------- */
+  function backToList(){ if(fromList){ fromList=false; history.back(); } else go("kampaniyalar.html"); }
+  function openEdit(c){
+    var isNew=!c;
+    if(isNew) c={id:"k"+(uid++),sample:false,color:"magenta",shape:"plus",badgeAz:"",badgeRu:"",titleAz:"",titleRu:"",textAz:"",textRu:"",termsAz:"",termsRu:"",img:"",period:"range",start:"",end:"",days:[0,1,2,3,4,5,6],from:"",to:"",branches:ALL.slice(),zone:"both",cta:"rez",hidden:false};
+    E={c:c,isNew:isNew,img:c.img};
+    var times=['<option value="">—</option>']; for(var h=10;h<=24;h++){ ["00","30"].forEach(function(m){ if(h===24&&m==="30") return; var v=(h===24?"00":String(h).padStart(2,"0"))+":"+m; times.push('<option>'+v+'</option>'); }); }
+    var tsel=function(id,v){return '<select class="fsel" id="'+id+'" style="width:100%">'+times.join("").replace('<option>'+v+'</option>','<option selected>'+v+'</option>')+'</select>';};
+    var main=
+      '<div class="fgrp"><h4>'+I.edit+'Mətn</h4>'+langBlock("kT","Başlıq *",c.titleAz,c.titleRu,false,"məs. Gündüz setləri")+langBlock("kB","Nişan yazısı",c.badgeAz,c.badgeRu,false,"məs. Xüsusi endirim, Turnir, Bayram")+
+        langBlock("kX","Qısa mətn",c.textAz,c.textRu,true,"1–2 cümlə: nə təklif olunur")+langBlock("kS","Şərtlər",c.termsAz,c.termsRu,true,"Detal pəncərəsində görünür (istəyə bağlı)")+'</div>'+
+      '<div class="fgrp"><h4>'+I.img+'Görünüş</h4><div class="g2"><div class="fl"><span class="lbl">Rəng</span><div class="swatches">'+
+        Object.keys(COLORS).map(function(k){return '<label style="--c:'+COLORS[k]+'" title="'+k+'"><input type="radio" name="kc" value="'+k+'"'+(c.color===k?' checked':'')+' aria-label="'+k+'"></label>'}).join("")+'</div></div>'+
+        '<div class="fl"><span class="lbl">Simvol</span><div class="shapes">'+Object.keys(SH).map(function(k){return '<label style="color:'+COLORS[c.color]+'"><input type="radio" name="ks" value="'+k+'"'+(c.shape===k?' checked':'')+' aria-label="'+k+'">'+SH[k]+'</label>'}).join("")+'</div></div></div></div>'+
+      imgBlock("Şəkil (istəyə bağlı)",c.img,"Varsa kartın yuxarısında görünür. Yoxdursa rəng və simvol işlədilir.")+
+      '<div class="fgrp"><h4>'+I.clock+'Nə vaxt</h4>'+
+        '<div class="seg3"><label><input type="radio" name="kp" value="always"'+(c.period==="always"?' checked':'')+'>Daimi<small>Özün dayandırana qədər</small></label>'+
+        '<label><input type="radio" name="kp" value="range"'+(c.period==="range"?' checked':'')+'>Tarixlə<small>Başlama və/və ya bitmə günü</small></label></div>'+
+        '<div class="g2" id="kRange"'+(c.period==="range"?'':' hidden')+'><div class="fl"><label class="lbl" for="kSt">Başlayır</label><input class="in" type="date" id="kSt" value="'+d(c.start)+'"></div>'+
+          '<div class="fl"><label class="lbl" for="kEn">Bitir</label><input class="in" type="date" id="kEn" value="'+d(c.end)+'"></div></div>'+
+        '<div class="fl"><span class="lbl">Həftənin günləri</span><div class="dayc">'+DAYS.map(function(x){return '<label><input type="checkbox" name="kd" value="'+x[0]+'"'+(c.days.indexOf(x[0])>=0?' checked':'')+'>'+x[1]+'</label>'}).join("")+'</div>'+
+          '<div class="quick"><button type="button" data-days="0,1,2,3,4,5,6">Hər gün</button><button type="button" data-days="1,2,3,4,5">Həftə içi</button><button type="button" data-days="6,0">Həftəsonu</button></div></div>'+
+        '<div class="g2"><div class="fl"><label class="lbl" for="kFr">Saatdan</label>'+tsel("kFr",c.from)+'</div><div class="fl"><label class="lbl" for="kTo">Saata</label>'+tsel("kTo",c.to)+'</div></div>'+
+        '<p class="hint" style="margin-top:0">Saat boşdursa bütün iş saatlarında keçərlidir. Bitmə günü keçəndə kampaniya saytdan avtomatik gizlənir; son 3 gündə “Son N gün” nişanı çıxır.</p>'+
+        '<div class="when-out"><span>Saytda:</span><b id="kWhen"></b></div></div>'+
+      '<div class="fgrp"><h4>'+I.door+'Zona</h4><div class="zoneo">'+[["Zal","Zal"],["VIP","VIP"],["both","Zal və VIP"]].map(function(z){return '<label><input type="radio" name="kz" value="'+z[0]+'"'+(c.zone===z[0]?' checked':'')+'>'+z[1]+'</label>'}).join("")+'</div></div>'+
+      branchBlock(c.branches)+
+      '<div class="fgrp"><h4>'+I.ext+'Düymə</h4><select class="fsel" id="kCta" style="width:100%">'+
+        [["rez","Rezerv et — rezervasiya forması açılır"],["menu","Setlərə bax — menyu açılır"],["none","Düymə olmasın"]].map(function(o){return '<option value="'+o[0]+'"'+(c.cta===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
+        '<p class="hint">Kampaniya bir filialdadırsa, rezervasiya forması həmin filial seçilmiş açılır.</p></div>';
+    var side=
+      '<div class="fgrp"><h4>'+I.eye+'Saytda</h4><div class="states">'+
+        '<label><input type="radio" name="kv" value="show"'+(c.hidden?'':' checked')+'>Göstər<small>Tarixlərə görə avtomatik görünür</small></label>'+
+        '<label><input type="radio" name="kv" value="hide"'+(c.hidden?' checked':'')+'>Gizli<small>Qaralama — saytda görünmür</small></label></div>'+
+        '<div class="stline">Status: <span id="kStat"></span></div></div>'+
+      '<div class="fgrp"><label class="feat"><input type="checkbox" id="kF"'+(featured===c.id?' checked':'')+'><span><b>Ana səhifədə göstər</b><small>Yalnız bir kampaniya ola bilər — əvvəlki avtomatik çıxarılır.</small></span></label></div>'+
+      '<div class="fgrp pvbox"><h4>'+I.ext+'Saytda belə görünəcək</h4><div id="kPv"></div></div>'+
+      (isNew?'':'<button type="button" class="danger" data-a="del">'+I.trash+'Kampaniyanı sil</button>');
+    EP.show({back:"kampaniyalar.html",crumb:"Kampaniyalar",kicker:isNew?"Yeni":(c.sample?"Nümunə kampaniya":"Kampaniya"),title:isNew?"Yeni kampaniya":esc(c.titleAz),docTitle:isNew?"Yeni kampaniya":c.titleAz,
+      main:main,side:side,saveLabel:isNew?"Əlavə et":"Yadda saxla",focus:isNew,
+      onAction:function(a){ if(a==="save") save(); if(a==="del") del(E.c); },
+      onLeave:backToList});
+    preview();
+  }
+  function form(){ // read the form into a draft object
+    var c=E.c;
+    return {period:(ev.querySelector("input[name=kp]:checked")||{}).value,start:val("kSt"),end:val("kEn"),
+      days:[].map.call(ev.querySelectorAll("input[name=kd]:checked"),function(x){return +x.value}),from:val("kFr"),to:val("kTo"),
+      color:ev.querySelector("input[name=kc]:checked").value,shape:ev.querySelector("input[name=ks]:checked").value,
+      zone:ev.querySelector("input[name=kz]:checked").value,cta:val("kCta"),hidden:ev.querySelector("input[name=kv]:checked").value==="hide",
+      titleAz:val("kTAz"),titleRu:val("kTRu"),badgeAz:val("kBAz"),badgeRu:val("kBRu"),textAz:val("kXAz"),textRu:val("kXRu"),termsAz:val("kSAz"),termsRu:val("kSRu"),
+      branches:checkedBranches(ev),img:E.img,sample:c.sample};
+  }
+  function preview(){
+    if(!E) return; var f=form(); if(f.period==="always"){f.start="";f.end="";}
+    document.getElementById("kRange").hidden=f.period!=="range";
+    var col=COLORS[f.color]; ev.querySelectorAll(".shapes label").forEach(function(l){l.style.color=col});
+    var st=status(f); document.getElementById("kWhen").textContent=whenTxt(f);
+    document.getElementById("kStat").innerHTML='<span class="pill '+st.k+'">'+st.t+'</span>'+(st.sub?' <small>'+st.sub+'</small>':'');
+    document.getElementById("epTitle").textContent=f.titleAz||(E.isNew?"Yeni kampaniya":"—");
+    document.getElementById("kPv").innerHTML='<div class="cprev" style="--c:'+col+(f.hidden||st.k==="end"?';opacity:.45':'')+'">'+
+      (f.img?'<div class="im" style="background-image:url('+f.img+')"></div>':'<span class="wm">'+SH[f.shape]+'</span>')+
+      '<span class="bd">'+esc(f.badgeAz||"Kampaniya")+'</span><h3>'+esc(f.titleAz||"Başlıq")+'</h3><p>'+esc(f.textAz||"Qısa mətn")+'</p>'+
+      '<div class="w"><span>'+esc(whenTxt(f))+'</span><span>'+esc(f.branches.length?brTxt(f.branches):"filial seçilməyib")+'</span><span>'+zoneTxt(f.zone)+'</span></div>'+
+      (f.cta==="none"?'':'<span class="cta">'+(f.cta==="menu"?"Setlərə bax":"Rezerv et")+'</span>')+'</div>';
+  }
+  ev.addEventListener("input",preview); ev.addEventListener("change",preview);
+  ev.addEventListener("click",function(e){
+    var q=e.target.closest("[data-days]"); if(!q) return;
+    var ds=q.dataset.days.split(",").map(Number); ev.querySelectorAll("input[name=kd]").forEach(function(x){x.checked=ds.indexOf(+x.value)>=0}); EP.markDirty(); preview();
+  });
+  pickImage(ev,function(src){ if(E){E.img=src;preview();} });
+  function save(){
+    clearErrs(ev); var f=form(), bad=null;
+    if(!f.titleAz){ showAz("kT"); bad=fieldErr("kTAz","Azərbaycanca başlıq mütləqdir."); }
+    if(f.period==="range"){
+      if(!f.start&&!f.end){ var e1=fieldErr("kSt","Başlama və ya bitmə tarixini yaz (və ya “Daimi” seç)."); bad=bad||e1; }
+      else if(f.start&&f.end&&f.end<f.start){ var e2=fieldErr("kEn","Bitmə tarixi başlamadan əvvəl ola bilməz."); bad=bad||e2; }
+    } else { f.start=""; f.end=""; }
+    if(!f.days.length){ var dd=ev.querySelector(".dayc"); var p=document.createElement("p"); p.className="err"; p.textContent="Ən azı bir gün seç."; dd.parentNode.appendChild(p); bad=bad||dd; }
+    if((f.from&&!f.to)||(!f.from&&f.to)){ var e3=fieldErr(f.from?"kTo":"kFr","Hər iki saatı seç və ya ikisini də boş burax."); bad=bad||e3; }
+    else if(f.from&&f.to&&f.to!=="00:00"&&f.to<=f.from){ var e4=fieldErr("kTo","Bitmə saatı başlamadan sonra olmalıdır."); bad=bad||e4; }
+    document.getElementById("brErr").hidden=!!f.branches.length; if(!f.branches.length) bad=bad||document.getElementById("brErr");
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    var c=E.c; Object.keys(f).forEach(function(k){c[k]=f[k];}); c.img=E.img||"";
+    var wasNew=E.isNew; if(wasNew) C.unshift(c);
+    var oldF=featured; if(document.getElementById("kF").checked) featured=c.id; else if(featured===c.id) featured=null;
+    EP.dirty=false; backToList();
+    toast(wasNew?"“"+c.titleAz+"” əlavə edildi":"Yadda saxlandı — saytda yeniləndi"+(featured!==oldF&&featured===c.id?" · ana səhifədə göstərilir":""));
+  }
+
+  /* ---------- router ---------- */
+  window.route=function(){
+    var q=new URLSearchParams(location.search), k=q.get("kampaniya");
+    if(k){ if(k==="yeni"){ openEdit(null); return; } if(find(k)){ openEdit(find(k)); return; } }
+    E=null; EP.hide(); document.title="Kampaniyalar — Dortmund Game Center Admin (maket)"; renderList();
+  };
+  renderSide(4);
+  route();
+})();
+</script>
+</body>
+</html>

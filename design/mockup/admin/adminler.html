@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adminlər — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;max-width:1200px}
+.list{border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.ad{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 170px 180px 84px;gap:14px;align-items:center;padding:14px;border-top:1px solid var(--line)}
+.ad:first-child{border-top:0}
+.ad:hover{background:rgba(255,255,255,.03)}
+.av2{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--brand-2),var(--magenta))}
+.av2.c2{background:linear-gradient(135deg,#1E8FB8,var(--cyan))}
+.av2.c3{background:linear-gradient(135deg,#B8860B,var(--yellow));color:#170B2E}
+.av2.c4{background:linear-gradient(135deg,#238A45,var(--green));color:#0E2414}
+.ad .nm a{font-weight:700;font-size:15px}
+.ad .nm a:hover{color:var(--cyan)}
+.ad .nm small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.ad .ls{font-size:12.5px;color:var(--muted)}
+.ad .ls b{display:block;color:#fff;font-weight:600;font-size:13px}
+.ad .acts{display:flex;gap:6px;justify-content:flex-end}
+.ad .acts .iconbtn{width:36px;height:36px}
+.pill.blk{color:#FF9AA2;background:rgba(240,68,82,.1);border-color:rgba(240,68,82,.35)}
+.pill.tmp{color:#F8D777;background:rgba(245,200,66,.1);border-color:rgba(245,200,66,.35)}
+.log{display:flex;flex-direction:column}
+.log div{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
+.log div:first-child{border-top:0}
+.log .av2{width:30px;height:30px;font-size:10.5px}
+.log b{font-weight:700}
+.log small{display:block;color:var(--faint);font-size:11.5px;margin-top:2px}
+.log a{color:var(--cyan)}
+.card.pad{padding:16px}
+.card.pad>h4{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.card.pad>h4 svg{width:16px;height:16px;color:var(--cyan)}
+/* password pieces */
+.pw{position:relative}
+.pw .in{padding-right:46px}
+.pw button{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.pw button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.pw button svg{width:18px;height:18px}
+.meter{display:flex;gap:4px;margin-top:8px}
+.meter i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.1)}
+.meter[data-s="1"] i:nth-child(-n+1){background:var(--red)}
+.meter[data-s="2"] i:nth-child(-n+2){background:var(--yellow)}
+.meter[data-s="3"] i:nth-child(-n+3){background:var(--green)}
+.meter[data-s="4"] i{background:var(--green)}
+.mtx{font-size:12px;color:var(--muted);margin-top:6px}
+.tmpbox{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:rgba(245,200,66,.08);border:1.5px dashed rgba(245,200,66,.45)}
+.tmpbox code{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:20px;font-weight:700;letter-spacing:.06em;color:#fff}
+.tmpbox+p{font-size:12.5px;color:#F3E3B0;margin-top:8px}
+.uname{position:relative}
+.uname .ok{position:absolute;right:12px;top:13px;font-size:12px;font-weight:700}
+.uname .ok.y{color:#7BE79A}.uname .ok.n{color:#FF9AA2}
+.sess{display:flex;flex-direction:column;gap:8px}
+.sess div{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;font-size:12.5px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.sess svg{width:20px;height:20px;color:var(--muted)}
+.sess b{display:block;font-size:13px}
+.sess small{color:var(--muted)}
+.sess .me{font-size:10.5px;font-weight:800;color:#7BE79A}
+.msg{font-size:12.5px;color:var(--muted);padding:12px;border-radius:12px;background:rgba(255,255,255,.04);white-space:pre-line;margin-bottom:10px}
+@media (max-width:1100px){.lay{grid-template-columns:1fr}}
+@media (max-width:900px){.ad{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"av nm ac" "av st ac"}.ad .av2{grid-area:av}.ad .nm{grid-area:nm}.ad .stc{grid-area:st}.ad .ls{display:none}.ad .acts{grid-area:ac}}
+@media (max-width:700px){#topList .btn-primary span{display:none}#topList .btn-primary{width:40px;padding:0}}
+</style>
+</head>
+<body class="adm" data-page="adminler">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topList">
+      <button class="iconbtn burger" data-burger aria-label="Menyu"></button>
+      <div><h1>Adminlər</h1><div class="sub" id="stats"></div></div>
+      <div class="sp"></div>
+      <a class="btn btn-primary sm" id="newBtn" href="?admin=yeni" data-nav></a>
+    </div>
+    <div class="top" id="topEdit" hidden></div>
+
+    <div id="listView">
+      <div class="lay">
+        <div>
+          <div class="info blue" id="eqNote"></div>
+          <div class="list" id="list"></div>
+        </div>
+        <aside class="card pad"><h4 id="logH"></h4><div class="log" id="log"></div></aside>
+      </div>
+    </div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+<script src="../branches-data.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var I=ICON, ev=document.getElementById("editView"), E=null, fromList=false, ME="admin1", n=5;
+  var H=36e5, now=Date.now();
+  /* sample accounts; real names are set by the club */
+  var A=[
+    {id:"admin1",name:"Admin 1",user:"admin1",c:"",status:"ok",last:now-4*6e4,sess:[["laptop","Chrome · Windows","Bakı",now-4*6e4,true],["device","Safari · iPhone","Bakı",now-2*24*H]],added:"1 dekabr"},
+    {id:"admin2",name:"Admin 2",user:"admin2",c:"c2",status:"ok",last:now-2*H,sess:[["device","Chrome · Android","Bakı",now-2*H]],added:"1 dekabr"},
+    {id:"admin3",name:"Admin 3",user:"admin3",c:"c3",status:"blk",blkAt:now-20*6e4,last:now-26*H,sess:[["laptop","Edge · Windows","Bakı",now-26*H]],added:"3 dekabr"},
+    {id:"admin4",name:"Admin 4",user:"admin4",c:"c4",status:"tmp",last:null,sess:[],added:"dünən"}
+  ];
+  var LOG=[
+    ["admin1","DGC-4834 rezervasiyasını təsdiqlədi","index.html?ac=DGC-4834",now-95*6e4],
+    ["admin2","Menyu: “Set 8” qiymətini dəyişdi (18 → 19 ₼)","menyu.html",now-2*H],
+    ["admin1","Kampaniya əlavə etdi: “Gündüz setləri”","kampaniyalar.html",now-5*H],
+    ["admin3","Uğursuz giriş cəhdləri (5) — hesab bloklandı",null,now-20*6e4],
+    ["admin2","Matç əlavə etdi: Qarabağ — Ajax","matclar.html",now-26*H],
+    ["admin1","Admin 4 hesabını yaratdı",null,now-30*H],
+    ["admin2","Qalereyaya 3 şəkil yüklədi","qalereya.html",now-50*H]
+  ];
+  var ST={ok:["ok","Aktiv"],blk:["blk","Bloklanıb"],tmp:["tmp","Hələ daxil olmayıb"]};
+
+  document.querySelector("[data-burger]").innerHTML=I.burger;
+  document.getElementById("newBtn").innerHTML=I.plus+'<span>Admin</span>';
+  document.getElementById("eqNote").innerHTML=I.shield+'<span>Bütün adminlər <b>bərabər hüquqludur</b>: hər biri saytın hər şeyini dəyişə, admin əlavə edə, silə və başqasının şifrəsini sıfırlaya bilər. Hesabı paylaşma — hər işçiyə ayrıca admin aç, tarixçədə kimin nə etdiyi görünsün.</span>';
+  document.getElementById("logH").innerHTML=I.clock+'Son əməliyyatlar';
+
+  function find(id){for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i];}
+  function ini(a){var m=a.name.match(/\d+/);return m?"A"+m[0]:a.name.split(/\s+/).map(function(w){return w.charAt(0)}).join("").slice(0,2).toUpperCase();}
+  function av(a,cls){return '<span class="av2 '+(a.c||"")+(cls?' '+cls:'')+'">'+ini(a)+'</span>';}
+  function lastTxt(a){return a.last?AZD.ago(a.last):"heç vaxt";}
+  /* readable temporary password: word-4 digits-word */
+  var W=["Kofe","Zal","Qol","Top","Pley","Ulduz","Kubok","Mac","Set","Cay"]; // latin only: easy to type on any keyboard
+  function tmpPass(){function r(n){return Math.floor(Math.random()*n)} return W[r(W.length)]+"-"+(1000+r(9000))+"-"+W[r(W.length)];}
+  function translit(s){var m={"ə":"e","ı":"i","ö":"o","ü":"u","ş":"s","ç":"c","ğ":"g","İ":"i"};return s.toLowerCase().replace(/[əıöüşçğİ]/g,function(c){return m[c]}).replace(/[^a-z0-9]+/g,".").replace(/^\.|\.$/g,"");}
+
+  /* ---------- list ---------- */
+  function renderList(){
+    document.getElementById("list").innerHTML=A.map(function(a){
+      var st=ST[a.status];
+      return '<div class="ad" data-id="'+a.id+'">'+av(a)+
+        '<div class="nm"><a href="?admin='+a.id+'" data-nav>'+esc(a.name)+'</a>'+(a.id===ME?' <span class="tg ok">Sən</span>':'')+'<small>@'+esc(a.user)+' · '+a.added+' əlavə edilib</small></div>'+
+        '<div class="stc"><span class="pill '+st[0]+'">'+st[1]+'</span>'+(a.status==="blk"?'<small style="display:block;font-size:11.5px;color:var(--faint);margin-top:4px">5 səhv şifrə · '+AZD.ago(a.blkAt)+'</small>':'')+'</div>'+
+        '<div class="ls"><b>'+lastTxt(a)+'</b>'+(a.sess[0]?esc(a.sess[0][1]):'müvəqqəti şifrə verilib')+'</div>'+
+        '<span class="acts"><a class="iconbtn" href="?admin='+a.id+'" data-nav aria-label="Aç">'+I.edit+'</a><button class="iconbtn" data-act="more" data-pop aria-label="Daha çox" aria-haspopup="menu">'+I.more+'</button></span></div>';
+    }).join("")+'<a class="addrow" href="?admin=yeni" data-nav>'+I.plus+'Admin əlavə et</a>';
+    document.getElementById("stats").textContent=A.length+" admin · hamısı bərabər hüquqlu";
+    document.getElementById("log").innerHTML=LOG.slice(0,7).map(function(l){var a=find(l[0])||{name:"Silinmiş admin",c:""};
+      return '<div>'+av(a)+'<span><b>'+esc(a.name)+'</b> '+(l[2]?'<a href="'+l[2]+'">'+esc(l[1])+'</a>':esc(l[1]))+'<small>'+AZD.ago(l[3])+'</small></span></div>';}).join("");
+  }
+  document.addEventListener("click",function(e){
+    var nv=e.target.closest("[data-nav]");
+    if(nv&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); EP.guard(function(){ fromList=!EP.active; go(nv.getAttribute("href")); }); return; }
+    if(EP.active) return;
+    var b=e.target.closest('[data-act="more"]'); if(!b) return;
+    var row=b.closest(".ad"), a=find(row.dataset.id), items=[["open","edit","Aç"]];
+    if(a.id!==ME) items.push(["reset","key","Şifrəni sıfırla"]);
+    if(a.status==="blk") items.push(["unblock","lock","Blokdan çıxar"]);
+    if(a.id!==ME) items.push("hr",["del","trash","Sil",1]);
+    popMenu(row,items,function(m){
+      if(m==="open"){ fromList=true; go("?admin="+a.id); }
+      if(m==="reset"){ fromList=true; go("?admin="+a.id+"&sifre=1"); }
+      if(m==="unblock") unblock(a,renderList);
+      if(m==="del") del(a);
+    });
+  });
+  function unblock(a,after){ a.status="ok"; LOG.unshift([ME,a.name+" hesabını blokdan çıxardı",null,Date.now()]); after(); toast(a.name+" blokdan çıxarıldı — yenidən daxil ola bilər"); }
+  function del(a){
+    if(a.id===ME){ toast("Öz hesabını silə bilməzsən — başqa admin silə bilər"); return; }
+    if(A.length<=1){ toast("Sonuncu admin silinə bilməz"); return; }
+    ask(esc(a.name)+" silinsin?","@"+esc(a.user)+" panelə daha daxil ola bilməyəcək, bütün cihazlardan çıxarılacaq. Tarixçədə etdikləri qalacaq.","Sil",true).then(function(ok){
+      if(!ok) return; var k=A.indexOf(a); A.splice(k,1); LOG.unshift([ME,a.name+" hesabını sildi",null,Date.now()]);
+      if(EP.active){ EP.dirty=false; backToList(); } else renderList();
+      toastUndo(a.name+" silindi",function(){A.splice(k,0,a);LOG.shift();renderList();});
+    });
+  }
+  function backToList(){ if(fromList){ fromList=false; history.back(); } else go("adminler.html"); }
+
+  /* ---------- pages ---------- */
+  function pwField(id,label,ph,auto){return '<div class="fl"><label class="lbl" for="'+id+'">'+label+'</label><div class="pw"><input class="in" id="'+id+'" type="password" autocomplete="'+auto+'" placeholder="'+(ph||"")+'"><button type="button" data-eye="'+id+'" aria-label="Şifrəni göstər">'+I.eye+'</button></div></div>';}
+  function strength(p){var s=0; if(p.length>=8)s++; if(p.length>=12)s++; if(/[A-ZƏÖÜŞÇĞİ]/.test(p)&&/[a-zəöüşçğı]/.test(p))s++; if(/\d/.test(p)&&/[^A-Za-z0-9]/.test(p))s++; return p?Math.max(1,s):0;}
+  function openNew(){
+    E={isNew:true,pass:tmpPass()};
+    var main='<div class="fgrp"><h4>'+I.users2+'Hesab</h4><div class="fl"><label class="lbl" for="aN">Ad *</label><input class="in" id="aN" placeholder="məs. Nərmin" autocomplete="off"></div>'+
+        '<div class="fl" style="margin:0"><label class="lbl" for="aU">İstifadəçi adı *</label><div class="uname"><input class="in" id="aU" placeholder="avtomatik" autocomplete="off" autocapitalize="none" spellcheck="false"><span class="ok" id="aUok"></span></div>'+
+        '<p class="hint">Girişdə yazılır. Yalnız latın hərfi, rəqəm və nöqtə.</p></div></div>'+
+      '<div class="fgrp"><h4>'+I.key+'Müvəqqəti şifrə</h4><div class="tmpbox"><code id="aP">'+E.pass+'</code><button type="button" class="btn btn-ghost xs" data-a="regen">'+I.undo+'<span>Yenilə</span></button><button type="button" class="btn btn-ghost xs" data-a="copyp">'+I.copy+'<span>Kopyala</span></button></div>'+
+        '<p>İlk girişdə admin öz şifrəsini qoymalı olacaq. Bu şifrəni şəxsən və ya ayrıca mesajla ver.</p></div>';
+    var side='<div class="fgrp"><h4>'+I.shield+'Hüquqlar</h4><p class="hint" style="margin:0">Yeni admin də <b style="color:#fff">bərabər hüquqlu</b> olacaq: hər şeyi dəyişə, başqa admin əlavə edə və silə bilər.</p></div>'+
+      '<div class="fgrp"><h4>'+I.wa+'Göndərmək üçün hazır mesaj</h4><div class="msg" id="aMsg"></div><button type="button" class="btn btn-ghost sm" data-a="copym" style="width:100%">'+I.copy+'<span>Mesajı kopyala</span></button></div>';
+    EP.show({back:"adminler.html",crumb:"Adminlər",kicker:"Yeni",title:"Yeni admin",docTitle:"Yeni admin",main:main,side:side,saveLabel:"Admin yarat",
+      onAction:act,onLeave:backToList});
+    newPv();
+  }
+  function newPv(){
+    if(!E||!E.isNew) return;
+    var nm=val("aN"), u=document.getElementById("aU");
+    if(!E.uTouched) u.value=translit(nm);
+    var uv=u.value.trim(), ok=document.getElementById("aUok"), taken=A.some(function(a){return a.user===uv}), bad=uv&&!/^[a-z0-9.]{3,}$/.test(uv);
+    ok.className="ok "+(uv?(taken||bad?"n":"y"):""); ok.textContent=uv?(taken?"tutulub":bad?"ən az 3, latın":"✓ boşdur"):"";
+    document.getElementById("aMsg").textContent="Salam"+(nm?", "+nm:"")+"! Dortmund Game Center admin paneli:\n"+location.href.split("?")[0].replace(/adminler\.html$/,"giris.html")+"\nİstifadəçi adı: "+(uv||"…")+"\nMüvəqqəti şifrə: "+E.pass+"\nİlk girişdə öz şifrəni qoyacaqsan.";
+    document.getElementById("epTitle").textContent=nm||"Yeni admin";
+  }
+  ev.addEventListener("input",function(e){ if(E&&E.isNew){ if(e.target.id==="aU") E.uTouched=true; newPv(); } if(E&&E.a) pwPv(); });
+  function copy(t,msg){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg)},function(){toast(msg)}); }
+
+  function openAdmin(a,resetNow){
+    E={a:a}; var self=a.id===ME;
+    var main='<div class="fgrp"><h4>'+I.users2+'Hesab</h4><div class="g2"><div class="fl" style="margin:0"><label class="lbl" for="aN">Ad *</label><input class="in" id="aN" value="'+esc(a.name)+'"></div>'+
+        '<div class="fl" style="margin:0"><label class="lbl" for="aU">İstifadəçi adı *</label><input class="in" id="aU" value="'+esc(a.user)+'" autocapitalize="none" spellcheck="false"></div></div></div>'+
+      (self?'<div class="fgrp" id="pwBox" data-nodirty><h4>'+I.key+'Şifrəni dəyiş</h4>'+pwField("p0","Hazırkı şifrə","","current-password")+
+          '<div class="g2">'+pwField("p1","Yeni şifrə","ən az 8 simvol","new-password")+pwField("p2","Yeni şifrə (təkrar)","","new-password")+'</div>'+
+          '<div class="meter" id="pMeter"><i></i><i></i><i></i><i></i></div><p class="mtx" id="pTx">Uzun şifrə qısa və mürəkkəbdən yaxşıdır — məs. 3 söz və rəqəm.</p>'+
+          '<button type="button" class="btn btn-primary sm" data-a="chpw" style="margin-top:12px">'+I.check+'<span>Şifrəni dəyiş</span></button></div>'
+       :'<div class="fgrp" id="pwBox" data-nodirty><h4>'+I.key+'Şifrə</h4><div id="rsOut"><p class="hint" style="margin:0 0 12px">Admin şifrəsini unudubsa, sıfırla: yeni müvəqqəti şifrə yaranır, köhnəsi dərhal işləmir və bütün cihazlardan çıxarılır.</p>'+
+          '<button type="button" class="btn btn-ghost sm" data-a="reset">'+I.key+'<span>Şifrəni sıfırla</span></button></div></div>');
+    var st=ST[a.status];
+    var side='<div class="fgrp"><h4>'+I.shield+'Vəziyyət</h4><div style="display:flex;align-items:center;gap:12px">'+av(a)+'<div><span class="pill '+st[0]+'">'+st[1]+'</span><small style="display:block;color:var(--muted);font-size:12px;margin-top:5px">Son giriş: '+lastTxt(a)+'</small></div></div>'+
+        (a.status==="blk"?'<p class="hint">5 dəfə səhv şifrə yazılıb ('+AZD.ago(a.blkAt)+'). Hesab 30 dəqiqə sonra özü açılır və ya indi aç.</p><button type="button" class="btn btn-ghost sm" data-a="unblock" style="margin-top:8px;width:100%">'+I.lock+'<span>Blokdan çıxar</span></button>':'')+
+        (a.status==="tmp"?'<p class="hint">Müvəqqəti şifrə verilib, hələ daxil olmayıb.</p>':'')+'</div>'+
+      '<div class="fgrp"><h4>'+I.laptop+'Daxil olduğu cihazlar</h4>'+(a.sess.length?'<div class="sess">'+a.sess.map(function(s){return '<div>'+I[s[0]]+'<span><b>'+s[1]+'</b><small>'+s[2]+' · '+AZD.ago(s[3])+'</small></span>'+(s[4]?'<span class="me">BU CİHAZ</span>':'<span></span>')+'</div>'}).join("")+'</div>'+
+        '<button type="button" class="btn btn-ghost sm" data-a="logout" style="margin-top:10px;width:100%">'+I.out+'<span>'+(self?'Digər cihazlardan çıx':'Hamısından çıxart')+'</span></button>':'<p class="hint" style="margin:0">Heç bir cihazda daxil olmayıb.</p>')+'</div>'+
+      '<div class="fgrp"><h4>'+I.clock+'Son əməliyyatları</h4><div class="log">'+(LOG.filter(function(l){return l[0]===a.id}).slice(0,5).map(function(l){return '<div>'+av(a)+'<span>'+(l[2]?'<a href="'+l[2]+'">'+esc(l[1])+'</a>':esc(l[1]))+'<small>'+AZD.ago(l[3])+'</small></span></div>'}).join("")||'<p class="hint" style="margin:0">Hələ əməliyyat yoxdur.</p>')+'</div></div>'+
+      (self?'<p class="hint" style="text-align:center">Öz hesabını silə bilməzsən — lazım olsa başqa admin silər.</p>':'<button type="button" class="danger" data-a="del">'+I.trash+'Admini sil</button>');
+    EP.show({back:"adminler.html",crumb:"Adminlər",kicker:self?"Profilim":"Admin",title:esc(a.name),docTitle:a.name,main:main,side:side,focus:false,onAction:act,onLeave:backToList});
+    if(resetNow) setTimeout(function(){ document.getElementById("pwBox").scrollIntoView({block:"center"}); act("reset"); },50);
+  }
+  function pwPv(){
+    var p1=document.getElementById("p1"); if(!p1) return; var s=strength(p1.value), m=document.getElementById("pMeter");
+    m.dataset.s=s; document.getElementById("pTx").textContent=["Uzun şifrə qısa və mürəkkəbdən yaxşıdır — məs. 3 söz və rəqəm.","Zəif — çox qısadır","Orta — bir az uzat","Yaxşı","Güclü"][s];
+  }
+  ev.addEventListener("click",function(e){ var b=e.target.closest("[data-eye]"); if(!b) return; var i=document.getElementById(b.dataset.eye), sh=i.type==="password"; i.type=sh?"text":"password"; b.innerHTML=sh?I.eyeoff:I.eye; b.setAttribute("aria-label",sh?"Şifrəni gizlət":"Şifrəni göstər"); });
+  function act(name){
+    if(name==="save") return E.isNew?create():saveAdmin();
+    if(name==="regen"){ E.pass=tmpPass(); document.getElementById("aP").textContent=E.pass; newPv(); }
+    if(name==="copyp") copy(E.pass,"Şifrə kopyalandı");
+    if(name==="copym") copy(document.getElementById("aMsg").textContent,"Mesaj kopyalandı — WhatsApp-da göndərə bilərsən");
+    if(name==="unblock") unblock(E.a,function(){ openAdmin(E.a); });
+    if(name==="del") del(E.a);
+    if(name==="logout"){ var a=E.a, self=a.id===ME; ask(self?"Digər cihazlardan çıxılsın?":esc(a.name)+" bütün cihazlardan çıxarılsın?","Növbəti dəfə yenidən şifrə ilə daxil olmalı olacaq.","Çıxart",true).then(function(ok){ if(!ok) return;
+      a.sess=a.sess.filter(function(s){return self&&s[4]}); openAdmin(a); toast(self?"Digər cihazlardan çıxıldı":a.name+" bütün cihazlardan çıxarıldı"); }); }
+    if(name==="reset"){ var x=E.a; ask(esc(x.name)+" — şifrə sıfırlansın?","Köhnə şifrə dərhal işləməyəcək, bütün cihazlardan çıxarılacaq. Yeni müvəqqəti şifrəni ona verməlisən.","Sıfırla",true).then(function(ok){ if(!ok) return;
+      var p=tmpPass(); x.status="tmp"; x.sess=[]; LOG.unshift([ME,x.name+" üçün şifrəni sıfırladı",null,Date.now()]);
+      document.getElementById("rsOut").innerHTML='<div class="tmpbox"><code>'+p+'</code><button type="button" class="btn btn-ghost xs" data-cp="'+p+'">'+I.copy+'<span>Kopyala</span></button></div><p>Bu şifrə yalnız indi göstərilir — kopyala və '+esc(x.name)+'-ə ver. İlk girişdə öz şifrəsini qoyacaq.</p>';
+      toast("Şifrə sıfırlandı"); }); }
+    if(name==="chpw"){ clearErrs(ev); var bad=null, p0=val("p0"), p1=val("p1"), p2=val("p2");
+      if(!p0) bad=fieldErr("p0","Hazırkı şifrəni yaz.");
+      if(p1.length<8){ var e1=fieldErr("p1","Ən az 8 simvol."); bad=bad||e1; } else if(p1===p0){ var e3=fieldErr("p1","Yeni şifrə köhnəsi ilə eyni olmasın."); bad=bad||e3; }
+      if(p1&&p2!==p1){ var e2=fieldErr("p2","Şifrələr eyni deyil."); bad=bad||e2; }
+      if(bad){ firstErr(bad); return; }
+      ["p0","p1","p2"].forEach(function(id){document.getElementById(id).value=""}); pwPv(); EP.clean(); toast("Şifrə dəyişdirildi — digər cihazlarda yenidən daxil olmaq lazımdır"); }
+  }
+  ev.addEventListener("click",function(e){ var c=e.target.closest("[data-cp]"); if(c) copy(c.dataset.cp,"Şifrə kopyalandı"); });
+  function create(){
+    clearErrs(ev); var bad=null, nm=val("aN"), u=val("aU");
+    if(!nm) bad=fieldErr("aN","Ad mütləqdir.");
+    if(!/^[a-z0-9.]{3,}$/.test(u)){ var e1=fieldErr("aU","Ən az 3 simvol: latın hərfi, rəqəm, nöqtə."); bad=bad||e1; }
+    else if(A.some(function(a){return a.user===u})){ var e2=fieldErr("aU","Bu istifadəçi adı tutulub."); bad=bad||e2; }
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    var a={id:"a"+(n++),name:nm,user:u,c:["","c2","c3","c4"][A.length%4],status:"tmp",last:null,sess:[],added:"bu gün"};
+    A.push(a); LOG.unshift([ME,nm+" hesabını yaratdı",null,Date.now()]);
+    EP.dirty=false; backToList(); toast(nm+" əlavə edildi — müvəqqəti şifrəni ona ver");
+  }
+  function saveAdmin(){
+    clearErrs(ev); var a=E.a, bad=null, nm=val("aN"), u=val("aU");
+    if(!nm) bad=fieldErr("aN","Ad mütləqdir.");
+    if(!/^[a-z0-9.]{3,}$/.test(u)){ var e1=fieldErr("aU","Ən az 3 simvol: latın hərfi, rəqəm, nöqtə."); bad=bad||e1; }
+    else if(A.some(function(x){return x!==a&&x.user===u})){ var e2=fieldErr("aU","Bu istifadəçi adı tutulub."); bad=bad||e2; }
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    var pw=document.getElementById("p1"); if(pw&&(pw.value||val("p0"))){ firstErr(pw); toast("Şifrə üçün “Şifrəni dəyiş” düyməsini bas"); return; }
+    a.name=nm; a.user=u; EP.dirty=false; backToList(); toast("Yadda saxlandı");
+  }
+
+  window.route=function(){
+    var p=new URLSearchParams(location.search), id=p.get("admin");
+    if(id==="yeni"){ openNew(); return; }
+    if(id&&find(id)){ openAdmin(find(id),!!p.get("sifre")); return; }
+    E=null; EP.hide(); document.title="Adminlər — Dortmund Game Center Admin (maket)"; renderList();
+  };
+  renderSide(4);
+  route();
+})();
+</script>
+</body>
+</html>

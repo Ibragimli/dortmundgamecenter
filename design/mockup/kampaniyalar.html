@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampaniyalar — Dortmund Game Center (maket)</title>
+<link rel="icon" href="../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:8px;color:var(--bg);background:var(--a,var(--yellow))}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.tag.soon{background:rgba(240,68,82,.16);color:#FF9AA4;border:1px solid rgba(240,68,82,.45)}
+.tag.later{background:rgba(60,200,240,.12);color:var(--cyan);border:1px solid rgba(60,200,240,.4)}
+.tag.sample{background:rgba(245,200,66,.12);color:var(--yellow);border:1px dashed rgba(245,200,66,.5)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+/* featured */
+.feat{position:relative;overflow:hidden;border-radius:26px;display:grid;grid-template-columns:1.15fr .85fr;border:1px solid rgba(255,255,255,.1);
+  background:radial-gradient(70% 120% at 0 0,rgba(245,200,66,.12),transparent 60%),linear-gradient(135deg,#42277F,#261650 70%)}
+.feat .b{padding:32px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.feat h2{font-size:clamp(34px,4.6vw,56px)}
+.feat p{color:var(--muted);font-size:15px;max-width:520px}
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.cond{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(23,11,46,.45);border:1px solid var(--line);font-size:13.5px}
+.cond b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.cond .sh{margin-top:3px}
+.feat .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.feat .acts .btn{height:50px}
+.feat .vis{position:relative;min-height:320px}
+.feat .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat .vis::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#261650 0%,rgba(38,22,80,0) 40%)}
+.feat .vis .ring{position:absolute;right:24px;top:24px;z-index:1;font-family:var(--head);text-align:center;width:116px;height:116px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(23,11,46,.75);backdrop-filter:blur(6px);border:2px solid var(--yellow);line-height:1}
+.feat .vis .ring b{font-size:30px}.feat .vis .ring small{font-family:var(--body);font-size:11px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.06em}
+
+/* filters */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{height:40px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.seg button small{font-size:11.5px;font-weight:700;color:var(--faint);background:rgba(255,255,255,.06);padding:2px 7px;border-radius:999px}
+.seg button.on{background:#fff;color:var(--bg)}
+.seg button.on small{background:rgba(23,11,46,.1);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap;height:40px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);background:var(--bg-2);border:1px solid var(--line)}
+.chips button.on{background:var(--magenta);border-color:var(--magenta);color:#fff}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cc{position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:20px;min-height:250px;border:1px solid var(--line);
+  background:radial-gradient(90% 90% at 100% 0,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),var(--surface);transition:transform .2s,border-color .2s}
+.cc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a) 55%,transparent)}
+.cc .wm{position:absolute;right:-18px;bottom:-18px;width:120px;height:120px;opacity:.10;color:var(--a)}
+.cc h3{font-family:var(--head);font-size:30px;text-transform:uppercase;line-height:1.05}
+.cc p{font-size:13.5px;color:var(--muted);flex:1}
+.cc .when{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding-top:12px;border-top:1px solid var(--line)}
+.cc .when svg{width:16px;height:16px;color:var(--a)}
+.cc .more{font-size:13px;font-weight:700;color:var(--cyan);margin-left:auto}
+.cc.upcoming{opacity:.82}
+.empty{display:none;text-align:center;padding:40px 20px;color:var(--muted)}
+.empty.show{display:block}
+.empty b{display:block;font-family:var(--head);font-size:26px;color:var(--text);text-transform:uppercase;margin-bottom:6px}
+
+/* follow */
+.ig{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.ig b{display:block;font-size:16px}
+.ig span{font-size:13.5px;color:var(--muted)}
+
+/* detail dialog */
+dialog{margin:auto;border:0;padding:0;background:transparent;color:var(--text);max-width:620px;width:calc(100% - 40px)}
+dialog::backdrop{background:rgba(10,6,18,.72);backdrop-filter:blur(6px)}
+.dlg{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:radial-gradient(90% 70% at 100% 0,color-mix(in srgb,var(--a) 25%,transparent),transparent 70%),var(--surface);box-shadow:0 40px 90px -20px rgba(0,0,0,.8)}
+.dlg .b{padding:28px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{font-size:clamp(32px,5vw,44px)}
+.dlg p{color:var(--muted)}
+.dlg ul{list-style:none;display:grid;gap:8px}
+.dlg li{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(23,11,46,.45);border:1px solid var(--line);font-size:14px}
+.dlg li b{min-width:86px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:2px}
+.dlg .acts{display:flex;gap:10px;margin-top:4px}
+.dlg .acts .btn{flex:1 1 auto;white-space:nowrap}
+.dlg .acts .btn-primary{flex-grow:2}
+.dlg .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(23,11,46,.7);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+
+@media (max-width:1000px){.grid{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr}.feat .vis{min-height:220px;order:-1}.feat .vis::after{background:linear-gradient(0deg,#261650 0%,rgba(38,22,80,0) 55%)}}
+@media (max-width:640px){
+  .feat .b{padding:20px}
+  .conds{grid-template-columns:1fr}
+  .feat .acts .btn{flex:1}
+  .feat .vis .ring{width:92px;height:92px;right:14px;top:14px}.feat .vis .ring b{font-size:24px}
+  .bar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  .seg button{flex:1;justify-content:center;padding:0 8px;font-size:12.5px;min-width:0}
+  .grid{grid-template-columns:1fr}
+  .cc{min-height:0}
+  .ig{flex-direction:column;align-items:stretch}.ig .btn{width:100%}
+  dialog{width:100%;max-width:none;margin:auto 0 0}
+  .dlg{border-radius:24px 24px 0 0;max-height:90vh;overflow:auto}
+  .dlg .b{padding:24px 18px}
+  .dlg .acts{flex-direction:column}.dlg .acts .btn{width:100%;flex:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="../../assets/brand/logo.svg" alt="Dortmund Game Center"></a>
+    <nav class="nav">
+      <a href="menu.html">Menyu</a>
+      <a href="filiallar.html">Filiallar</a>
+      <a href="matclar.html">Matçlar</a>
+      <a href="kampaniyalar.html" class="on">Kampaniyalar</a>
+      <a href="qalereya.html">Qalereya</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil"><button class="on">AZ</button><button>RU</button></div>
+    <a class="btn btn-primary btn-sm" href="rezervasiya.html">Rezervasiya</a>
+    <button class="burger" aria-label="Naviqasiya"><span></span></button>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow"><i class="sh sh-tr"></i> Fürsəti qaçırma</span>
+    <h1 class="h">Kampaniyalar</h1>
+    <p class="sub">Endirimlər, xüsusi setlər və bayram təklifləri — hamısı bir yerdə.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap" id="feat"></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="bar">
+      <div class="seg" id="seg"><button class="on" data-s="active">İndi aktiv <small></small></button><button data-s="upcoming">Tezliklə <small></small></button></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty"><b>Hələ kampaniya yoxdur</b>Yeni təkliflər ilk Instagram-da elan olunur.</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="ig">
+      <div><b>Kampaniyalardan ilk sən xəbər tut</b><span>Yeni endirimlər və bayram təklifləri @dortmundgamecenter-də</span></div>
+      <a class="btn btn-ghost" href="https://www.instagram.com/dortmundgamecenter/" target="_blank" rel="noopener">Instagram-da izlə</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="../../assets/brand/logo.svg" alt="Dortmund Game Center"><p>Dortmund Game Center &amp; Lounge — <span lang="en">PlayStation</span>, VIP otaqlar, canlı futbol və mətbəx.</p></div>
+    <div><h5>Filiallar</h5><ul><li><b>Bakıxanov</b>(070) 363 09 09</li><li><b>Əhmədli</b>(055) 815 77 99</li><li><b>Xalqlar dostluğu</b>(077) 494 64 94</li></ul></div>
+    <div><h5>Sayt</h5><ul><li><a href="menu.html">Menyu</a></li><li><a href="filiallar.html">Filiallar</a></li><li><a href="matclar.html">Matçlar</a></li><li><a href="kampaniyalar.html">Kampaniyalar</a></li><li><a href="qalereya.html">Qalereya</a></li></ul></div>
+    <div><h5>Bizi izlə</h5><ul><li>Instagram · @dortmundgamecenter</li><li>AZ · RU</li></ul></div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-ghost" href="#" aria-label="Yuxarı" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  <a class="btn btn-primary" href="rezervasiya.html">Rezervasiya et</a>
+</div>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+
+<script src="branches-data.js"></script>
+<script>
+(function(){
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function $(id){return document.getElementById(id);}
+  var MONTHS=["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"];
+  var BR={}; BRANCHES.forEach(function(b){BR[b.slug]=b;}); var ALL=BRANCHES.map(function(b){return b.slug});
+  var C={yellow:"#F5C842",cyan:"#3CC8F0",magenta:"#D0289A",green:"#45D46A",red:"#F04452"};
+  var SH={ /* watermark shapes from the logo */
+    plus:'<svg class="wm" viewBox="0 0 40 40"><path fill="currentColor" d="M15 0h10v15h15v10H25v15H15V25H0V15h15z"/></svg>',
+    sq:'<svg class="wm" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" fill="none" stroke="currentColor" stroke-width="7"/></svg>',
+    tr:'<svg class="wm" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="7" d="M20 6 36 35H4z"/></svg>',
+    ci:'<svg class="wm" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="7"/></svg>'
+  };
+  function d(s){return s?new Date(s+"T00:00:00+04:00"):null;}
+
+  /* Campaigns. Real site: admin sets title, text, image, colour, start/end, branches, featured flag, order. */
+  var CAMPS=[
+    {id:"gunduz",featured:true,sample:false,color:"yellow",shape:"plus",badge:"Xüsusi endirim",title:"Gündüz setləri",
+     text:"Fast food + PlayStation setləri günorta saatlarında xüsusi qiymətlə. Zal və VIP üçün ayrıca qiymətlər.",
+     when:"Hər gün · 13:00 – 19:00",start:null,end:null,branches:ALL,zone:"Zal və VIP (qiymət fərqlidir)",
+     terms:"Setlər yalnız göstərilən saatlarda keçərlidir.",img:"_img/menu/09-fast-food-ve-playstation-setleri__set-2-lg.webp",
+     cta:["Setlərə bax","menu.html"]},
+    {id:"mac",sample:true,color:"red",shape:"ci",badge:"Matç günü",title:"Matç gecəsi seti",
+     text:"Böyük matç günlərində zal üçün xüsusi set — dostlarla birlikdə izləmək üçün.",
+     when:"10 dekabra qədər",start:"2026-12-01",end:"2026-12-10",branches:ALL,zone:"Zal",terms:"Nümunə şərt."},
+    {id:"adgunu",sample:true,color:"cyan",shape:"sq",badge:"Ad günü",title:"Ad günü paketi",
+     text:"Ad gününü VIP otaqda qeyd et — paket şərtlərini filialdan öyrən.",
+     when:"Daimi",start:null,end:null,branches:ALL,zone:"VIP",terms:"Nümunə şərt."},
+    {id:"telebe",sample:true,color:"green",shape:"tr",badge:"Tələbə",title:"Tələbə endirimi",
+     text:"Tələbə biletini göstər — həftə içi günorta saatlarında xüsusi təklif.",
+     when:"Həftə içi",start:null,end:"2027-01-31",branches:["ehmedli","xalqlar-dostlugu"],zone:"Zal",terms:"Nümunə şərt."},
+    {id:"yeniil",sample:true,color:"magenta",shape:"plus",badge:"Bayram",title:"Yeni il gecəsi",
+     text:"31 dekabr gecəsi PlayStation turniri və bayram menyusu.",
+     when:"31 dekabr",start:"2026-12-31",end:"2027-01-01",branches:ALL,zone:"Zal və VIP",terms:"Nümunə şərt."},
+    {id:"fifa",sample:true,color:"cyan",shape:"sq",badge:"Turnir",title:"FIFA turniri",
+     text:"Ayın son şənbəsi — qeydiyyat filialda.",
+     when:"27 dekabr",start:"2026-12-27",end:"2026-12-28",branches:["bakixanov"],zone:"Zal",terms:"Nümunə şərt."}
+  ];
+  var now=new Date(), DAY=864e5;
+  CAMPS.forEach(function(c){
+    var s=d(c.start), e=d(c.end);
+    c.state = e&&e<=now ? "ended" : (s&&s>now ? "upcoming" : "active");
+    c.daysLeft = e ? Math.ceil((e-now)/DAY) : null;
+    c.startsIn = s ? Math.ceil((s-now)/DAY) : null;
+  });
+  var live=CAMPS.filter(function(c){return c.state!=="ended"});
+
+  function tagsHtml(c){
+    var t="";
+    if(c.state==="active"&&c.daysLeft!==null&&c.daysLeft<=3) t+='<span class="tag soon">Son '+c.daysLeft+' gün</span>';
+    if(c.state==="upcoming"){var s=d(c.start);t+='<span class="tag later">'+s.getDate()+' '+MONTHS[s.getMonth()]+'dan</span>';}
+    if(c.sample) t+='<span class="tag sample">Nümunə</span>';
+    return t;
+  }
+  function brText(c){return c.branches.length===ALL.length?"Bütün filiallar":c.branches.map(function(s){return BR[s].name}).join(", ");}
+  var CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+  /* featured */
+  var f=live.filter(function(c){return c.featured})[0];
+  if(f){
+    $("feat").innerHTML='<article class="feat" style="--a:'+C[f.color]+'"><div class="b">'+
+      '<div class="tags"><span class="badge">'+esc(f.badge)+'</span>'+tagsHtml(f)+'</div>'+
+      '<h2 class="h">'+esc(f.title)+'</h2><p>'+esc(f.text)+'</p>'+
+      '<div class="conds"><div class="cond"><i class="sh sh-plus"></i><div><b>Nə vaxt</b>'+esc(f.when)+'</div></div>'+
+      '<div class="cond"><i class="sh sh-sq"></i><div><b>Harada</b>'+esc(brText(f))+'</div></div>'+
+      '<div class="cond"><i class="sh sh-tr"></i><div><b>Zona</b>'+esc(f.zone)+'</div></div>'+
+      '<div class="cond"><i class="sh sh-ci"></i><div><b>Daxildir</b>PS3 / PS4 · 2 saat</div></div></div>'+
+      '<div class="acts"><a class="btn btn-primary" href="rezervasiya.html">Rezerv et</a><a class="btn btn-ghost" href="'+f.cta[1]+'">'+esc(f.cta[0])+'</a></div></div>'+
+      '<div class="vis"><img src="'+f.img+'" alt=""><div class="ring"><b>13–19</b><small>HƏR GÜN</small></div></div></article>';
+  }
+
+  /* list */
+  var st="active", br=new URLSearchParams(location.search).get("filial")||"";
+  $("chips").innerHTML='<button data-b="">Bütün filiallar</button>'+BRANCHES.map(function(b){return '<button data-b="'+b.slug+'">'+esc(b.name)+'</button>'}).join("");
+  function match(c,s){return c.state===s && !c.featured && (!br||c.branches.indexOf(br)>=0);}
+  function render(){
+    document.querySelectorAll("#seg button").forEach(function(x){x.classList.toggle("on",x.dataset.s===st);x.querySelector("small").textContent=live.filter(function(c){return match(c,x.dataset.s)}).length;});
+    document.querySelectorAll("#chips button").forEach(function(x){x.classList.toggle("on",x.dataset.b===br)});
+    var rows=live.filter(function(c){return match(c,st)});
+    $("grid").innerHTML=rows.map(function(c){
+      return '<button class="cc'+(c.state==="upcoming"?' upcoming':'')+'" data-id="'+c.id+'" style="--a:'+C[c.color]+'">'+SH[c.shape]+
+        '<div class="tags"><span class="badge">'+esc(c.badge)+'</span>'+tagsHtml(c)+'</div>'+
+        '<h3>'+esc(c.title)+'</h3><p>'+esc(c.text)+'</p>'+
+        '<div class="when">'+CLOCK+esc(c.when)+'<span class="more">Ətraflı →</span></div></button>';
+    }).join("");
+    $("empty").classList.toggle("show",!rows.length);
+  }
+  $("seg").addEventListener("click",function(e){var b=e.target.closest("button");if(b){st=b.dataset.s;render();}});
+  $("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(b){br=b.dataset.b;render();}});
+
+  /* detail */
+  var dlg=$("dlg");
+  function open(id){
+    var c=CAMPS.filter(function(x){return x.id===id})[0]; if(!c) return;
+    var s=d(c.start), e=d(c.end);
+    var period=(s?s.getDate()+" "+MONTHS[s.getMonth()]:"İndi")+" — "+(e?e.getDate()+" "+MONTHS[e.getMonth()]:"müddətsiz");
+    $("dlgBody").style.setProperty("--a",C[c.color]);
+    $("dlgBody").innerHTML='<button class="x" data-close aria-label="Bağla"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="b">'+
+      '<div class="tags"><span class="badge">'+esc(c.badge)+'</span>'+tagsHtml(c)+'</div><h2 class="h">'+esc(c.title)+'</h2><p>'+esc(c.text)+'</p>'+
+      '<ul><li><b>Nə vaxt</b><span>'+esc(c.when)+'</span></li><li><b>Müddət</b><span>'+esc(period)+'</span></li><li><b>Harada</b><span>'+esc(brText(c))+'</span></li><li><b>Zona</b><span>'+esc(c.zone)+'</span></li><li><b>Şərtlər</b><span>'+esc(c.terms)+'</span></li></ul>'+
+      '<div class="acts">'+(c.state==="upcoming"?'<button class="btn btn-ghost" data-close>Bağla</button>':'<a class="btn btn-primary" href="rezervasiya.html'+(c.branches.length===1?'?filial='+c.branches[0]:'')+'">Rezerv et</a><button class="btn btn-ghost" data-close>Bağla</button>')+'</div></div>';
+    dlg.showModal();
+  }
+  $("grid").addEventListener("click",function(e){var b=e.target.closest(".cc");if(b)open(b.dataset.id);});
+  dlg.addEventListener("click",function(e){if(e.target===dlg||e.target.closest("[data-close]"))dlg.close();});
+
+  render();
+  var sp=new URLSearchParams(location.search);
+  if(sp.get("tab")){st=sp.get("tab");render();}
+  if(sp.get("open")) open(sp.get("open"));
+})();
+</script>
+</body>
+</html>

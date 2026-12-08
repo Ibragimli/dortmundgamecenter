@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Filiallar — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+.list{display:flex;flex-direction:column;gap:12px}
+.br{position:relative;display:grid;grid-template-columns:18px 150px minmax(0,1fr) 210px 200px 84px;gap:16px;align-items:center;padding:12px 14px 12px 10px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.br:hover{border-color:rgba(255,255,255,.18)}
+.br .grip{width:18px;height:18px;color:var(--faint);cursor:grab}
+.br .im{width:150px;height:100px;border-radius:12px;background:var(--bg-2) center/cover}
+.br .nm{min-width:0}
+.br .nm a.t{font-family:var(--head);font-size:24px;text-transform:uppercase;line-height:1}
+.br .nm a.t:hover{color:var(--cyan)}
+.br .nm p{color:var(--muted);font-size:13px;margin-top:6px}
+.br .nm p b{color:#fff;font-weight:600}
+.br .nm .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.br .mt{font-size:13px;display:flex;flex-direction:column;gap:6px}
+.br .mt span{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.br .mt span b{color:#fff;font-weight:600}
+.br .mt svg{width:15px;height:15px;flex:none;color:var(--faint)}
+.br .rs{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.br .rs b{display:block;font-size:13px}
+.br .rs small{display:block;font-size:12px;font-weight:700}
+.br .rs small.on{color:#7BE79A}.br .rs small.off{color:#FF9AA2}
+.br .acts{display:flex;gap:6px;justify-content:flex-end}
+.br .acts .iconbtn{width:36px;height:36px}
+.br.off .im,.br.off .nm{opacity:.5}
+.globnote{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.globnote a{color:var(--cyan);font-weight:700}
+.globnote .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.globnote .dot.off{background:var(--red)}
+/* hours editor */
+.hrs{display:flex;flex-direction:column;gap:6px}
+.hr{display:grid;grid-template-columns:150px 46px 1fr 1fr 64px;gap:10px;align-items:center}
+.hr b{font-size:13.5px}
+.hr .fsel{width:100%;height:40px}
+.hr .nx{font-size:11.5px;font-weight:700;color:var(--yellow);white-space:nowrap}
+.hr.closed .fsel{opacity:.35;pointer-events:none}
+.hr.closed .nx{color:var(--faint)}
+.hrs.unk{opacity:.35;pointer-events:none}
+.unkck{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:12px}
+.unkck input{width:17px;height:17px;accent-color:var(--yellow)}
+.out{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);font-size:14px}
+.out span{color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+/* rooms inside branch page */
+.rooms{border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.rm{display:grid;grid-template-columns:18px 64px minmax(0,1fr) 90px 90px 46px 36px;gap:12px;align-items:center;padding:10px 12px 10px 8px;border-top:1px solid var(--line);background:rgba(255,255,255,.015)}
+.rm:first-child{border-top:0}
+.rm .grip{width:16px;height:16px;color:var(--faint);cursor:grab}
+.rm .ti{width:64px;height:44px;border-radius:8px;background:var(--bg-2) center/cover}
+.rm a.n{font-weight:700}
+.rm a.n:hover{color:var(--cyan)}
+.rm .nmw small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.rm .c,.rm .p{font-size:13px;font-weight:600}
+.rm .p.unk,.rm .c.unk{color:var(--faint)}
+.rm.off .ti,.rm.off a.n{opacity:.45}
+.tyz{font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.tyz.vip{color:#170B2E;background:var(--yellow)}
+.tyz.zal{color:#170B2E;background:var(--cyan)}
+.sumline{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sumline span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06)}
+.sumline span i{font-style:normal;color:var(--muted);font-weight:600}
+.slug{display:flex;align-items:center;border-radius:12px;background:var(--bg-2);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.slug span{padding:0 4px 0 14px;color:var(--faint);font-size:13.5px;white-space:nowrap}
+.slug .in{border:0;background:none;padding-left:0;box-shadow:none!important}
+.slug:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(60,200,240,.18)}
+.cons{display:flex;gap:8px;flex-wrap:wrap}
+.seg3{display:flex;gap:8px}
+.seg3 label{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);cursor:pointer;font-weight:700;font-size:13.5px}
+.seg3 label small{font-weight:500;color:var(--muted);font-size:11.5px}
+.seg3 input{position:absolute;opacity:0;pointer-events:none}
+.seg3 label:has(input:checked){border-color:var(--magenta);background:rgba(208,40,154,.1)}
+.seg3 label:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+.cap2{display:flex;align-items:center;gap:8px}
+.cap2 .in{width:90px;text-align:center}
+.cap2 span{color:var(--muted);font-weight:700}
+/* checklist */
+.chk{display:flex;flex-direction:column;gap:7px;font-size:13px}
+.chk span{display:flex;align-items:center;gap:8px}
+.chk svg{width:16px;height:16px;flex:none}
+.chk .y svg{color:var(--green)}
+.chk .n{color:var(--muted)}
+.chk .n svg{color:var(--yellow)}
+/* previews */
+.bprev{border-radius:16px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+.bprev .im{height:120px;background:var(--bg-2) center/cover;position:relative}
+.bprev .im .pill{position:absolute;left:10px;top:10px}
+.bprev .b{padding:12px 14px}
+.bprev h3{font-family:var(--head);font-size:24px;text-transform:uppercase;line-height:1}
+.bprev p{color:var(--muted);font-size:12.5px;margin-top:6px}
+.bprev .r{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:12.5px}
+.bprev .r b{font-weight:600}
+.bprev .r i{font-style:normal;color:var(--faint)}
+.pill.open{color:#7BE79A;background:rgba(20,10,41,.8);border-color:rgba(69,212,106,.35)}
+.pill.shut{color:#FF9AA2;background:rgba(20,10,41,.8);border-color:rgba(240,68,82,.35)}
+.rprev{border-radius:16px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+.rprev .ph{position:relative;aspect-ratio:16/10;background:var(--bg-2) center/cover}
+.rprev .ph .tyz{position:absolute;left:10px;top:10px;margin:0;font-size:11px;padding:4px 9px}
+.rprev .b{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rprev h3{font-family:var(--head);font-size:24px;text-transform:uppercase;line-height:1}
+.rprev .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.rprev .pr{font-family:var(--head);font-size:22px;text-align:right;line-height:1}
+.rprev .pr small{display:block;font-family:var(--body);font-size:11px;color:var(--faint);font-weight:600;margin-top:4px}
+.ures{display:flex;flex-direction:column;gap:6px}
+.ures a{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12.5px}
+.ures a:hover{background:rgba(255,255,255,.08)}
+.ures a b{font-weight:700}
+@media (max-width:1300px){.br{grid-template-columns:18px 120px minmax(0,1fr) 200px 84px}.br .mt{display:none}.br .im{width:120px;height:84px}}
+@media (max-width:980px){
+  .br{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"im nm" "rs rs" "ac ac";gap:10px 12px;padding:12px}
+  .br .grip{display:none}.br .im{grid-area:im;width:96px;height:76px;align-self:start}.br .nm{grid-area:nm}.br .rs{grid-area:rs}.br .acts{grid-area:ac;justify-content:stretch}
+  .br .acts .iconbtn{flex:1}
+}
+@media (max-width:700px){
+  .hr{grid-template-columns:1fr 46px;grid-template-areas:"d s" "f t";row-gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+  .hr:first-child{border-top:0}
+  .hr b{grid-area:d}.hr .sw{grid-area:s}.hr .nx{display:none}
+  .rm{grid-template-columns:56px minmax(0,1fr) 46px;grid-template-areas:"ti n sw" "ti c p"}
+  .rm .grip,.rm>a.iconbtn{display:none}
+  .rm .ti{grid-area:ti;width:56px}.rm .nmw{grid-area:n}.rm .sw{grid-area:sw}.rm .c{grid-area:c}.rm .p{grid-area:p;text-align:right}
+  .seg3{flex-direction:column}
+  #topList .btn-ghost span{display:none}
+  #topList .btn-ghost{width:40px;padding:0}
+}
+</style>
+</head>
+<body class="adm" data-page="filiallar">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topList">
+      <button class="iconbtn burger" data-burger aria-label="Menyu"></button>
+      <div><h1>Filiallar</h1><div class="sub" id="stats"></div></div>
+      <div class="sp"></div>
+      <a class="btn btn-ghost sm" id="siteLink" href="../filiallar.html" target="_blank" rel="noopener"></a>
+      <a class="btn btn-primary sm" id="newBtn" href="?filial=yeni" data-nav></a>
+    </div>
+    <div class="top" id="topEdit" hidden></div>
+
+    <div id="listView">
+      <div class="globnote" id="globNote"></div>
+      <div class="info" id="missing"></div>
+      <div class="list" id="list"></div>
+      <p class="legend" id="legend"></p>
+    </div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+<script src="../branches-data.js"></script>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var I=ICON, ev=document.getElementById("editView"), E=null, uid=1;
+  var GLOBAL_OPEN=true; // the global switch lives in Ayarlar / Rezervasiyalar
+  var DAYS=[[1,"Bazar ertəsi","B.e."],[2,"Çərşənbə axşamı","Ç.a."],[3,"Çərşənbə","Ç."],[4,"Cümə axşamı","C.a."],[5,"Cümə","C."],[6,"Şənbə","Ş."],[0,"Bazar","B."]];
+  var ART={"Ümumi zal":"zal",England:"vip-england",Belgium:"vip-belgium",Spain:"vip-spain",Italy:"vip-italy",Brazil:"vip-brazil"};
+  /* branches = public mockup data + editor fields. Unknown values stay empty (site shows "dəqiqləşdirilir") */
+  var B=BRANCHES.map(function(b){
+    return {slug:b.slug,nameAz:b.name,nameRu:"",addressAz:b.address||"",addressRu:"",landmarkAz:b.landmark||"",landmarkRu:"",map:"",phone:b.phone,waSame:true,wa:b.phone,
+      hours:null,consoles:b.consoles.slice(),open:b.reservationOpen,hidden:false,photos:["../_img/art/facade.svg","../_img/art/zal.svg","../_img/art/bar.svg"],
+      /* which room is in which branch is not known yet: every branch gets the same sample list */
+      rooms:SAMPLE_ROOMS.map(function(r){var c=(r.capacity||"").split("–");
+        return {id:b.slug+"-"+(uid++),nameAz:r.name,nameRu:"",lang:r.type==="VIP"?"en":"az",type:r.type,min:c[0]||"",max:c[1]||"",price:r.price==null?"":String(r.price),
+          consoles:["PS4"],descAz:"",descRu:"",active:true,sample:true,photos:["../_img/art/"+(ART[r.name]||"vip")+".svg"]};})};
+  });
+  B[0].map="https://maps.google.com/?q=40.3826,49.9541";
+
+  document.querySelector("[data-burger]").innerHTML=I.burger;
+  document.getElementById("siteLink").innerHTML=I.ext+'<span>Saytda bax</span>';
+  document.getElementById("newBtn").innerHTML=I.plus+'<span>Filial</span>';
+
+  function findB(s){for(var i=0;i<B.length;i++)if(B[i].slug===s)return B[i];}
+  function findR(id){for(var i=0;i<B.length;i++)for(var j=0;j<B[i].rooms.length;j++)if(B[i].rooms[j].id===id)return {b:B[i],r:B[i].rooms[j]};}
+  function priceTxt(p){return p===""||p==null?"":String(p).replace(".",",")+" ₼";}
+  function capTxt(r){return r.min&&r.max?(r.min===r.max?r.min:r.min+"–"+r.max)+" nəfər":r.max?r.max+" nəfərədək":"";}
+  function minPrice(b,type){var ps=b.rooms.filter(function(r){return r.active&&r.type===type&&r.price!==""}).map(function(r){return +r.price});return ps.length?Math.min.apply(null,ps):null;}
+  function hoursTxt(h){
+    if(!h) return "";
+    var g=[]; DAYS.forEach(function(d){var x=h[d[0]],k=x.open?x.from+"–"+x.to:"bağlı",l=g[g.length-1]; if(l&&l.k===k) l.to=d[2]; else g.push({k:k,fr:d[2],to:d[2]});});
+    if(g.length===1) return g[0].k==="bağlı"?"Bağlı":"Hər gün "+g[0].k.replace("–"," – ");
+    return g.map(function(x){return (x.fr===x.to?x.fr:x.fr+"–"+x.to)+" "+x.k}).join(" · ");
+  }
+  function missing(b){
+    var m=[]; if(!b.addressAz) m.push("ünvan"); if(!b.hours) m.push("iş saatları");
+    if(b.rooms.some(function(r){return r.active&&r.price===""})) m.push("otaq qiymətləri");
+    if(!b.map) m.push("xəritə linki"); return m;
+  }
+  function resCount(slug,future){var now=Date.now();return RESERVATIONS.filter(function(r){return r.branch===slug&&(!future||(r.at>now-3*36e5&&(r.status==="ok"||r.status==="new")))}).length;}
+  /* nested pages remember where they were opened from, so "back" returns there */
+  var FROM={};
+  function key(u){var i=u.indexOf("?");return i<0?"":u.slice(i);}
+  function nav(url){ FROM[key(url)]=location.search; go(url); }
+  function backTo(url){ if(FROM[location.search]===key(url)){ history.back(); } else go(url); }
+
+  /* ---------- list ---------- */
+  function renderList(){
+    var open=B.filter(function(b){return b.open&&!b.hidden}).length;
+    document.getElementById("stats").textContent=B.length+" filial · "+open+"-də rezervasiya açıqdır · sıra saytda da belədir";
+    document.getElementById("globNote").innerHTML='<span class="dot'+(GLOBAL_OPEN?'':' off')+'"></span>Ümumi rezervasiya açarı: <b style="color:#fff">'+(GLOBAL_OPEN?'açıqdır':'bağlıdır')+'</b> · <a href="ayarlar.html#rezervasiya">Ayarlarda dəyiş</a>';
+    var miss=B.map(function(b){var m=missing(b);return m.length?'<b style="color:#fff">'+esc(b.nameAz)+':</b> '+m.join(", "):null}).filter(Boolean);
+    var mb=document.getElementById("missing"); mb.hidden=!miss.length;
+    mb.innerHTML=I.alert+'<span>Çatışmayan məlumat — saytda “dəqiqləşdirilir” yazılır:<br>'+miss.join("<br>")+'</span>';
+    document.getElementById("list").innerHTML=B.map(function(b){
+      var m=missing(b), vip=minPrice(b,"VIP"), zal=minPrice(b,"Zal"), on=b.open&&GLOBAL_OPEN;
+      return '<div class="br'+(b.hidden?' off':'')+'" data-id="'+b.slug+'" draggable="true">'+
+        '<span class="grip" aria-hidden="true">'+I.grip+'</span><span class="im" style="background-image:url('+b.photos[0]+')"></span>'+
+        '<div class="nm"><a class="t" href="?filial='+b.slug+'" data-nav>'+esc(b.nameAz)+'</a>'+
+          '<p>'+(b.addressAz?'<b>'+esc(b.addressAz)+'</b>'+(b.landmarkAz?' · '+esc(b.landmarkAz):''):'<span class="tg warn">ünvan yoxdur</span>')+'</p>'+
+          '<div class="tags">'+(b.hidden?'<span class="tg off">Saytda gizli</span>':'')+'<span class="tg cat">'+b.rooms.length+' otaq</span><span class="tg smp">otaqlar nümunə</span>'+(b.nameRu?'':'<span class="tg ru">RU yoxdur</span>')+'</div></div>'+
+        '<div class="mt"><span>'+I.phone+'<b>'+esc(b.phone)+'</b></span><span>'+I.clock+(b.hours?'<b>'+esc(hoursTxt(b.hours))+'</b>':'saatlar dəqiqləşdirilir')+'</span>'+
+          '<span>'+I.tag+(zal!=null||vip!=null?'<b>'+(zal!=null?'Zal '+priceTxt(zal):'')+(zal!=null&&vip!=null?' · ':'')+(vip!=null?'VIP '+priceTxt(vip)+'-dan':'')+'</b>':'qiymətlər dəqiqləşdirilir')+'</span></div>'+
+        '<div class="rs"><div style="flex:1"><b>Rezervasiya</b><small class="'+(on?'on':'off')+'">'+(on?'Qəbul edilir':GLOBAL_OPEN?'Bağlıdır':'Ümumi açar bağlıdır')+'</small></div>'+
+          '<button class="sw" role="switch" aria-checked="'+b.open+'" data-act="open" aria-label="'+esc(b.nameAz)+' — rezervasiya"'+(GLOBAL_OPEN?'':' disabled')+'></button></div>'+
+        '<span class="acts"><a class="iconbtn" href="?filial='+b.slug+'" data-nav aria-label="Redaktə et">'+I.edit+'</a><button class="iconbtn" data-act="more" data-pop aria-label="Daha çox" aria-haspopup="menu">'+I.more+'</button></span></div>';
+    }).join("")+'<a class="addrow" href="?filial=yeni" data-nav style="border:1px dashed rgba(255,255,255,.14);border-radius:18px">'+I.plus+'Filial əlavə et</a>';
+    document.getElementById("legend").innerHTML=I.grip+'Sıranı sürükləyərək dəyiş. Rezervasiya açarı dərhal işləyir — Rezervasiyalar ekranındakı açarla eynidir.';
+  }
+  function toggleOpen(b,after){
+    if(b.open) ask(esc(b.nameAz)+" bağlansın?","Bu filial rezervasiya formasında boz görünəcək və müştəriyə telefon nömrəsi göstəriləcək.","Bağla",true).then(function(ok){ if(ok){ b.open=false; after(); toast(b.nameAz+": rezervasiya bağlandı"); } });
+    else { b.open=true; after(); toast(b.nameAz+": rezervasiya açıldı"); }
+  }
+  document.addEventListener("click",function(e){
+    var n=e.target.closest("[data-nav]");
+    if(n&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); EP.guard(function(){ nav(n.getAttribute("href")); }); return; }
+    if(EP.active) return;
+    var a=e.target.closest("[data-act]"); if(!a) return;
+    var row=a.closest(".br"), b=findB(row.dataset.id);
+    if(a.dataset.act==="open") toggleOpen(b,renderList);
+    if(a.dataset.act==="more") popMenu(row,[["site","ext","Saytda bax"],["vis",b.hidden?"eye":"eyeoff",b.hidden?"Saytda göstər":"Saytda gizlət"],"hr",["del","trash","Sil",1]],function(m){
+      if(m==="site") window.open("../filial.html?f="+b.slug,"_blank");
+      if(m==="vis") setHidden(b,!b.hidden);
+      if(m==="del") delBranch(b);
+    });
+  });
+  sortable(document.getElementById("list"),".br",function(a,b,after){ moveItem(B,findB(a),findB(b),after); renderList(); toast("Sıra yeniləndi — saytda da belə düzülür"); });
+  function setHidden(b,h){ b.hidden=h; leave(); toastUndo(b.nameAz+(h?" saytda gizlədildi":" saytda göstərilir"),function(){b.hidden=!h;renderList();}); }
+  function delBranch(b){
+    var n=resCount(b.slug,false);
+    if(n) ask3(esc(b.nameAz)+" silinə bilməz","Bu filialın <b style='color:#fff'>"+n+" rezervasiyası</b> var — tarixçə itməsin deyə silmək olmur. Filialı saytda gizlədə bilərsən: forma və siyahılarda görünməyəcək.",
+      [["cancel","Ləğv et","btn-ghost"],["hide","Saytda gizlət","btn-primary"]]).then(function(r){ if(r&&r.a==="hide") setHidden(b,true); });
+    else ask(esc(b.nameAz)+" silinsin?","Filial, otaqları və şəkilləri silinəcək.","Sil",true).then(function(ok){ if(!ok) return; var k=B.indexOf(b); B.splice(k,1); leave(); toastUndo(b.nameAz+" silindi",function(){B.splice(k,0,b);renderList();}); });
+  }
+  function leave(){ if(EP.active){ EP.dirty=false; backTo("filiallar.html"); } else renderList(); }
+
+  /* ---------- branch page ---------- */
+  var TIMES=[]; for(var h=0;h<24;h++){ TIMES.push(String(h).padStart(2,"0")+":00"); TIMES.push(String(h).padStart(2,"0")+":30"); }
+  function tsel(cls,v,lbl){return '<select class="fsel '+cls+'" aria-label="'+lbl+'">'+TIMES.map(function(t){return '<option'+(t===v?' selected':'')+'>'+t+'</option>'}).join("")+'</select>';}
+  function defHours(){var h={};DAYS.forEach(function(d){h[d[0]]={open:true,from:"12:00",to:"02:00"};});return h;}
+  function hoursRows(h){
+    return DAYS.map(function(d){var x=h[d[0]];
+      return '<div class="hr'+(x.open?'':' closed')+'" data-d="'+d[0]+'"><b>'+d[1]+'</b><button type="button" class="sw" role="switch" aria-checked="'+x.open+'" data-hopen aria-label="'+d[1]+' — açıqdır"></button>'+
+        tsel("hf",x.from,d[1]+" — açılır")+tsel("ht",x.to,d[1]+" — bağlanır")+'<span class="nx"></span></div>';}).join("");
+  }
+  function readHours(){
+    if(document.getElementById("hUnk").checked) return null;
+    var h={}; ev.querySelectorAll(".hr").forEach(function(r){h[r.dataset.d]={open:r.querySelector("[data-hopen]").getAttribute("aria-checked")==="true",from:r.querySelector(".hf").value,to:r.querySelector(".ht").value};}); return h;
+  }
+  function roomRows(b){
+    return b.rooms.map(function(r){
+      return '<div class="rm'+(r.active?'':' off')+'" data-id="'+r.id+'" draggable="true"><span class="grip" aria-hidden="true">'+I.grip+'</span><span class="ti" style="background-image:url('+(r.photos[0]||"")+')"></span>'+
+        '<div class="nmw"><a class="n" href="?otaq='+r.id+'" data-nav'+(r.lang==="en"?' lang="en"':'')+'>'+esc(r.nameAz)+'</a><span class="tyz '+(r.type==="VIP"?'vip':'zal')+'">'+r.type+'</span><small>'+(r.active?(r.sample?'nümunə':''):'deaktiv — saytda görünmür')+'</small></div>'+
+        '<span class="c'+(capTxt(r)?'':' unk')+'">'+(capTxt(r)||'tutum ?')+'</span><span class="p'+(r.price===""?' unk':'')+'">'+(r.price===""?'qiymət ?':priceTxt(r.price)+'/saat')+'</span>'+
+        '<button type="button" class="sw" role="switch" aria-checked="'+r.active+'" data-ract aria-label="'+esc(r.nameAz)+' — aktiv" data-nodirty></button>'+
+        '<a class="iconbtn" href="?otaq='+r.id+'" data-nav aria-label="Redaktə et" style="width:34px;height:34px">'+I.edit+'</a></div>';
+    }).join("");
+  }
+  function openBranch(b){
+    var isNew=!b;
+    if(isNew) b={slug:"",nameAz:"",nameRu:"",addressAz:"",addressRu:"",landmarkAz:"",landmarkRu:"",map:"",phone:"",waSame:true,wa:"",hours:null,consoles:["PS4"],open:false,hidden:true,photos:[],rooms:[]};
+    E={b:b,isNew:isNew,hours:b.hours?JSON.parse(JSON.stringify(b.hours)):defHours()};
+    var main=
+      '<div class="fgrp"><h4>'+I.pin+'Əsas</h4>'+langBlock("bN","Filialın adı *",b.nameAz,b.nameRu,false,"məs. Nərimanov")+
+        '<div class="fl" style="margin:0"><label class="lbl" for="bSlug">Saytdakı ünvanı</label><div class="slug"><span>/filiallar/</span><input class="in" id="bSlug" value="'+esc(b.slug)+'" placeholder="avtomatik"></div>'+
+        '<p class="hint">Addan avtomatik yaranır. Dəyişsən köhnə link avtomatik yeni ünvana yönləndirilir.</p></div></div>'+
+      '<div class="fgrp"><h4>'+I.pin+'Ünvan</h4>'+langBlock("bA","Ünvan",b.addressAz,b.addressRu,false,"Küçə, bina")+langBlock("bL","Nişanə",b.landmarkAz,b.landmarkRu,false,"məs. Movida Plaza şadlıq sarayının yanı")+
+        '<div class="fl" style="margin:0"><label class="lbl" for="bMap">Google Maps linki</label><div style="display:flex;gap:8px"><input class="in" id="bMap" value="'+esc(b.map)+'" placeholder="https://maps.app.goo.gl/…" inputmode="url">'+
+        '<a class="btn btn-ghost sm" id="bMapGo" href="'+(b.map||"#")+'" target="_blank" rel="noopener"'+(b.map?'':' hidden')+'>'+I.ext+'<span>Yoxla</span></a></div>'+
+        '<p class="hint">Google Maps-da filialı tap → “Paylaş” → linki kopyala. Xəritə və “Yol tarifi” düyməsi bu linkdən işləyir.</p></div></div>'+
+      '<div class="fgrp"><h4>'+I.phone+'Əlaqə</h4><div class="g2"><div class="fl"><label class="lbl" for="bPh">Telefon *</label><input class="in" id="bPh" type="tel" inputmode="tel" value="'+esc(b.phone)+'" placeholder="(055) 815 77 99"></div>'+
+        '<div class="fl"><label class="lbl" for="bWa">WhatsApp</label><input class="in" id="bWa" type="tel" inputmode="tel" value="'+esc(b.waSame?b.phone:b.wa)+'"'+(b.waSame?' disabled':'')+' placeholder="(055) 815 77 99"></div></div>'+
+        '<label class="ck" style="height:34px"><input type="checkbox" id="bWaSame"'+(b.waSame?' checked':'')+'>WhatsApp nömrəsi telefonla eynidir</label></div>'+
+      '<div class="fgrp" id="saatlar"><h4>'+I.clock+'İş saatları</h4>'+
+        '<label class="unkck"><input type="checkbox" id="hUnk"'+(b.hours?'':' checked')+'>Hələ məlum deyil — saytda “dəqiqləşdirilir” yazılsın</label>'+
+        '<div class="hrs'+(b.hours?'':' unk')+'" id="hrs">'+hoursRows(E.hours)+'</div>'+
+        '<div class="quick" style="display:flex;gap:6px;margin-top:10px"><button type="button" class="btn btn-ghost xs" data-hcopy>'+I.copy+'<span>Bazar ertəsini hamısına köçür</span></button></div>'+
+        '<div class="out"><span>Saytda:</span><b id="hOut"></b></div>'+
+        '<p class="hint">Gecə yarısından sonra bağlanırsa (məs. 02:00) “+1 gün” kimi göstərilir. Rezervasiya formasında yalnız bu saatlar seçilə bilər.</p></div>'+
+      '<div class="fgrp"><h4>'+I.gamepad+'Konsollar</h4><div class="cons">'+["PS3","PS4","PS5"].map(function(c){return '<label class="ck"><input type="checkbox" name="bCon" value="'+c+'"'+(b.consoles.indexOf(c)>=0?' checked':'')+'>'+c+'</label>'}).join("")+'</div></div>'+
+      '<div class="fgrp"><h4>'+I.door+'Otaqlar və qiymətlər</h4>'+
+        (isNew?'<p class="hint" style="margin:0">Filialı yadda saxladıqdan sonra otaq əlavə edə biləcəksən.</p>':
+        '<div class="info" style="margin-bottom:12px">'+I.alert+'<span>Hansı otağın hansı filialda olduğu hələ bilinmir — siyahı <b>nümunədir</b>. Real otaqları bura daxil et, artıq olanları sil.</span></div>'+
+        '<div class="rooms" id="rooms">'+roomRows(b)+'<a class="addrow" href="?otaq=yeni&amp;filial='+b.slug+'" data-nav>'+I.plus+'Otaq əlavə et</a></div>'+
+        '<div class="sumline" id="sumline"></div><p class="hint">Saytdakı “Zal … ₼/saat” və “VIP … ₼-dan” qiymətləri otaqlardan <b>avtomatik</b> hesablanır — ayrıca yazmaq lazım deyil.</p>')+'</div>'+
+      photosBlock("bPhotos","Şəkillər",b.photos,"Əsas şəkil filial kartında və filial səhifəsinin başında görünür. Qalan şəkillər filial səhifəsində. Video və digər materiallar — Qalereya bölməsində.");
+    var side=
+      '<div class="fgrp"><h4>'+I.cal+'Rezervasiya</h4><div class="swrow" data-nodirty><div><b>Saytdan qəbul edilir</b><small id="bOpenTx"></small></div>'+
+        '<button type="button" class="sw" role="switch" id="bOpen" aria-checked="'+b.open+'" aria-label="Rezervasiya qəbul edilir"'+(isNew||!GLOBAL_OPEN?' disabled':'')+'></button></div>'+
+        '<p class="hint">'+(isNew?'Yeni filial əvvəlcə bağlı yaranır — məlumatları doldurub sonra aç.':'Dərhal işləyir, yadda saxlamağa ehtiyac yoxdur.')+'</p></div>'+
+      '<div class="fgrp"><h4>'+I.eye+'Saytda</h4><div class="states">'+
+        '<label><input type="radio" name="bV" value="show"'+(b.hidden?'':' checked')+'>Göstər<small>Filiallar siyahısında və formada</small></label>'+
+        '<label><input type="radio" name="bV" value="hide"'+(b.hidden?' checked':'')+'>Gizli<small>məs. açılışa hazırlıq və ya təmir</small></label></div></div>'+
+      '<div class="fgrp pvbox"><h4>'+I.ext+'Saytda belə görünəcək</h4><div id="bPv"></div></div>'+
+      '<div class="fgrp"><h4>'+I.check+'Doldurulub</h4><div class="chk" id="bChk"></div></div>'+
+      (isNew?'':'<a class="btn btn-ghost sm" href="../filial.html?f='+b.slug+'" target="_blank" rel="noopener">'+I.ext+'<span>Filial səhifəsinə bax</span></a><button type="button" class="danger" data-a="del">'+I.trash+'Filialı sil</button>');
+    EP.show({back:"filiallar.html",crumb:"Filiallar",kicker:isNew?"Yeni":"Filial",title:isNew?"Yeni filial":esc(b.nameAz),docTitle:isNew?"Yeni filial":b.nameAz,
+      main:main,side:side,saveLabel:isNew?"Əlavə et":"Yadda saxla",focus:isNew,
+      onAction:function(a){ if(a==="save") saveBranch(); if(a==="del") delBranch(E.b); },onLeave:function(){ backTo("filiallar.html"); }});
+    if(!isNew) sortable(document.getElementById("rooms"),".rm",function(x,y,after){ var L=E.b.rooms; moveItem(L,findR(x).r,findR(y).r,after); refreshRooms(); toast("Otaqların sırası yeniləndi"); });
+    bPreview();
+    if(location.hash==="#saatlar") setTimeout(function(){document.getElementById("saatlar").scrollIntoView({block:"start"})},50);
+  }
+  function refreshRooms(){ var box=document.getElementById("rooms"); if(!box) return; var add=box.querySelector(".addrow").outerHTML; box.innerHTML=roomRows(E.b)+add; bPreview(); }
+  function slugify(s){var m={"ə":"e","ı":"i","ö":"o","ü":"u","ş":"s","ç":"c","ğ":"g","İ":"i"};return s.toLowerCase().replace(/[əıöüşçğİ]/g,function(c){return m[c]}).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+  function bPreview(){
+    if(!E||!E.b||E.r) return; var b=E.b;
+    if(document.getElementById("bWaSame").checked) document.getElementById("bWa").value=val("bPh");
+    document.getElementById("bWa").disabled=document.getElementById("bWaSame").checked;
+    var mp=val("bMap"), go=document.getElementById("bMapGo"); go.hidden=!/^https?:\/\//.test(mp); go.href=mp||"#";
+    var unk=document.getElementById("hUnk").checked; document.getElementById("hrs").classList.toggle("unk",unk);
+    ev.querySelectorAll(".hr").forEach(function(r){var on=r.querySelector("[data-hopen]").getAttribute("aria-checked")==="true", f=r.querySelector(".hf").value, t=r.querySelector(".ht").value;
+      r.classList.toggle("closed",!on); r.querySelector(".nx").textContent=!on?"bağlı":f===t?"24 saat":t<f?"+1 gün":"";});
+    var hrs=readHours(), ht=hrs?hoursTxt(hrs):"";
+    document.getElementById("hOut").textContent=ht||"dəqiqləşdirilir";
+    if(E.isNew&&!E.slugTouched) document.getElementById("bSlug").value=slugify(val("bNAz"));
+    var zal=minPrice(b,"Zal"), vip=minPrice(b,"VIP"), on=b.open&&GLOBAL_OPEN;
+    var sl=document.getElementById("sumline");
+    if(sl) sl.innerHTML='<span><i>Saytda:</i> Zal '+(zal!=null?priceTxt(zal)+'/saat':'?')+'</span><span>VIP '+(vip!=null?priceTxt(vip)+'-dan/saat':'?')+'</span><span>'+b.rooms.filter(function(r){return r.active}).length+' aktiv otaq</span>';
+    document.getElementById("bOpenTx").textContent=E.isNew?"Bağlı":on?"Açıqdır":GLOBAL_OPEN?"Bağlıdır":"Ümumi açar bağlıdır";
+    document.getElementById("epTitle").textContent=val("bNAz")||(E.isNew?"Yeni filial":"—");
+    var ph=getPhotos("bPhotos"), hidden=ev.querySelector("input[name=bV]:checked").value==="hide";
+    document.getElementById("bPv").innerHTML='<div class="bprev"'+(hidden?' style="opacity:.45"':'')+'><div class="im" style="background-image:url('+(ph[0]||"../_img/art/facade.svg")+')"><span class="pill '+(on?'open':'shut')+'">'+(on?'Rezervasiya açıq':'Yalnız zəng ilə')+'</span></div>'+
+      '<div class="b"><h3>'+esc(val("bNAz")||"Filial")+'</h3><p>'+(val("bAAz")?esc(val("bAAz"))+(val("bLAz")?' · '+esc(val("bLAz")):''):'<i style="font-style:normal;color:var(--faint)">ünvan dəqiqləşdirilir</i>')+'</p>'+
+      '<div class="r"><b>'+(ht?esc(ht):'<i>İş saatları dəqiqləşdirilir</i>')+'</b><b>'+esc(val("bPh")||"—")+'</b><span style="color:var(--muted)">'+[].map.call(ev.querySelectorAll("input[name=bCon]:checked"),function(x){return x.value}).join(" · ")+'</span></div></div></div>'+
+      (hidden?'<p class="note"><b>Gizli</b> — saytda görünmür.</p>':'');
+    var C=[[val("bNAz"),"Ad"],[val("bAAz"),"Ünvan"],[/^https?:/.test(mp),"Xəritə linki"],[val("bPh"),"Telefon"],[!!hrs,"İş saatları"],
+           [!E.isNew&&b.rooms.length&&b.rooms.every(function(r){return !r.active||r.price!==""}),"Otaq qiymətləri"],[ph.length,"Şəkil"],[val("bNRu"),"Rusca ad"]];
+    document.getElementById("bChk").innerHTML=C.map(function(c){return '<span class="'+(c[0]?'y':'n')+'">'+(c[0]?I.check:I.alert)+c[1]+'</span>'}).join("");
+  }
+  ev.addEventListener("input",function(e){ if(e.target.id==="bSlug"&&E) E.slugTouched=true; bPreview(); });
+  ev.addEventListener("change",function(){ if(E&&E.b) bPreview(); });
+  ev.addEventListener("click",function(e){
+    if(!E||!E.b||E.r) return;
+    var ho=e.target.closest("[data-hopen]"); if(ho){ ho.setAttribute("aria-checked",ho.getAttribute("aria-checked")!=="true"); EP.markDirty(); bPreview(); return; }
+    if(e.target.closest("[data-hcopy]")){ var rows=ev.querySelectorAll(".hr"), f=rows[0];
+      rows.forEach(function(r){ r.querySelector("[data-hopen]").setAttribute("aria-checked",f.querySelector("[data-hopen]").getAttribute("aria-checked")); r.querySelector(".hf").value=f.querySelector(".hf").value; r.querySelector(".ht").value=f.querySelector(".ht").value; });
+      EP.markDirty(); bPreview(); toast("Bazar ertəsinin saatları bütün günlərə köçürüldü"); return; }
+    var ra=e.target.closest("[data-ract]"); if(ra){ var x=findR(ra.closest(".rm").dataset.id).r; x.active=!x.active; refreshRooms(); toastUndo(x.nameAz+(x.active?" aktivləşdi":" deaktiv edildi — saytda görünmür"),function(){x.active=!x.active;refreshRooms();}); return; }
+    var op=e.target.closest("#bOpen"); if(op&&!op.disabled){ toggleOpen(E.b,function(){ op.setAttribute("aria-checked",E.b.open); bPreview(); }); }
+  });
+  function digits(s){var d=s.replace(/\D/g,""); if(d.indexOf("994")===0) d=d.slice(3); if(d.charAt(0)==="0") d=d.slice(1); return d;}
+  function fmtPhone(s){var d=digits(s); return d.length===9?"(0"+d.slice(0,2)+") "+d.slice(2,5)+" "+d.slice(5,7)+" "+d.slice(7):s;}
+  function saveBranch(){
+    clearErrs(ev); var bad=null, b=E.b, nm=val("bNAz"), sl=val("bSlug")||slugify(nm);
+    if(!nm){ showAz("bN"); bad=fieldErr("bNAz","Filialın adı mütləqdir."); }
+    if(nm&&B.some(function(x){return x!==b&&x.slug===sl})){ var e0=fieldErr("bSlug","Bu ünvan artıq başqa filialdadır."); bad=bad||e0; }
+    if(digits(val("bPh")).length!==9){ var e1=fieldErr("bPh","Nömrəni tam yaz: (055) 815 77 99"); bad=bad||e1; }
+    if(!document.getElementById("bWaSame").checked&&val("bWa")&&digits(val("bWa")).length!==9){ var e2=fieldErr("bWa","WhatsApp nömrəsini tam yaz."); bad=bad||e2; }
+    if(val("bMap")&&!/^https?:\/\//.test(val("bMap"))){ var e3=fieldErr("bMap","Link https:// ilə başlamalıdır."); bad=bad||e3; }
+    var hrs=readHours();
+    if(hrs&&!DAYS.some(function(d){return hrs[d[0]].open})){ var hb=document.getElementById("hrs"), p=document.createElement("p"); p.className="err"; p.textContent="Ən azı bir gün açıq olmalıdır (və ya “Hələ məlum deyil” seç)."; hb.parentNode.insertBefore(p,hb.nextSibling); bad=bad||hb; }
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    b.nameAz=nm; b.nameRu=val("bNRu"); b.slug=sl; b.addressAz=val("bAAz"); b.addressRu=val("bARu"); b.landmarkAz=val("bLAz"); b.landmarkRu=val("bLRu"); b.map=val("bMap");
+    b.phone=fmtPhone(val("bPh")); b.waSame=document.getElementById("bWaSame").checked; b.wa=b.waSame?b.phone:fmtPhone(val("bWa")); b.hours=hrs;
+    b.consoles=[].map.call(ev.querySelectorAll("input[name=bCon]:checked"),function(x){return x.value}); b.photos=getPhotos("bPhotos"); b.hidden=ev.querySelector("input[name=bV]:checked").value==="hide";
+    var wasNew=E.isNew; if(wasNew) B.push(b);
+    EP.dirty=false;
+    if(wasNew){ history.replaceState(null,"","?filial="+b.slug); route(); toast(b.nameAz+" əlavə edildi — indi otaqları daxil et"); }
+    else { backTo("filiallar.html"); toast("Yadda saxlandı — saytda yeniləndi"); }
+  }
+
+  /* ---------- room page ---------- */
+  function openRoom(b,r){
+    var isNew=!r;
+    if(isNew) r={id:b.slug+"-"+(uid++),nameAz:"",nameRu:"",lang:"az",type:"VIP",min:"",max:"",price:"",consoles:b.consoles.slice(),descAz:"",descRu:"",active:true,sample:false,photos:[]};
+    E={r:r,b:b,isNew:isNew};
+    var up=RESERVATIONS.filter(function(x){return x.branch===b.slug&&x.room===r.nameAz&&(x.status==="ok")&&x.at>Date.now()-3*36e5}).sort(function(a,c){return a.at-c.at});
+    E.up=up.length;
+    var main=
+      '<div class="fgrp"><h4>'+I.door+'Otaq</h4><div class="g2"><div class="fl"><label class="lbl" for="rN">Ad *</label><input class="in" id="rN" value="'+esc(r.nameAz)+'" placeholder="məs. England"></div>'+
+        '<div class="fl"><label class="lbl" for="rLang">Adın dili</label><select class="fsel" id="rLang" style="width:100%"><option value="az">Azərbaycanca</option><option value="en"'+(r.lang==="en"?' selected':'')+'>İngiliscə (England, Spain…)</option></select></div></div>'+
+        '<span class="lbl">Növ</span><div class="seg3"><label><input type="radio" name="rT" value="Zal"'+(r.type==="Zal"?' checked':'')+'>Zal<small>Ümumi salon — formada “Zal” seçənlər üçün</small></label>'+
+        '<label><input type="radio" name="rT" value="VIP"'+(r.type==="VIP"?' checked':'')+'>VIP<small>Ayrıca otaq — admin rezervasiyaya təyin edir</small></label></div>'+
+        '<div style="margin-top:14px">'+langBlock("rD","Qısa təsvir",r.descAz,r.descRu,false,"məs. Böyük ekran, künc divan")+'</div></div>'+
+      '<div class="fgrp"><h4>'+I.users2+'Tutum və qiymət</h4><div class="g2"><div class="fl"><span class="lbl">Neçə nəfərlik</span><div class="cap2"><input class="in" id="rMin" inputmode="numeric" value="'+esc(r.min)+'" placeholder="min" aria-label="Ən az"><span>–</span><input class="in" id="rMax" inputmode="numeric" value="'+esc(r.max)+'" placeholder="maks" aria-label="Ən çox"><span>nəfər</span></div></div>'+
+        '<div class="fl"><label class="lbl" for="rP">Saatlıq qiymət</label><div class="money"><input class="in" id="rP" inputmode="decimal" value="'+esc(String(r.price).replace(".",","))+'" placeholder="bilinmir"><span>₼</span></div></div></div>'+
+        '<span class="lbl">Konsollar</span><div class="cons">'+["PS3","PS4","PS5"].map(function(c){return '<label class="ck"><input type="checkbox" name="rCon" value="'+c+'"'+(r.consoles.indexOf(c)>=0?' checked':'')+'>'+c+'</label>'}).join("")+'</div>'+
+        '<p class="hint">Qiymət boş qalsa saytda “dəqiqləşdirilir” yazılır. Gündüz endirimi və setlər ayrıca — Kampaniyalar və Menyu bölməsində.</p></div>'+
+      photosBlock("rPhotos","Şəkillər",r.photos,"Əsas şəkil otaq kartında görünür. 2–4 şəkil kifayətdir.");
+    var side=
+      '<div class="fgrp"><h4>'+I.eye+'Vəziyyət</h4><div class="states">'+
+        '<label><input type="radio" name="rV" value="on"'+(r.active?' checked':'')+'>Aktiv<small>Saytda görünür, rezervasiyaya təyin edilir</small></label>'+
+        '<label><input type="radio" name="rV" value="off"'+(r.active?'':' checked')+'>Deaktiv<small>məs. təmirdədir — saytda görünmür</small></label></div></div>'+
+      '<div class="fgrp pvbox"><h4>'+I.ext+'Saytda belə görünəcək</h4><div id="rPv"></div></div>'+
+      (isNew?'':'<div class="fgrp"><h4>'+I.cal+'Yaxın rezervasiyalar</h4>'+(up.length?'<div class="ures">'+up.map(function(x){return '<a href="index.html?ac='+x.code+'"><b>'+AZD.rel(x.at)+' '+AZD.hm(x.at)+'</b><span>'+esc(x.name)+' · '+x.people+' nəfər</span></a>'}).join("")+'</div>':'<p class="hint" style="margin:0">Bu otağa təyin edilmiş yaxın rezervasiya yoxdur.</p>')+'</div>'+
+        '<button type="button" class="danger" data-a="del">'+I.trash+'Otağı sil</button>');
+    EP.show({back:"?filial="+b.slug,crumbs:[["filiallar.html","Filiallar"],["?filial="+b.slug,b.nameAz]],kicker:isNew?"Yeni otaq":"Otaq",
+      title:isNew?"Yeni otaq":esc(r.nameAz),docTitle:(isNew?"Yeni otaq":r.nameAz)+" · "+b.nameAz,main:main,side:side,saveLabel:isNew?"Əlavə et":"Yadda saxla",focus:isNew,
+      onAction:function(a){ if(a==="save") saveRoom(); if(a==="del") delRoom(); },onLeave:function(){ backTo("?filial="+b.slug); }});
+    rPreview();
+  }
+  function rPreview(){
+    if(!E||!E.r) return;
+    var t=ev.querySelector("input[name=rT]:checked").value, nm=val("rN"), lg=val("rLang"), off=ev.querySelector("input[name=rV]:checked").value==="off";
+    var p=val("rP").replace(",","."), c=capTxt({min:val("rMin"),max:val("rMax")}), ph=getPhotos("rPhotos");
+    var et=document.getElementById("epTitle"); et.textContent=nm||(E.isNew?"Yeni otaq":"—"); et.setAttribute("lang",lg);
+    document.getElementById("rPv").innerHTML='<div class="rprev"'+(off?' style="opacity:.45"':'')+'><div class="ph" style="background-image:url('+(ph[0]||"../_img/art/"+(t==="VIP"?"vip":"zal")+".svg")+')"><span class="tyz '+(t==="VIP"?'vip':'zal')+'">'+t+'</span></div>'+
+      '<div class="b"><div><h3 lang="'+lg+'">'+esc(nm||"Ad")+'</h3><div class="meta">'+(c||"tutum dəqiqləşdirilir")+(val("rDAz")?' · '+esc(val("rDAz")):'')+'</div></div>'+
+      '<div class="pr">'+(p&&!isNaN(+p)?priceTxt(p):'?')+'<small>saatı</small></div></div></div>'+(off?'<p class="note"><b>Deaktiv</b> — saytda görünmür.</p>':'');
+  }
+  ev.addEventListener("input",rPreview); ev.addEventListener("change",rPreview);
+  function saveRoom(){
+    clearErrs(ev); var bad=null, r=E.r, b=E.b, nm=val("rN"), mn=val("rMin"), mx=val("rMax"), p=val("rP").replace(",",".");
+    if(!nm){ bad=fieldErr("rN","Otağın adı mütləqdir."); }
+    else if(b.rooms.some(function(x){return x!==r&&x.nameAz.toLowerCase()===nm.toLowerCase()})){ bad=fieldErr("rN","Bu filialda bu adda otaq artıq var."); }
+    if((mn&&!/^\d+$/.test(mn))||(mx&&!/^\d+$/.test(mx))||(mn&&mx&&+mn>+mx)){ var e1=fieldErr("rMax","Tutumu rəqəmlə yaz: məs. 5 – 8 (birinci ikincidən böyük olmasın)."); bad=bad||e1; }
+    if(p&&(isNaN(+p)||+p<=0)){ var e2=fieldErr("rP","Qiyməti rəqəmlə yaz, məs. 4 və ya 4,5"); bad=bad||e2; }
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    var off=ev.querySelector("input[name=rV]:checked").value==="off";
+    if(off&&r.active&&E.up){ ask("Otaq deaktiv edilsin?","Bu otağa təyin edilmiş "+E.up+" yaxın rezervasiya var. Onlar qalacaq, amma yeni rezervasiyaya bu otaq təyin edilə bilməyəcək.","Deaktiv et",true).then(function(ok){ if(ok) commitRoom(nm,mn,mx,p,off); }); return; }
+    commitRoom(nm,mn,mx,p,off);
+  }
+  function commitRoom(nm,mn,mx,p,off){
+    var r=E.r, b=E.b; r.nameAz=nm; r.lang=val("rLang"); r.type=ev.querySelector("input[name=rT]:checked").value; r.min=mn; r.max=mx; r.price=p;
+    r.descAz=val("rDAz"); r.descRu=val("rDRu"); r.consoles=[].map.call(ev.querySelectorAll("input[name=rCon]:checked"),function(x){return x.value}); r.photos=getPhotos("rPhotos"); r.active=!off; r.sample=false;
+    var wasNew=E.isNew; if(wasNew) b.rooms.push(r);
+    EP.dirty=false; backTo("?filial="+b.slug); toast(wasNew?nm+" otağı əlavə edildi":"Otaq yadda saxlandı");
+  }
+  function delRoom(){
+    var r=E.r, b=E.b;
+    if(E.up) ask3(esc(r.nameAz)+" silinə bilməz","Bu otağa təyin edilmiş <b style='color:#fff'>"+E.up+" yaxın rezervasiya</b> var. Otağı deaktiv et — saytda görünməyəcək və yeni rezervasiyaya təyin edilməyəcək.",
+      [["cancel","Ləğv et","btn-ghost"],["off","Deaktiv et","btn-primary"]]).then(function(x){ if(x&&x.a==="off"){ r.active=false; EP.dirty=false; backTo("?filial="+b.slug); toast(r.nameAz+" deaktiv edildi"); } });
+    else ask(esc(r.nameAz)+" silinsin?","Otaq və şəkilləri silinəcək. Keçmiş rezervasiyalarda adı qalacaq.","Sil",true).then(function(ok){ if(!ok) return;
+      var k=b.rooms.indexOf(r); b.rooms.splice(k,1); EP.dirty=false; backTo("?filial="+b.slug); toastUndo(r.nameAz+" silindi",function(){b.rooms.splice(k,0,r);refreshRooms();}); });
+  }
+
+  window.route=function(){
+    var p=new URLSearchParams(location.search), f=p.get("filial"), o=p.get("otaq");
+    if(o){ if(o==="yeni"&&findB(f)){ openRoom(findB(f),null); return; } var x=findR(o); if(x){ openRoom(x.b,x.r); return; } }
+    if(f){ if(f==="yeni"){ openBranch(null); return; } if(findB(f)){ openBranch(findB(f)); return; } }
+    E=null; EP.hide(); document.title="Filiallar — Dortmund Game Center Admin (maket)"; renderList();
+  };
+  renderSide(4);
+  route();
+})();
+</script>
+</body>
+</html>

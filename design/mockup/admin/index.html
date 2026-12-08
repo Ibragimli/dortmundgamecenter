@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rezervasiyalar — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+/* reservation switches */
+.acc{padding:16px 18px;margin-bottom:16px}
+.acc .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.acc .hd h2{font-family:var(--head);font-size:18px;text-transform:uppercase;letter-spacing:.02em}
+.acc .hd small{color:var(--muted);font-size:12.5px}
+.sws{display:grid;grid-template-columns:1.25fr repeat(3,1fr);gap:10px}
+.swi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:opacity .2s,border-color .2s}
+.swi.glob{background:linear-gradient(120deg,rgba(106,63,192,.3),rgba(106,63,192,.08));border-color:rgba(154,108,240,.35)}
+.swi b{display:block;font-size:14px}
+.swi small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.swi small.on{color:#7BE79A}.swi small.off{color:#FF9AA2}
+.swi .sw{margin-left:auto}
+.swi.muted{opacity:.45}
+.closed-banner{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(240,68,82,.1);border:1px solid rgba(240,68,82,.35);color:#FFC2C7;font-size:13.5px}
+.closed-banner svg{width:18px;height:18px;color:var(--red);flex:none}
+
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{display:flex;flex-direction:column;gap:4px;padding:16px 18px;text-align:left;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:border-color .2s}
+button.kpi:hover{border-color:rgba(60,200,240,.45)}
+.kpi span{font-size:12.5px;color:var(--muted);font-weight:600}
+.kpi b{font-family:var(--head);font-size:36px;line-height:1;font-weight:700}
+.kpi small{font-size:12px;color:var(--faint)}
+.kpi.hot{border-color:rgba(60,200,240,.4);background:linear-gradient(140deg,rgba(60,200,240,.14),var(--surface) 70%)}
+.kpi.hot b{color:#7FDDF7}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.filters .sp{flex:1}
+
+/* list */
+.day{margin-bottom:18px}
+.dayh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 4px 8px}
+.dayh h3{font-family:var(--head);font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+.dayh h3 span{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px}
+.dayh small{color:var(--muted);font-size:12.5px;font-weight:600}
+.rows{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.r{position:relative;display:grid;grid-template-columns:96px 74px minmax(150px,1.3fr) minmax(150px,1fr) minmax(130px,1fr) 150px 18px;align-items:center;gap:14px;width:100%;padding:13px 16px 13px 20px;text-align:left;border-top:1px solid var(--line);transition:background .15s}
+.r:first-child{border-top:0}
+.r:hover{background:rgba(255,255,255,.035)}
+.r::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:transparent}
+.r.st-new::before{background:var(--cyan)}
+.r.st-new{background:linear-gradient(90deg,rgba(60,200,240,.07),transparent 40%)}
+.r.st-no,.r.st-noshow,.r.st-came{opacity:.72}
+.r .tm b{display:block;font-family:var(--head);font-size:22px;line-height:1}
+.r .tm small{font-size:12px;color:var(--muted)}
+.r .pp{display:flex;align-items:baseline;gap:5px}
+.r .pp b{font-family:var(--head);font-size:30px;line-height:1;color:#fff}
+.r .pp small{font-size:11.5px;color:var(--muted)}
+.r .cu b{display:block;font-size:14.5px}
+.r .cu small{font-size:12.5px;color:var(--muted)}
+.r .wh{font-size:13.5px}
+.r .wh .zb{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.zb.zal{background:rgba(60,200,240,.16);color:#7FDDF7}
+.zb.vip{background:rgba(208,40,154,.2);color:#F59AD3}
+.r .wh small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.r .rm{font-size:13.5px;font-weight:600}
+.r .rm small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:3px}
+.need{color:var(--yellow);font-weight:700}
+.r .stc{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.r .stc small{font-size:11.5px;color:var(--faint)}
+.r .stc small.late{color:#FF9AA2;font-weight:700}
+.r .chev{color:var(--faint)}
+.r .chev svg{width:18px;height:18px}
+.empty{padding:48px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-family:var(--head);font-size:22px;color:#fff;text-transform:uppercase;margin-bottom:6px}
+
+/* reservation page content */
+.big{display:flex;align-items:center;gap:18px;padding:18px;border-radius:16px;background:linear-gradient(130deg,#3A2275,#2A1857);border:1px solid rgba(255,255,255,.1);margin-bottom:16px}
+.big .n{font-family:var(--head);font-size:64px;line-height:.85;font-weight:700}
+.big .n small{display:block;font-family:var(--body);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:8px;text-align:center}
+.big .w{flex:1;min-width:0}
+.big .w b{display:block;font-family:var(--head);font-size:24px;text-transform:uppercase;line-height:1.05}
+.big .w .when{display:block;color:#D9CFEE;font-size:14px;margin-top:6px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;font-size:14px;margin-bottom:18px}
+.kv dt{color:var(--muted);font-size:13px}
+.kv dd{font-weight:600}
+.cnote{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.3);font-size:14px;margin-bottom:18px}
+.cnote svg{width:18px;height:18px;color:var(--yellow);flex:none;margin-top:2px}
+.sect{margin-bottom:20px}
+.sect>h4{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.cust{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.cust .av{width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-weight:800}
+.cust b{display:block}
+.cust small{color:var(--muted)}
+.cust .acts{margin-left:auto;display:flex;gap:8px}
+.cust .iconbtn.wa{color:var(--green)}
+.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.room{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.12);text-align:left;transition:border-color .15s,background .15s}
+.room:hover{border-color:rgba(255,255,255,.3)}
+.room b{font-size:14px}
+.room small{font-size:12px;color:var(--muted)}
+.room.on{border-color:var(--green);background:rgba(69,212,106,.1)}
+.room.busy small{color:#FF9AA2}
+.room.busy{border-style:dashed}
+.warn{display:flex;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(240,68,82,.1);border:1px solid rgba(240,68,82,.35);color:#FFC2C7;font-size:13px}
+.warn svg{width:17px;height:17px;flex:none;color:var(--red);margin-top:1px}
+.reasons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.log{list-style:none;border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+.log li{position:relative;padding-bottom:12px;font-size:13.5px}
+.log li::before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--surface-2);border:2px solid var(--glow)}
+.log li small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+.stnow{margin-bottom:12px}
+.stacts{display:flex;flex-direction:column;gap:8px}
+.stacts .btn{width:100%}
+.stacts .tip{font-size:12.5px;color:var(--muted);text-align:center}
+.cust{background:rgba(255,255,255,.02)}
+
+
+@media (max-width:1240px){
+  .r{grid-template-columns:84px 64px minmax(140px,1.2fr) minmax(130px,1fr) minmax(120px,1fr) 18px}
+  .r .stc{grid-column:3/6;grid-row:2;flex-direction:row;align-items:center;gap:10px}
+}
+@media (max-width:1100px){
+  .sws{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  .search{width:100%;order:9}
+  .filters .sp{display:none}
+}
+@media (max-width:700px){
+  .sws{grid-template-columns:1fr}
+  .kpi b{font-size:30px}
+  .kpi{padding:12px 14px}
+  .r{grid-template-columns:62px 1fr auto;grid-template-areas:"tm cu pp" "tm wh pp" "tm rm rm" "st st st";gap:4px 12px;padding:14px 14px 14px 18px}
+  .r .tm{grid-area:tm;align-self:start}
+  .r .pp{grid-area:pp;flex-direction:column;align-items:center;gap:0;align-self:start}
+  .r .cu{grid-area:cu}
+  .r .wh{grid-area:wh}
+  .r .rm{grid-area:rm;margin-top:4px}
+  .r .stc{grid-area:st;margin-top:8px}
+  .r .rm small{display:none}
+  .r .wh small{display:inline;margin:0}
+  .r .wh small::before{content:" · "}
+  .r .pp b{font-size:32px}
+  .top .btn span{display:none}
+  .top .btn{width:40px;padding:0}
+  .acc .hd small{display:none}
+  .r .chev{display:none}
+  .dayh{flex-direction:column;gap:2px}
+  .dayh h3 span{display:block;margin:2px 0 0}
+  .rooms{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body class="adm" data-page="rezervasiyalar">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topList">
+      <button class="iconbtn burger" data-burger aria-label="Menyu"></button>
+      <div><h1>Rezervasiyalar</h1><div class="sub" id="today"></div></div>
+      <div class="sp"></div>
+      <button class="btn btn-primary sm" id="addBtn"></button>
+    </div>
+    <div class="top" id="topEdit" hidden></div>
+
+    <div id="listView">
+    <!-- reservation intake switches (spec 5.2) -->
+    <section class="card acc" aria-labelledby="accH">
+      <div class="hd"><h2 id="accH">Rezervasiya qəbulu</h2><small>Saytdakı formanı açıb-bağlayır</small></div>
+      <div class="sws" id="sws"></div>
+      <div class="closed-banner" id="closedBanner" hidden></div>
+    </section>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="filters">
+      <div class="tabs" id="stTabs" role="tablist" aria-label="Status"></div>
+      <select class="fsel" id="fDate" aria-label="Tarix">
+        <option value="up">Bu gün və sonra</option><option value="today">Bu gün</option><option value="tom">Sabah</option><option value="past">Keçmiş</option><option value="all">Hamısı</option>
+      </select>
+      <select class="fsel" id="fBr" aria-label="Filial"></select>
+      <div class="sp"></div>
+      <label class="search"><span class="sr" hidden>Axtar</span><span id="sIc"></span><input class="in" id="q" placeholder="Ad, telefon və ya kod"></label>
+    </div>
+
+    <div id="list"></div>
+    </div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+
+<script src="../branches-data.js"></script>
+<script src="admin.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+  var R=RESERVATIONS, BR={}, I=ICON;
+  BRANCHES.forEach(function(b){BR[b.slug]=b;});
+  var ST={new:"Yeni",ok:"Təsdiqləndi",no:"Rədd edildi",came:"Gəldi",noshow:"Gəlmədi"};
+  var REASONS=["Bu saata boş yer yoxdur","Filial bu saatda bağlıdır","Telefonla əlaqə alınmadı","Müştəri özü ləğv etdi"];
+  var state={st:"all",date:"up",br:"",q:""};
+  var acc={global:true,br:{}};
+  BRANCHES.forEach(function(b){acc.br[b.slug]=b.reservationOpen;});
+
+  document.querySelector("[data-burger]").innerHTML=I.burger;
+  document.getElementById("addBtn").innerHTML=I.plus+'<span>Əl ilə əlavə et</span>';
+  document.getElementById("sIc").outerHTML=I.search;
+  document.getElementById("today").textContent="Bu gün: "+AZD.long(Date.now());
+  document.getElementById("fBr").innerHTML='<option value="">Bütün filiallar</option>'+BRANCHES.map(function(b){return '<option value="'+b.slug+'">'+esc(b.name)+'</option>'}).join("");
+
+  function hrs(r){return r.hours==="3+"?4:+r.hours;}
+  function endT(r){return r.at+hrs(r)*36e5;}
+  function durTxt(r){return r.hours==="3+"?"3+ saat":r.hours+" saat";}
+  function newCount(){return R.filter(function(r){return r.status==="new"}).length;}
+  function isToday(t){return AZD.day0(t)===AZD.day0(Date.now());}
+
+  /* ---------- switches ---------- */
+  function renderAcc(){
+    var h='<div class="swi glob"><div><b>Bütün filiallar</b><small class="'+(acc.global?'on':'off')+'">'+(acc.global?'Ümumi açar açıqdır':'Hamısı bağlıdır')+'</small></div>'+
+      '<button class="sw" role="switch" aria-checked="'+acc.global+'" data-acc="global" aria-label="Ümumi rezervasiya açarı"></button></div>';
+    BRANCHES.forEach(function(b){
+      var on=acc.br[b.slug];
+      h+='<div class="swi'+(acc.global?'':' muted')+'"><div><b>'+esc(b.name)+'</b><small class="'+(on?'on':'off')+'">'+(on?'Qəbul edilir':'Bağlıdır')+'</small></div>'+
+        '<button class="sw" role="switch" aria-checked="'+on+'" data-acc="'+b.slug+'" aria-label="'+esc(b.name)+' — rezervasiya"'+(acc.global?'':' disabled')+'></button></div>';
+    });
+    document.getElementById("sws").innerHTML=h;
+    var cb=document.getElementById("closedBanner");
+    cb.hidden=acc.global; cb.innerHTML=I.alert+'Saytda rezervasiya forması bağlıdır — müştərilər yalnız filial telefonlarını görür. Açar yenidən açılanda filiallar əvvəlki vəziyyətinə qayıdır.';
+  }
+  document.getElementById("sws").addEventListener("click",function(e){
+    var b=e.target.closest("[data-acc]"); if(!b||b.disabled) return;
+    var k=b.dataset.acc;
+    if(k==="global"){
+      if(acc.global) ask("Hamısını bağla?","Saytda bütün filiallar üçün rezervasiya forması bağlanacaq. Məsələn, bayram günləri üçün.","Bağla",true).then(function(ok){ if(ok){acc.global=false;renderAcc();toast("Rezervasiya bütün filiallarda bağlandı");} });
+      else { acc.global=true; renderAcc(); toast("Rezervasiya yenidən açıldı"); }
+    } else {
+      var n=BR[k].name;
+      if(acc.br[k]) ask(n+" bağlansın?","Bu filial formada boz görünəcək və müştəriyə telefon nömrəsi göstəriləcək.","Bağla",true).then(function(ok){ if(ok){acc.br[k]=false;renderAcc();toast(n+": rezervasiya bağlandı");} });
+      else { acc.br[k]=true; renderAcc(); toast(n+": rezervasiya açıldı"); }
+    }
+  });
+
+  /* ---------- KPIs ---------- */
+  function renderKpi(){
+    var nNew=newCount(), today=R.filter(function(r){return isToday(r.at)});
+    var conf=today.filter(function(r){return r.status==="ok"}).length;
+    var ppl=today.filter(function(r){return r.status==="ok"||r.status==="new"}).reduce(function(s,r){return s+r.people},0);
+    var oldest=R.filter(function(r){return r.status==="new"}).reduce(function(m,r){return Math.min(m,r.created)},Infinity);
+    document.getElementById("kpis").innerHTML=
+      '<button class="kpi'+(nNew?' hot':'')+'" data-k="new"><span>Cavab gözləyir</span><b>'+nNew+'</b><small>'+(nNew?'ən köhnəsi '+AZD.ago(oldest):'hamısına cavab verilib')+'</small></button>'+
+      '<button class="kpi" data-k="today"><span>Bu gün təsdiqlənib</span><b>'+conf+'</b><small>rezervasiya</small></button>'+
+      '<div class="kpi"><span>Bu gün gözlənilən</span><b>'+ppl+'</b><small>nəfər (yeni + təsdiqli)</small></div>'+
+      '<div class="kpi"><span>Bu gün rədd / gəlmədi</span><b>'+today.filter(function(r){return r.status==="no"||r.status==="noshow"}).length+'</b><small>rezervasiya</small></div>';
+    setNavCount(nNew);
+  }
+  document.getElementById("kpis").addEventListener("click",function(e){
+    var k=e.target.closest("[data-k]"); if(!k) return;
+    if(k.dataset.k==="new"){state.st="new";state.date="all";}
+    else {state.st="ok";state.date="today";}
+    document.getElementById("fDate").value=state.date; render();
+  });
+
+  /* ---------- list ---------- */
+  function passDate(r){
+    var d=Math.round((AZD.day0(r.at)-AZD.day0(Date.now()))/864e5);
+    return state.date==="all"||(state.date==="up"&&d>=0)||(state.date==="today"&&d===0)||(state.date==="tom"&&d===1)||(state.date==="past"&&d<0);
+  }
+  function passQ(r){
+    if(!state.q) return true; var q=state.q.toLowerCase().replace(/\s/g,"");
+    return (r.name+r.phone+r.code).toLowerCase().replace(/\s/g,"").indexOf(q)>=0;
+  }
+  function base(){return R.filter(function(r){return passDate(r)&&(!state.br||r.branch===state.br)&&passQ(r)});}
+
+  function render(){
+    var b=base();
+    var tabs=[["all","Hamısı"],["new","Yeni"],["ok","Təsdiqləndi"],["came","Gəldi"],["noshow","Gəlmədi"],["no","Rədd edildi"]];
+    document.getElementById("stTabs").innerHTML=tabs.map(function(t){
+      var n=t[0]==="all"?b.length:b.filter(function(r){return r.status===t[0]}).length;
+      return '<button role="tab" aria-selected="'+(state.st===t[0])+'" class="'+(state.st===t[0]?'on':'')+'" data-st="'+t[0]+'">'+t[1]+'<small>'+n+'</small></button>';
+    }).join("");
+    var rows=b.filter(function(r){return state.st==="all"||r.status===state.st});
+    var t0=AZD.day0(Date.now()), groups={};
+    rows.forEach(function(r){var d=AZD.day0(r.at);(groups[d]=groups[d]||[]).push(r);});
+    var keys=Object.keys(groups).map(Number).sort(function(a,c){ // today, then future, then past (newest first)
+      var fa=a>=t0, fc=c>=t0; return fa!==fc?(fa?-1:1):(fa?a-c:c-a);});
+    var h=keys.map(function(d){
+      var g=groups[d].sort(function(a,c){return a.at-c.at}), ppl=g.reduce(function(s,r){return s+r.people},0);
+      return '<section class="day"><div class="dayh"><h3>'+AZD.dayHead(d).h+'<span>'+AZD.dayHead(d).s+'</span></h3><small>'+g.length+' rezervasiya · '+ppl+' nəfər</small></div><div class="rows">'+
+        g.map(row).join("")+'</div></section>';
+    }).join("");
+    document.getElementById("list").innerHTML=h||'<div class="card empty"><b>Rezervasiya yoxdur</b>Filtrləri dəyiş və ya axtarışı təmizlə.</div>';
+    renderKpi();
+  }
+  function row(r){
+    var b=BR[r.branch], waitMin=(Date.now()-r.created)/6e4;
+    var room=r.room?esc(r.room):(r.status==="new"?'<span class="need">Otaq təyin edilməyib</span>':'—');
+    return '<a class="r st-'+r.status+'" href="?ac='+r.code+'" data-id="'+r.code+'">'+
+      '<div class="tm"><b>'+AZD.hm(r.at)+'</b><small>'+durTxt(r)+'</small></div>'+
+      '<div class="pp"><b>'+r.people+'</b><small>nəfər</small></div>'+
+      '<div class="cu"><b>'+esc(r.name)+'</b><small>'+esc(r.phone)+'</small></div>'+
+      '<div class="wh"><span class="zb '+(r.zone==="VIP"?'vip':'zal')+'">'+r.zone+'</span>'+esc(b.name)+'<small>'+(r.set?esc(r.set):'Setsiz')+'</small></div>'+
+      '<div class="rm">'+room+'<small>'+esc(r.code)+'</small></div>'+
+      '<div class="stc"><span class="pill '+r.status+'">'+ST[r.status]+'</span>'+
+        (r.status==="new"?'<small class="'+(waitMin>30?'late':'')+'">'+(waitMin>30?Math.round(waitMin)+' dəq gözləyir':AZD.ago(r.created))+'</small>':'<small>'+AZD.ago(r.created)+' göndərilib</small>')+'</div>'+
+      '<span class="chev">'+I.chev+'</span></a>';
+  }
+
+  document.getElementById("stTabs").addEventListener("click",function(e){var b=e.target.closest("[data-st]");if(b){state.st=b.dataset.st;render();}});
+  document.getElementById("fDate").addEventListener("change",function(e){state.date=e.target.value;render();});
+  document.getElementById("fBr").addEventListener("change",function(e){state.br=e.target.value;render();});
+  document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();if(state.q){state.date="all";state.st="all";document.getElementById("fDate").value="all";}render();}); // search looks everywhere
+  document.getElementById("list").addEventListener("click",function(e){var b=e.target.closest(".r");if(b&&!e.ctrlKey&&!e.metaKey){e.preventDefault();fromList=true;go("?ac="+b.dataset.id);}});
+  document.getElementById("addBtn").addEventListener("click",function(){ fromList=true; go("?yeni=1"); });
+
+  /* ---------- reservation page (opens as a page, not a drawer) ---------- */
+  var ev=document.getElementById("editView"), cur=null, mode=null, rejecting=false, fromList=false;
+  function find(id){for(var i=0;i<R.length;i++)if(R[i].code===id)return R[i];}
+  function roomsFor(r){return SAMPLE_ROOMS.filter(function(x){return x.type===r.zone;});}
+  function clash(r,roomName){
+    if(roomName==="Ümumi zal") return null;
+    for(var i=0;i<R.length;i++){var o=R[i];
+      if(o!==r&&o.branch===r.branch&&o.room===roomName&&(o.status==="ok"||o.status==="new")&&o.at<endT(r)&&r.at<endT(o)) return o;}
+    return null;
+  }
+  function waText(r){
+    var b=BR[r.branch], when=AZD.rel(r.at).toLowerCase()+" ("+new Date(r.at).getDate()+" "+AZD.MON[new Date(r.at).getMonth()]+") saat "+AZD.hm(r.at);
+    if(r.status==="ok") return "Salam "+r.name+"! Dortmund Game Center, "+b.name+" filialı. "+when+", "+r.people+" nəfər"+(r.room&&r.room!=="Ümumi zal"?", "+r.room+" otağı":"")+" — rezervasiyanız təsdiqləndi. Sizi gözləyirik!";
+    if(r.status==="no") return "Salam "+r.name+"! Dortmund Game Center, "+b.name+" filialı. Təəssüf ki, "+when+" üçün rezervasiyanı qəbul edə bilmirik: "+r.reason.toLowerCase()+". Başqa vaxt üçün yazın, kömək edək.";
+    return "Salam "+r.name+"! Dortmund Game Center, "+b.name+" filialından yazırıq — "+when+" üçün rezervasiya istəyiniz barədə.";
+  }
+  function waLink(r){return "https://wa.me/"+r.phone.replace(/\D/g,"")+"?text="+encodeURIComponent(waText(r));}
+  function backToList(){ if(fromList){ fromList=false; history.back(); } else go("index.html"); }
+
+  function openRes(r,keep){
+    cur=r; mode="res";
+    var b=BR[r.branch], end=new Date(endT(r));
+    if(r.zone==="Zal"&&!r.room&&r.status==="new") r.room="Ümumi zal";
+    var h='<div class="big"><div class="n">'+r.people+'<small>nəfər</small></div><div class="w"><b><span class="zb '+(r.zone==="VIP"?'vip':'zal')+'" style="font-family:var(--body);font-size:11px;padding:3px 8px;border-radius:6px;vertical-align:4px;margin-right:8px">'+r.zone+'</span>'+esc(b.name)+'</b>'+
+      '<span class="when">'+AZD.rel(r.at)+' · '+AZD.hm(r.at)+'–'+AZD.hm(end)+' ('+durTxt(r)+')</span></div></div>';
+    if(r.note) h+='<div class="cnote">'+I.note+'<div><b style="display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow);margin-bottom:2px">Müştərinin qeydi</b>'+esc(r.note)+'</div></div>';
+    h+='<div class="fgrp"><dl class="kv" style="margin:0"><dt>Tarix</dt><dd>'+AZD.long(r.at)+'</dd><dt>Set</dt><dd>'+(r.set?esc(r.set):'Setsiz')+'</dd><dt>Göndərilib</dt><dd>'+AZD.ago(r.created)+'</dd>'+(r.status==="no"?'<dt>Rədd səbəbi</dt><dd style="color:#FF9AA2">'+esc(r.reason)+'</dd>':'')+'</dl></div>';
+    h+='<div class="fgrp"><h4>'+I.users2+'Müştəri</h4><div class="cust"><span class="av">'+esc(r.name.charAt(0))+'</span><div><b>'+esc(r.name)+'</b><small>'+esc(r.phone)+'</small></div>'+
+      '<div class="acts"><a class="iconbtn" href="tel:'+r.phone.replace(/\s/g,"")+'" aria-label="Zəng et">'+I.phone+'</a><a class="iconbtn wa" href="'+waLink(r)+'" target="_blank" rel="noopener" aria-label="WhatsApp-da yaz">'+I.wa+'</a></div></div>'+
+      '<p class="hint">WhatsApp düyməsi statusa uyğun hazır mesajla açılır — göndərməzdən əvvəl dəyişə bilərsən.</p></div>';
+    var editable=r.status==="new"||r.status==="ok";
+    h+='<div class="fgrp"><h4>'+I.door+'Otaq'+(r.zone==="VIP"?' <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--faint)">— nümunə siyahı</span>':'')+'</h4>';
+    if(editable){
+      h+='<div class="rooms">'+roomsFor(r).map(function(x){
+        var c=clash(r,x.name), on=r.room===x.name;
+        return '<button type="button" class="room'+(on?' on':'')+(c?' busy':'')+'" data-room="'+esc(x.name)+'" aria-pressed="'+on+'"><b'+(x.type==="VIP"?' lang="en"':'')+'>'+esc(x.name)+'</b><small>'+
+          (c?'Tutulub '+AZD.hm(c.at)+'–'+AZD.hm(endT(c))+' · '+c.code:(x.capacity?x.capacity+' nəfər':'tutum ?'))+'</small></button>';
+      }).join("")+'</div>';
+      var c=r.room&&clash(r,r.room);
+      if(c) h+='<div class="warn">'+I.alert+'<span><b>'+esc(r.room)+'</b> bu vaxt artıq tutulub: '+esc(c.name)+', '+AZD.hm(c.at)+'–'+AZD.hm(endT(c))+' ('+c.code+'). Başqa otaq seç və ya saatı müştəri ilə razılaşdır.</span></div>';
+      if(r.zone==="VIP"&&r.people>8) h+='<p class="hint">8 nəfərdən çoxdur — iki otaq və ya zal təklif etmək olar.</p>';
+    } else h+='<div style="font-weight:700">'+(r.room?esc(r.room):'—')+'</div>';
+    h+='</div>';
+    if(rejecting){
+      h+='<div class="fgrp" id="rejSect" style="border-color:rgba(240,68,82,.45)"><h4>'+I.x+'Rədd səbəbi</h4><div class="reasons">'+REASONS.map(function(x){return '<button type="button" class="chip'+(r._reason===x?' on':'')+'" data-reason="'+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>'+
+        '<input class="in" id="reasonOther" data-nodirty placeholder="Və ya öz səbəbini yaz" value="'+(r._reason&&REASONS.indexOf(r._reason)<0?esc(r._reason):'')+'"></div>';
+    }
+    h+='<div class="fgrp"><h4>'+I.note+'Admin qeydi <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--faint)">— müştəri görmür</span></h4><textarea class="in" id="aNote" data-nodirty placeholder="məs. Ön ödəniş istəndi, gec gələ bilər…">'+esc(r.adminNote)+'</textarea><p class="hint">Yazıb kənara toxunanda avtomatik saxlanır.</p></div>';
+    var side='<div class="fgrp"><h4>'+I.check+'Status</h4><div class="stnow"><span class="pill '+r.status+'">'+ST[r.status]+'</span></div><div class="stacts" id="stActs">'+actions(r,true)+'</div></div>'+
+      '<div class="fgrp"><h4>'+I.clock+'Tarixçə</h4><ul class="log">'+logHtml(r)+'</ul></div>';
+    EP.show({back:"index.html",crumb:"Rezervasiyalar",kicker:esc(r.code),title:esc(r.name)+' · '+r.people+' nəfər',docTitle:r.code+" — "+r.name,
+      main:h,side:side,acts:actions(r,false),keepScroll:keep,focus:false,onAction:act,onLeave:backToList});
+    if(keep&&rejecting){ var s=document.getElementById("rejSect"); if(s) s.scrollIntoView({block:"center",behavior:"smooth"}); }
+  }
+  function logHtml(r){return r.log.slice().reverse().map(function(l){return '<li>'+esc(l.what)+'<small>'+esc(l.who)+' · '+AZD.rel(l.t)+' '+AZD.hm(l.t)+'</small></li>'}).join("");}
+  function actions(r,full){
+    if(rejecting) return '<button type="button" class="btn btn-ghost sm" data-a="cancelRej">Geri</button><button type="button" class="btn btn-bad sm" data-a="doRej"'+(r._reason?'':' disabled')+'>'+I.x+'Rədd et</button>'+
+      (full?'<p class="tip">Səbəbi seç və ya yaz — müştəriyə WhatsApp mesajında göstəriləcək.</p>':'');
+    if(r.status==="new"){
+      var need=!r.room, c=r.room&&clash(r,r.room);
+      return '<button type="button" class="btn btn-bad sm" data-a="rej">'+I.x+'Rədd et</button><button type="button" class="btn btn-ok sm" data-a="ok"'+(need?' disabled':'')+'>'+I.check+'Təsdiqlə</button>'+
+        (full?(need?'<p class="tip">Təsdiqləmək üçün əvvəl otaq seç.</p>':c?'<p class="tip" style="color:#FF9AA2">Diqqət: seçilən otaq bu vaxt tutulub.</p>':''):'');
+    }
+    if(r.status==="ok") return '<button type="button" class="btn btn-ghost sm" data-a="noshow">Gəlmədi</button><button type="button" class="btn btn-ok sm" data-a="came">'+I.check+'Gəldi</button>'+
+      (full?'<a class="btn btn-ghost sm" href="'+waLink(r)+'" target="_blank" rel="noopener" style="color:var(--green)">'+I.wa+'<span style="color:#fff">Təsdiq mesajını göndər</span></a>':'');
+    return '<button type="button" class="btn btn-ghost sm" data-a="undo">'+I.undo+'Statusu geri qaytar</button>';
+  }
+  function setStatus(r,s,what){ r.status=s; r.log.push({t:Date.now(),who:"Admin 1",what:what}); openRes(r,true); render(); }
+  function act(a){
+    var r=cur; if(!r) return;
+    if(mode==="add"){ if(a==="save") saveAdd(); return; }
+    switch(a){
+      case "ok": setStatus(r,"ok","Təsdiqləndi · otaq: "+r.room); toast("Təsdiqləndi — indi müştəriyə WhatsApp-da xəbər ver"); break;
+      case "rej": rejecting=true; openRes(r,true); break;
+      case "cancelRej": rejecting=false; openRes(r,true); break;
+      case "doRej": rejecting=false; r.reason=r._reason; r.room=null; setStatus(r,"no","Rədd edildi — "+r.reason); toast("Rədd edildi"); break;
+      case "came": setStatus(r,"came","Gəldi"); toast(r.name+" gəldi"); break;
+      case "noshow": setStatus(r,"noshow","Gəlmədi"); toast("Gəlmədi kimi qeyd edildi"); break;
+      case "undo": var back=r.status==="no"?"new":"ok"; setStatus(r,back,"Status geri qaytarıldı → "+ST[back]); toast("Status geri qaytarıldı"); break;
+    }
+  }
+  ev.addEventListener("click",function(e){
+    if(mode==="res"){
+      var rm=e.target.closest("[data-room]"); if(rm){ e.preventDefault(); cur.room=rm.dataset.room; openRes(cur,true); render(); return; }
+      var rs=e.target.closest("[data-reason]"); if(rs){ e.preventDefault(); cur._reason=rs.dataset.reason; openRes(cur,true); return; }
+    }
+    if(mode==="add"){
+      var z=e.target.closest("[data-z]"); if(z){ e.preventDefault(); form.zone=z.dataset.z; ev.querySelectorAll("[data-z]").forEach(function(x){x.classList.toggle("on",x===z);x.setAttribute("aria-pressed",x===z)}); EP.markDirty(); return; }
+      var p=e.target.closest("[data-p]"); if(p){ e.preventDefault(); form.people=Math.max(1,Math.min(20,form.people+ +p.dataset.p)); document.getElementById("aPp").textContent=form.people; EP.markDirty(); return; }
+    }
+  });
+  ev.addEventListener("input",function(e){
+    if(mode==="res"&&e.target.id==="reasonOther"){ cur._reason=e.target.value.trim()||null; EP.setActs(actions(cur,false)); document.getElementById("stActs").innerHTML=actions(cur,true);
+      ev.querySelectorAll("[data-reason]").forEach(function(c){c.classList.remove("on")}); EP.clean(); }
+  });
+  ev.addEventListener("change",function(e){
+    if(mode==="res"&&e.target.id==="aNote"){ cur.adminNote=e.target.value; cur.log.push({t:Date.now(),who:"Admin 1",what:"Admin qeydi yeniləndi"}); var lg=ev.querySelector(".log"); if(lg) lg.innerHTML=logHtml(cur); toast("Qeyd saxlandı"); }
+  });
+
+  /* ---------- manual add page (phone / walk-in) ---------- */
+  var form={zone:"Zal",people:2};
+  function openAdd(){
+    mode="add"; cur={}; form={zone:"Zal",people:2};
+    var d=new Date(), iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    var times=[]; for(var hh=12;hh<24;hh++){times.push(hh+":00");times.push(hh+":30");}
+    var main='<div class="fgrp"><h4>'+I.users2+'Müştəri</h4><div class="g2"><div class="fl"><label class="lbl" for="aN">Ad *</label><input class="in" id="aN" placeholder="Müştərinin adı"></div>'+
+        '<div class="fl"><label class="lbl" for="aP">Telefon *</label><input class="in" id="aP" placeholder="+994 50 123 45 67" inputmode="tel"></div></div></div>'+
+      '<div class="fgrp"><h4>'+I.pin+'Harada</h4><div class="g2"><div class="fl"><label class="lbl" for="aB">Filial</label><select class="fsel" id="aB" style="width:100%">'+BRANCHES.map(function(b){return '<option value="'+b.slug+'">'+esc(b.name)+'</option>'}).join("")+'</select></div>'+
+        '<div class="fl"><span class="lbl">Zona</span><div class="seg2"><button type="button" class="on" data-z="Zal" aria-pressed="true">Zal</button><button type="button" data-z="VIP" aria-pressed="false">VIP</button></div></div></div></div>'+
+      '<div class="fgrp"><h4>'+I.clock+'Nə vaxt</h4><div class="g2"><div class="fl"><span class="lbl">Nəfər</span><div class="step"><button type="button" data-p="-1" aria-label="Azalt">−</button><output id="aPp">2</output><button type="button" data-p="1" aria-label="Artır">+</button></div></div>'+
+        '<div class="fl"><label class="lbl" for="aH">Müddət</label><select class="fsel" id="aH" style="width:100%"><option value="1">1 saat</option><option value="2" selected>2 saat</option><option value="3">3 saat</option><option value="3+">3+ saat</option></select></div></div>'+
+        '<div class="g2"><div class="fl"><label class="lbl" for="aD">Tarix</label><input class="in" type="date" id="aD" value="'+iso+'"></div>'+
+        '<div class="fl"><label class="lbl" for="aT">Saat</label><select class="fsel" id="aT" style="width:100%">'+times.map(function(t){return '<option'+(t==="20:00"?' selected':'')+'>'+t+'</option>'}).join("")+'</select></div></div></div>'+
+      '<div class="fgrp"><h4>'+I.note+'Qeyd</h4><textarea class="in" id="aNt" placeholder="İstəyə bağlı"></textarea></div>';
+    var side='<div class="fgrp"><h4>'+I.help+'Nə vaxt işlədilir</h4><p style="font-size:13.5px;color:var(--muted)">Müştəri <b style="color:#fff">zəng edəndə</b> və ya <b style="color:#fff">yerində</b> yer istəyəndə. Əlavə edəndən sonra rezervasiya səhifəsi açılır — orada otaq seçib təsdiqləyirsən.</p></div>';
+    EP.show({back:"index.html",crumb:"Rezervasiyalar",kicker:"Telefonla / yerində",title:"Yeni rezervasiya",docTitle:"Yeni rezervasiya",
+      main:main,side:side,saveLabel:"Əlavə et və otaq seç",onAction:act,onLeave:backToList});
+  }
+  function saveAdd(){
+    clearErrs(ev); var n=val("aN"), ph=val("aP"), bad=null;
+    if(!n) bad=fieldErr("aN","Müştərinin adını yaz.");
+    if(!ph||ph.replace(/\D/g,"").length<9){ var e2=fieldErr("aP","Telefonu tam yaz, məs. +994 50 123 45 67."); bad=bad||e2; }
+    if(bad){ firstErr(bad); return; }
+    var dv=val("aD").split("-"), tv=val("aT").split(":"), hv=val("aH");
+    var code="DGC-"+(4839+R.filter(function(r){return r._manual}).length);
+    var r={code:code,name:n,phone:ph,branch:val("aB"),zone:form.zone,people:form.people,at:new Date(+dv[0],+dv[1]-1,+dv[2],+tv[0],+tv[1]).getTime(),hours:hv==="3+"?"3+":+hv,set:null,
+           note:val("aNt"),status:"new",room:null,created:Date.now(),reason:"",adminNote:"",_manual:true,log:[{t:Date.now(),who:"Admin 1",what:"Əl ilə əlavə edildi (telefon / yerində)"}]};
+    R.unshift(r); EP.dirty=false; render();
+    history.replaceState(null,"","?ac="+code); route(); toast("Əlavə edildi — indi otaq seç və təsdiqlə");
+  }
+
+  /* ---------- router ---------- */
+  window.route=function(){
+    var q=new URLSearchParams(location.search);
+    if(q.get("yeni")){ openAdd(); return; }
+    var id=q.get("ac"); if(id&&find(id)){ rejecting=false; openRes(find(id)); return; }
+    mode=null; cur=null; EP.hide(); document.title="Rezervasiyalar — Dortmund Game Center Admin (maket)"; render();
+  };
+  renderSide(newCount());
+  renderAcc();
+  // demo: ?bagli=1 shows the global-closed state
+  if(new URLSearchParams(location.search).get("bagli")){acc.global=false;renderAcc();}
+  route();
+})();
+</script>
+</body>
+</html>

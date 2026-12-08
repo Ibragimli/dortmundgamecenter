@@ -1,0 +1,1158 @@
+{
+  "source": "https://menu-in.com/dortmund-game-center",
+  "categories": [
+    {
+      "id": "5473",
+      "name": "İSTI IçKILəR",
+      "slug": "01-isti-ickiler",
+      "icon": "01-isti-ickiler/_category.webp",
+      "items": [
+        {
+          "id": "59472",
+          "name": "Qara çay",
+          "price": "4.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-383d9031-8320-4f63-ab69-7537bc9fc315.webp",
+          "slug": "qara-cay",
+          "image": "01-isti-ickiler/qara-cay.webp"
+        },
+        {
+          "id": "59473",
+          "name": "Ədviyyatlı çay",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-05e00954-d762-4239-bbc4-91837fe982c3.jpg",
+          "slug": "edviyyatli-cay",
+          "image": "01-isti-ickiler/edviyyatli-cay.jpg"
+        },
+        {
+          "id": "59474",
+          "name": "Sadə kofe",
+          "price": "1.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-ca93a341-077b-4c4d-9d86-a993c0a15541.webp",
+          "slug": "sade-kofe",
+          "image": "01-isti-ickiler/sade-kofe.webp"
+        },
+        {
+          "id": "59475",
+          "name": "Kapuçino",
+          "price": "2.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-87640ce1-8181-429d-bd74-6ea1779d527e.webp",
+          "slug": "kapucino",
+          "image": "01-isti-ickiler/kapucino.webp"
+        },
+        {
+          "id": "59476",
+          "name": "Çay dəstgahı",
+          "price": "15.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-6edb22f0-d7ae-4ac1-a862-accba669ee77.webp",
+          "slug": "cay-destgahi",
+          "image": "01-isti-ickiler/cay-destgahi.webp"
+        }
+      ]
+    },
+    {
+      "id": "5474",
+      "name": "SOYUQ IçKILəR",
+      "slug": "02-soyuq-ickiler",
+      "icon": "02-soyuq-ickiler/_category.webp",
+      "items": [
+        {
+          "id": "59477",
+          "name": "Kola",
+          "price": "2.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-2e877103-924c-434d-8dcd-850c4b8b45b8.webp",
+          "slug": "kola",
+          "image": "02-soyuq-ickiler/kola.webp"
+        },
+        {
+          "id": "59478",
+          "name": "Fanta",
+          "price": "2.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-9e989364-0478-48e7-88a0-1a4a1fcb128d.webp",
+          "slug": "fanta",
+          "image": "02-soyuq-ickiler/fanta.webp"
+        },
+        {
+          "id": "59479",
+          "name": "Sprite",
+          "price": "2.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-e45ef1f8-e6ce-4b42-be84-168a728e2052.jpg",
+          "slug": "sprite",
+          "image": "02-soyuq-ickiler/sprite.jpg"
+        },
+        {
+          "id": "59480",
+          "name": "Fuze Tea",
+          "price": "2.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-276ecaf6-dd00-4038-9b63-791a94fcb950.webp",
+          "slug": "fuze-tea",
+          "image": "02-soyuq-ickiler/fuze-tea.webp"
+        },
+        {
+          "id": "59481",
+          "name": "Meyvə şirəsi",
+          "price": "4.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-d98d37db-2120-46af-9344-f70a605aca46.webp",
+          "slug": "meyve-siresi",
+          "image": "02-soyuq-ickiler/meyve-siresi.webp"
+        },
+        {
+          "id": "59482",
+          "name": "Evsayağı limonad",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-3ed6f620-bdbf-4d6e-81e0-a44c7081cb2f.webp",
+          "slug": "evsayagi-limonad",
+          "image": "02-soyuq-ickiler/evsayagi-limonad.webp"
+        },
+        {
+          "id": "59483",
+          "name": "Sirab",
+          "price": "2.00",
+          "description": "Şüşə qabda.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-6d8e9668-466b-47d9-9a7a-102bf71b7ab9.webp",
+          "slug": "sirab",
+          "image": "02-soyuq-ickiler/sirab.webp"
+        },
+        {
+          "id": "59484",
+          "name": "Qazoz",
+          "price": "1.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-31e11c30-7de8-44a3-b14b-f87cd3bf9790.webp",
+          "slug": "qazoz",
+          "image": "02-soyuq-ickiler/qazoz.webp"
+        },
+        {
+          "id": "59485",
+          "name": "İsti su",
+          "price": "1.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-5d5de7ad-7550-404e-8726-8976806e0b96.webp",
+          "slug": "isti-su",
+          "image": "02-soyuq-ickiler/isti-su.webp"
+        },
+        {
+          "id": "59486",
+          "name": "Red Bull",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-d337e772-4711-4b7c-badc-9c80cd7e358e.webp",
+          "slug": "red-bull",
+          "image": "02-soyuq-ickiler/red-bull.webp"
+        },
+        {
+          "id": "59487",
+          "name": "Bizon",
+          "price": "1.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-6be3d40a-8255-4efd-86f6-746a667ec91c.webp",
+          "slug": "bizon",
+          "image": "02-soyuq-ickiler/bizon.webp"
+        },
+        {
+          "id": "59488",
+          "name": "Badamlı",
+          "price": "2.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-98a62a00-bee5-47f8-8bd2-f797ef52d8d9.webp",
+          "slug": "badamli",
+          "image": "02-soyuq-ickiler/badamli.webp"
+        }
+      ]
+    },
+    {
+      "id": "5475",
+      "name": "PIVəLəR",
+      "slug": "03-piveler",
+      "icon": "03-piveler/_category.jpg",
+      "items": [
+        {
+          "id": "59489",
+          "name": "NZS pivəsi",
+          "price": "2.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-31a86d6f-055d-4b5c-939e-42bed39af292.jpg",
+          "slug": "nzs-pivesi",
+          "image": "03-piveler/nzs-pivesi.jpg"
+        },
+        {
+          "id": "59490",
+          "name": "Xırdalan pivəsi",
+          "price": "3.50",
+          "description": "Şüşə qabda.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-c74d4bb4-9e61-4f6b-956d-ddcb59affc55.webp",
+          "slug": "xirdalan-pivesi",
+          "image": "03-piveler/xirdalan-pivesi.webp"
+        },
+        {
+          "id": "59491",
+          "name": "Efes Draft",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-fc141933-72f6-48f1-9c57-5a3721bf4961.webp",
+          "slug": "efes-draft",
+          "image": "03-piveler/efes-draft.webp"
+        },
+        {
+          "id": "59492",
+          "name": "Efes Zero",
+          "price": "3.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-b1cfdc68-3ea8-4e19-b631-93396e3d4f79.webp",
+          "slug": "efes-zero",
+          "image": "03-piveler/efes-zero.webp"
+        }
+      ]
+    },
+    {
+      "id": "5476",
+      "name": "DESERTLəR",
+      "slug": "04-desertler",
+      "icon": "04-desertler/_category.webp",
+      "items": [
+        {
+          "id": "59493",
+          "name": "Snickers",
+          "price": "3.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-924299cd-00a5-42c5-9c75-a6e7e2dc4393.webp",
+          "slug": "snickers",
+          "image": "04-desertler/snickers.webp"
+        },
+        {
+          "id": "59494",
+          "name": "Rulet",
+          "price": "3.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-29f7b33a-0320-4253-9754-532810abab3a.webp",
+          "slug": "rulet",
+          "image": "04-desertler/rulet.webp"
+        },
+        {
+          "id": "59495",
+          "name": "Keks",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-b599132a-200a-497a-a781-b9d19c467a00.webp",
+          "slug": "keks",
+          "image": "04-desertler/keks.webp"
+        },
+        {
+          "id": "59496",
+          "name": "Vafli",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-bece973d-e1bc-4cd3-8c47-5315f47e0a57.webp",
+          "slug": "vafli",
+          "image": "04-desertler/vafli.webp"
+        },
+        {
+          "id": "59497",
+          "name": "Qovrulmuş fındıq",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-11a16dd0-9455-417a-a47c-7ce079097fac.webp",
+          "slug": "qovrulmus-findiq",
+          "image": "04-desertler/qovrulmus-findiq.webp"
+        },
+        {
+          "id": "59498",
+          "name": "Qovrulmuş püstə",
+          "price": "7.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-3b77afa8-ede1-4dba-b8d8-07a8ab4d2bf9.webp",
+          "slug": "qovrulmus-puste",
+          "image": "04-desertler/qovrulmus-puste.webp"
+        },
+        {
+          "id": "59499",
+          "name": "Qovrulmuş badam",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-1f92d9c8-c166-4114-b3df-796b370691a7.webp",
+          "slug": "qovrulmus-badam",
+          "image": "04-desertler/qovrulmus-badam.webp"
+        },
+        {
+          "id": "59500",
+          "name": "Kişmiş",
+          "price": "4.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-096fd825-8996-4de5-b437-a3fd2d11d540.webp",
+          "slug": "kismis",
+          "image": "04-desertler/kismis.webp"
+        },
+        {
+          "id": "59501",
+          "name": "Qarışıq çərəz",
+          "price": "10.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-1ceafaf5-84a6-430f-a6f4-2dee4b9f7a55.webp",
+          "slug": "qarisiq-cerez",
+          "image": "04-desertler/qarisiq-cerez.webp"
+        },
+        {
+          "id": "59502",
+          "name": "Meyvə assortisi",
+          "price": "15.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-f16ecbdb-8445-4e30-a7c3-a662f750e742.webp",
+          "slug": "meyve-assortisi",
+          "image": "04-desertler/meyve-assortisi.webp"
+        },
+        {
+          "id": "59503",
+          "name": "Dondurma",
+          "price": "4.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-0e414770-f5b3-44bb-91b9-e167b7699c96.webp",
+          "slug": "dondurma",
+          "image": "04-desertler/dondurma.webp"
+        }
+      ]
+    },
+    {
+      "id": "5477",
+      "name": "SALATLAR",
+      "slug": "05-salatlar",
+      "icon": "05-salatlar/_category.webp",
+      "items": [
+        {
+          "id": "59504",
+          "name": "Toyuq salatı",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-a445bf7d-ec83-4aa5-9809-fa04c007efa1.webp",
+          "slug": "toyuq-salati",
+          "image": "05-salatlar/toyuq-salati.webp"
+        },
+        {
+          "id": "59505",
+          "name": "Tuna salatı",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-69fa0e25-3ea3-43c8-9881-79417798647e.webp",
+          "slug": "tuna-salati",
+          "image": "05-salatlar/tuna-salati.webp"
+        },
+        {
+          "id": "59506",
+          "name": "Sezar salatı",
+          "price": "7.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-89f0f810-be59-49fc-9fd8-483e8a8d72b4.webp",
+          "slug": "sezar-salati",
+          "image": "05-salatlar/sezar-salati.webp"
+        },
+        {
+          "id": "59507",
+          "name": "Naqets salatı",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-ac89091c-681e-448e-ad73-fb9b94961a6b.jpg",
+          "slug": "naqets-salati",
+          "image": "05-salatlar/naqets-salati.jpg"
+        },
+        {
+          "id": "59508",
+          "name": "Fimi salatı",
+          "price": "8.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-5853f7aa-ec04-4d70-ba47-e9688f613734.webp",
+          "slug": "fimi-salati",
+          "image": "05-salatlar/fimi-salati.webp"
+        },
+        {
+          "id": "59509",
+          "name": "Çoban salatı",
+          "price": "4.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-9f3c9575-929b-44f3-a2d3-9fa704ba6cb8.webp",
+          "slug": "coban-salati",
+          "image": "05-salatlar/coban-salati.webp"
+        }
+      ]
+    },
+    {
+      "id": "5478",
+      "name": "FAST FOOD",
+      "slug": "06-fast-food",
+      "icon": "06-fast-food/_category.webp",
+      "items": [
+        {
+          "id": "59510",
+          "name": "Sadə tost",
+          "price": "3.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-490a4dce-8183-4efd-9f97-504e638abe98.webp",
+          "slug": "sade-tost",
+          "image": "06-fast-food/sade-tost.webp"
+        },
+        {
+          "id": "59511",
+          "name": "Sucuqlu tost",
+          "price": "4.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-cb6a6fbe-4eab-45a1-9f64-a54860ea76f9.webp",
+          "slug": "sucuqlu-tost",
+          "image": "06-fast-food/sucuqlu-tost.webp"
+        },
+        {
+          "id": "59512",
+          "name": "Xüsusi tost",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-5094d275-9883-4334-a7b2-266f1b526c60.webp",
+          "slug": "xususi-tost",
+          "image": "06-fast-food/xususi-tost.webp"
+        },
+        {
+          "id": "59513",
+          "name": "Naqetsli tost",
+          "price": "4.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-20c36652-89e1-4f65-8dcb-0e2eea385216.webp",
+          "slug": "naqetsli-tost",
+          "image": "06-fast-food/naqetsli-tost.webp"
+        },
+        {
+          "id": "59514",
+          "name": "Pendirli tost",
+          "price": "3.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-d2c71dbd-6431-4dd4-baf6-0988c4dc5c1b.webp",
+          "slug": "pendirli-tost",
+          "image": "06-fast-food/pendirli-tost.webp"
+        },
+        {
+          "id": "59515",
+          "name": "Şaurma",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-91828ab0-234d-4674-9148-ea69716c8c52.webp",
+          "slug": "saurma",
+          "image": "06-fast-food/saurma.webp"
+        },
+        {
+          "id": "59516",
+          "name": "Dönər",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-44add874-675c-415a-bfd0-302830e9e17e.webp",
+          "slug": "doner",
+          "image": "06-fast-food/doner.webp"
+        },
+        {
+          "id": "59517",
+          "name": "Tantuni",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-04d926ce-cf32-45b6-98b0-97215a71e364.webp",
+          "slug": "tantuni",
+          "image": "06-fast-food/tantuni.webp"
+        },
+        {
+          "id": "59518",
+          "name": "Veçinalı sendviç",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-797fb771-2d02-45a0-aa7f-b6b50af20130.webp",
+          "slug": "vecinali-sendvic",
+          "image": "06-fast-food/vecinali-sendvic.webp"
+        },
+        {
+          "id": "59519",
+          "name": "Tuna sendviçi",
+          "price": "7.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-a92d03df-5f45-46cf-8712-e9acc7a0f7f6.webp",
+          "slug": "tuna-sendvici",
+          "image": "06-fast-food/tuna-sendvici.webp"
+        },
+        {
+          "id": "59520",
+          "name": "Naqetsli dürüm",
+          "price": "5.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-4aa55321-1bf5-4f0b-bca1-48979f0c99a8.webp",
+          "slug": "naqetsli-durum",
+          "image": "06-fast-food/naqetsli-durum.webp"
+        },
+        {
+          "id": "59521",
+          "name": "Toyuqlu dürüm",
+          "price": "5.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-38e6d71d-1aa3-4004-bc85-f3fc6215ae50.webp",
+          "slug": "toyuqlu-durum",
+          "image": "06-fast-food/toyuqlu-durum.webp"
+        },
+        {
+          "id": "59522",
+          "name": "Sezar roll",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-a088cd0e-3e3d-4cf1-8356-0ebf8bc2c941.webp",
+          "slug": "sezar-roll",
+          "image": "06-fast-food/sezar-roll.webp"
+        },
+        {
+          "id": "59523",
+          "name": "Klub sendviçi",
+          "price": "7.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-7a87a8e5-c4b8-471e-a5a4-b9efc88a7b10.webp",
+          "slug": "klub-sendvici",
+          "image": "06-fast-food/klub-sendvici.webp"
+        },
+        {
+          "id": "59524",
+          "name": "Şnitsel və kartof fri",
+          "price": "9.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-b1405e72-e5dd-4217-92a3-095bb7e137be.webp",
+          "slug": "snitsel-ve-kartof-fri",
+          "image": "06-fast-food/snitsel-ve-kartof-fri.webp"
+        },
+        {
+          "id": "59525",
+          "name": "Naqets",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-8625ea08-294d-4217-b76d-e0eb32bc70e8.webp",
+          "slug": "naqets",
+          "image": "06-fast-food/naqets.webp"
+        },
+        {
+          "id": "59526",
+          "name": "Pendir çubuqları",
+          "price": "7.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-49d4dd00-4f0f-4647-b45e-d10629d70ceb.webp",
+          "slug": "pendir-cubuqlari",
+          "image": "06-fast-food/pendir-cubuqlari.webp"
+        },
+        {
+          "id": "59527",
+          "name": "Toyuq burgeri",
+          "price": "7.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-998ccb3a-4a7b-4129-9604-e1f497193f23.webp",
+          "slug": "toyuq-burgeri",
+          "image": "06-fast-food/toyuq-burgeri.webp"
+        },
+        {
+          "id": "59528",
+          "name": "Ət burgeri",
+          "price": "8.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-2e783d59-da8f-47cd-90ce-a56b2cbcd7c0.webp",
+          "slug": "et-burgeri",
+          "image": "06-fast-food/et-burgeri.webp"
+        }
+      ]
+    },
+    {
+      "id": "5479",
+      "name": "PIVə QəLYANALTıLARı",
+      "slug": "07-pive-qelyanaltilari",
+      "icon": "07-pive-qelyanaltilari/_category.webp",
+      "items": [
+        {
+          "id": "59529",
+          "name": "Çips",
+          "price": "3.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-9f8c98ad-3cda-45d6-88f1-c5dfa487943a.webp",
+          "slug": "cips",
+          "image": "07-pive-qelyanaltilari/cips.webp"
+        },
+        {
+          "id": "59530",
+          "name": "Suxarı",
+          "price": "2.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-7bff63e8-e02b-4590-80f2-7e88273282b9.webp",
+          "slug": "suxari",
+          "image": "07-pive-qelyanaltilari/suxari.webp"
+        },
+        {
+          "id": "59531",
+          "name": "Araxis",
+          "price": "3.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-3f9a683e-16f9-4ee7-ac33-da1302dbbb47.webp",
+          "slug": "araxis",
+          "image": "07-pive-qelyanaltilari/araxis.webp"
+        },
+        {
+          "id": "59532",
+          "name": "Tum",
+          "price": "2.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-7dcb679e-4a1d-4bff-88f4-866f7ea6feca.webp",
+          "slug": "tum",
+          "image": "07-pive-qelyanaltilari/tum.webp"
+        },
+        {
+          "id": "59533",
+          "name": "Noxud",
+          "price": "2.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-ea2442c6-0cc0-4d82-abb1-447ca10f786d.webp",
+          "slug": "noxud",
+          "image": "07-pive-qelyanaltilari/noxud.webp"
+        },
+        {
+          "id": "59534",
+          "name": "Pendir",
+          "price": "3.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-d0b86f42-36e6-461d-93ba-bbd0424a0423.webp",
+          "slug": "pendir",
+          "image": "07-pive-qelyanaltilari/pendir.webp"
+        },
+        {
+          "id": "59535",
+          "name": "Pətəm",
+          "price": "4.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-2499db52-05d0-4fd1-bcc5-2e43ecfc2054.webp",
+          "slug": "petem",
+          "image": "07-pive-qelyanaltilari/petem.webp"
+        },
+        {
+          "id": "59536",
+          "name": "Boğaz",
+          "price": "2.50",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-c644f657-2a71-414d-ae2f-79f8083f2d69.webp",
+          "slug": "bogaz",
+          "image": "07-pive-qelyanaltilari/bogaz.webp"
+        },
+        {
+          "id": "59537",
+          "name": "Göbələk çipsi",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-295424c6-ee9d-4073-b035-bda7786b91b0.webp",
+          "slug": "gobelek-cipsi",
+          "image": "07-pive-qelyanaltilari/gobelek-cipsi.webp"
+        },
+        {
+          "id": "59538",
+          "name": "Düşbərə",
+          "price": "4.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-08766a52-286c-4bdf-8c77-8a7a7f57a34c.webp",
+          "slug": "dusbere",
+          "image": "07-pive-qelyanaltilari/dusbere.webp"
+        },
+        {
+          "id": "59539",
+          "name": "Toyuq popkornu",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-c9b537c4-b81a-489d-9339-281f497cee39.webp",
+          "slug": "toyuq-popkornu",
+          "image": "07-pive-qelyanaltilari/toyuq-popkornu.webp"
+        },
+        {
+          "id": "59540",
+          "name": "Naqets və kartof fri",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-ea4939cb-ea44-42e3-9f81-2213bb54b7a9.webp",
+          "slug": "naqets-ve-kartof-fri",
+          "image": "07-pive-qelyanaltilari/naqets-ve-kartof-fri.webp"
+        },
+        {
+          "id": "59541",
+          "name": "Pendir çubuqları",
+          "price": "7.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-9461aa28-80c6-4668-85c0-693702299c1e.webp",
+          "slug": "pendir-cubuqlari",
+          "image": "07-pive-qelyanaltilari/pendir-cubuqlari.webp"
+        },
+        {
+          "id": "59542",
+          "name": "Tempura sosiska",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-d173929c-0cb9-41b2-9f90-e852181f7be9.webp",
+          "slug": "tempura-sosiska",
+          "image": "07-pive-qelyanaltilari/tempura-sosiska.webp"
+        },
+        {
+          "id": "59543",
+          "name": "Ət basdırması",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-71c20083-5be3-4608-959c-f2eb7f4c6828.webp",
+          "slug": "et-basdirmasi",
+          "image": "07-pive-qelyanaltilari/et-basdirmasi.webp"
+        },
+        {
+          "id": "59544",
+          "name": "İveriya sosiskası",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-e819bd40-8e7a-4be3-a1f7-65043c977a07.webp",
+          "slug": "iveriya-sosiskasi",
+          "image": "07-pive-qelyanaltilari/iveriya-sosiskasi.webp"
+        },
+        {
+          "id": "59545",
+          "name": "Sardelka sosiskası",
+          "price": "5.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-2e1f9046-6372-4840-aa05-f998fe050f39.webp",
+          "slug": "sardelka-sosiskasi",
+          "image": "07-pive-qelyanaltilari/sardelka-sosiskasi.webp"
+        },
+        {
+          "id": "59546",
+          "name": "Südlü sosiska",
+          "price": "4.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-7a0cba72-0513-4697-8673-99b4c11451c5.webp",
+          "slug": "sudlu-sosiska",
+          "image": "07-pive-qelyanaltilari/sudlu-sosiska.webp"
+        },
+        {
+          "id": "59547",
+          "name": "Tomat sousunda kolbasa",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-e7b6b5ab-ad55-404b-a676-8085c49abba2.webp",
+          "slug": "tomat-sousunda-kolbasa",
+          "image": "07-pive-qelyanaltilari/tomat-sousunda-kolbasa.webp"
+        },
+        {
+          "id": "59548",
+          "name": "Antep fıstığı",
+          "price": "7.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-47106d3d-2939-4e2a-a03f-3ce41008102b.webp",
+          "slug": "antep-fistigi",
+          "image": "07-pive-qelyanaltilari/antep-fistigi.webp"
+        },
+        {
+          "id": "59549",
+          "name": "Toyuqlu naços",
+          "price": "8.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-f26dbb46-245d-447b-9680-8bd61ce1535c.webp",
+          "slug": "toyuqlu-nacos",
+          "image": "07-pive-qelyanaltilari/toyuqlu-nacos.webp"
+        },
+        {
+          "id": "59550",
+          "name": "Fimi",
+          "price": "6.00",
+          "description": "",
+          "image_url": "https://menu-in.com/storage/menu/bulk-52301935-fb53-4561-a516-ff58ad610cac.jpg",
+          "slug": "fimi",
+          "image": "07-pive-qelyanaltilari/fimi.jpg"
+        }
+      ]
+    },
+    {
+      "id": "5480",
+      "name": "FAST FOOD SETLəRI",
+      "slug": "08-fast-food-setleri",
+      "icon": "08-fast-food-setleri/_category.webp",
+      "items": [
+        {
+          "id": "59551",
+          "name": "Tost seti",
+          "price": "5.50",
+          "description": "Tost, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-5d184094-00d5-4cd9-9ce9-5734432fe5fe.webp",
+          "slug": "tost-seti",
+          "image": "08-fast-food-setleri/tost-seti.webp"
+        },
+        {
+          "id": "59552",
+          "name": "Sucuqlu tost seti",
+          "price": "6.00",
+          "description": "Sucuqlu tost, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-d96515f1-5808-44b5-8724-395656f1bfdc.webp",
+          "slug": "sucuqlu-tost-seti",
+          "image": "08-fast-food-setleri/sucuqlu-tost-seti.webp"
+        },
+        {
+          "id": "59553",
+          "name": "Xüsusi tost seti",
+          "price": "7.00",
+          "description": "Xüsusi tost, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-7dfee376-0d50-4c3b-939b-dcdde2261fdb.webp",
+          "slug": "xususi-tost-seti",
+          "image": "08-fast-food-setleri/xususi-tost-seti.webp"
+        },
+        {
+          "id": "59554",
+          "name": "Naqetsli tost seti",
+          "price": "7.00",
+          "description": "Naqetsli tost, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-0433dd3f-11cb-4bcb-a91d-351a3f5c90ee.webp",
+          "slug": "naqetsli-tost-seti",
+          "image": "08-fast-food-setleri/naqetsli-tost-seti.webp"
+        },
+        {
+          "id": "59555",
+          "name": "Şaurma seti",
+          "price": "7.00",
+          "description": "Şaurma, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-6fc9fd35-43aa-434f-8882-3926c4fa39a5.webp",
+          "slug": "saurma-seti",
+          "image": "08-fast-food-setleri/saurma-seti.webp"
+        },
+        {
+          "id": "59556",
+          "name": "Dönər seti",
+          "price": "7.00",
+          "description": "Dönər, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-a204b7d1-5830-4ceb-979b-7fd55d295919.webp",
+          "slug": "doner-seti",
+          "image": "08-fast-food-setleri/doner-seti.webp"
+        },
+        {
+          "id": "59557",
+          "name": "Tantuni seti",
+          "price": "7.00",
+          "description": "Tantuni, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-0bcbe050-a83c-4d1f-8c4c-1a936748e2c8.webp",
+          "slug": "tantuni-seti",
+          "image": "08-fast-food-setleri/tantuni-seti.webp"
+        },
+        {
+          "id": "59558",
+          "name": "Veçinalı sendviç seti",
+          "price": "8.00",
+          "description": "Veçinalı sendviç, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-ec684117-2d59-4467-9b70-b467c79d4bb9.webp",
+          "slug": "vecinali-sendvic-seti",
+          "image": "08-fast-food-setleri/vecinali-sendvic-seti.webp"
+        },
+        {
+          "id": "59559",
+          "name": "Tuna sendviçi seti",
+          "price": "8.00",
+          "description": "Tuna sendviçi, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-5d908ba1-912d-40f3-abd3-c67c537fcb03.webp",
+          "slug": "tuna-sendvici-seti",
+          "image": "08-fast-food-setleri/tuna-sendvici-seti.webp"
+        },
+        {
+          "id": "59560",
+          "name": "Klub sendviçi seti",
+          "price": "8.00",
+          "description": "Klub sendviçi, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-8729640a-7c8a-4e18-85b9-22c97789ae10.webp",
+          "slug": "klub-sendvici-seti",
+          "image": "08-fast-food-setleri/klub-sendvici-seti.webp"
+        },
+        {
+          "id": "59561",
+          "name": "Naqetsli dürüm seti",
+          "price": "8.00",
+          "description": "Naqetsli dürüm, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-433c0d8a-8425-413a-809f-bb529551dcc5.webp",
+          "slug": "naqetsli-durum-seti",
+          "image": "08-fast-food-setleri/naqetsli-durum-seti.webp"
+        },
+        {
+          "id": "59562",
+          "name": "Toyuqlu dürüm seti",
+          "price": "8.00",
+          "description": "Toyuqlu dürüm, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-cc4d8ff3-0445-4623-84db-c1267068fbb7.webp",
+          "slug": "toyuqlu-durum-seti",
+          "image": "08-fast-food-setleri/toyuqlu-durum-seti.webp"
+        },
+        {
+          "id": "59563",
+          "name": "Şnitsel seti",
+          "price": "10.00",
+          "description": "Şnitsel, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-cb5468bd-2bcf-469c-9163-72698b04edef.webp",
+          "slug": "snitsel-seti",
+          "image": "08-fast-food-setleri/snitsel-seti.webp"
+        },
+        {
+          "id": "59564",
+          "name": "Burger seti",
+          "price": "10.00",
+          "description": "Burger, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-fdf46d84-bc27-4f19-9af4-fb600597ea08.webp",
+          "slug": "burger-seti",
+          "image": "08-fast-food-setleri/burger-seti.webp"
+        },
+        {
+          "id": "59565",
+          "name": "Naqets seti",
+          "price": "8.00",
+          "description": "Naqets, kartof fri və kola.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-3e10db68-3599-4531-b0e7-2afc6e6bc28d.webp",
+          "slug": "naqets-seti",
+          "image": "08-fast-food-setleri/naqets-seti.webp"
+        }
+      ]
+    },
+    {
+      "id": "5481",
+      "name": "FAST FOOD Və PLAYSTATION SETLəRI",
+      "slug": "09-fast-food-ve-playstation-setleri",
+      "icon": "09-fast-food-ve-playstation-setleri/_category.webp",
+      "items": [
+        {
+          "id": "59566",
+          "name": "Set 1",
+          "price": "19.00",
+          "description": "2 tost, 2 kartof fri, 2 kola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-f98e698f-1379-4fb1-b60e-3f7814db295b.webp",
+          "slug": "set-1",
+          "image": "09-fast-food-ve-playstation-setleri/set-1.webp"
+        },
+        {
+          "id": "59567",
+          "name": "Set 2",
+          "price": "25.00",
+          "description": "4 tost, 4 kartof fri, 4 kola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-610d79b4-00a8-40fd-8896-e20d4d61ccb8.webp",
+          "slug": "set-2",
+          "image": "09-fast-food-ve-playstation-setleri/set-2.webp"
+        },
+        {
+          "id": "59568",
+          "name": "Set 3",
+          "price": "17.00",
+          "description": "2 tost (toyuqlu və ya xüsusi), 2 kartof fri, 2 kola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-18054e95-e2ec-47ae-b66f-8aa8c072e6f0.webp",
+          "slug": "set-3",
+          "image": "09-fast-food-ve-playstation-setleri/set-3.webp"
+        },
+        {
+          "id": "59569",
+          "name": "Set 4",
+          "price": "17.00",
+          "description": "2 fast food seçimi (şaurma, dönər, tantuni və ya sendviç), 2 kartof fri, 2 kola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-38b3f569-74b7-46dd-84e9-e11f553347bf.webp",
+          "slug": "set-4",
+          "image": "09-fast-food-ve-playstation-setleri/set-4.webp"
+        },
+        {
+          "id": "59570",
+          "name": "Set 5",
+          "price": "24.00",
+          "description": "3 fast food seçimi (şaurma, dönər və ya dürüm), 3 kartof fri, 3 kola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-a5a958ef-f883-49ca-abb2-0a15d9718a9e.webp",
+          "slug": "set-5",
+          "image": "09-fast-food-ve-playstation-setleri/set-5.webp"
+        },
+        {
+          "id": "59571",
+          "name": "Set 6",
+          "price": "31.00",
+          "description": "4 fast food seçimi (şaurma, dönər, tantuni, dürüm və ya sendviç), 4 kartof fri, 4 kola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-2fef594e-dc11-459a-bd05-468f27071f12.webp",
+          "slug": "set-6",
+          "image": "09-fast-food-ve-playstation-setleri/set-6.webp"
+        },
+        {
+          "id": "59572",
+          "name": "Set 7",
+          "price": "19.00",
+          "description": "2 fast food seçimi (burger, klub sendviçi və ya Sezar roll), 2 kartof fri, 4 naqets, 2 Coca-Cola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-0f0e9838-b08f-40d7-867e-53db139df63b.webp",
+          "slug": "set-7",
+          "image": "09-fast-food-ve-playstation-setleri/set-7.webp"
+        },
+        {
+          "id": "59573",
+          "name": "Set 8",
+          "price": "35.00",
+          "description": "4 fast food seçimi (burger, sendviç, Sezar roll və ya şnitsel), 4 kartof fri, 8 naqets, 4 Coca-Cola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-0ffb9f5b-ddaa-4d7d-bc0f-611714d82a7d.webp",
+          "slug": "set-8",
+          "image": "09-fast-food-ve-playstation-setleri/set-8.webp"
+        },
+        {
+          "id": "59574",
+          "name": "Set 9",
+          "price": "19.00",
+          "description": "2 salat (toyuq, tuna, Sezar və ya naqets), 2 kartof fri, 2 Coca-Cola. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-ebafb6ad-7987-4d0e-a568-9d773bc4132e.webp",
+          "slug": "set-9",
+          "image": "09-fast-food-ve-playstation-setleri/set-9.webp"
+        }
+      ]
+    },
+    {
+      "id": "5482",
+      "name": "ALKOQOLSUZ PLAYSTATION SETLəRI",
+      "slug": "10-alkoqolsuz-playstation-setleri",
+      "icon": "10-alkoqolsuz-playstation-setleri/_category.webp",
+      "items": [
+        {
+          "id": "59575",
+          "name": "Məzə 1",
+          "price": "16.00",
+          "description": "Çips, suxarı, araxis, tum və kola (1 l). PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-05ddb3d9-2707-4ba0-b692-0eedea989771.webp",
+          "slug": "meze-1",
+          "image": "10-alkoqolsuz-playstation-setleri/meze-1.webp"
+        },
+        {
+          "id": "59576",
+          "name": "Məzə 2",
+          "price": "18.00",
+          "description": "Çips, ədviyyəli çubuqlar, saçaq pendir, ədviyyəli araxis, kola və ya Fanta (1 l). PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-53858015-be0d-4fc6-8dfe-c88ce4d5e2c9.webp",
+          "slug": "meze-2",
+          "image": "10-alkoqolsuz-playstation-setleri/meze-2.webp"
+        },
+        {
+          "id": "59577",
+          "name": "Məzə 3",
+          "price": "26.00",
+          "description": "Toyuq popkornu, pendir çubuqları, naqets, pendir (sadə və ya qızardılmış), kola, Fanta və ya Natural. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-b46cfd53-7124-42ac-b073-fe7e199cb9df.webp",
+          "slug": "meze-3",
+          "image": "10-alkoqolsuz-playstation-setleri/meze-3.webp"
+        }
+      ]
+    },
+    {
+      "id": "5483",
+      "name": "ÇAY Və PLAYSTATION SETLəRI",
+      "slug": "11-cay-ve-playstation-setleri",
+      "icon": "11-cay-ve-playstation-setleri/_category.webp",
+      "items": [
+        {
+          "id": "59578",
+          "name": "Çay 1",
+          "price": "19.00",
+          "description": "2 çay, şokolad və mürəbbə. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-f2ba0ee3-ef3b-40ad-84e5-90a9cf0317a4.webp",
+          "slug": "cay-1",
+          "image": "11-cay-ve-playstation-setleri/cay-1.webp"
+        },
+        {
+          "id": "59579",
+          "name": "Çay 3",
+          "price": "38.00",
+          "description": "3 çay, mürəbbə, keks, şokolad və qarışıq çərəz. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-b4633d7c-7f3f-47be-9933-00694a6b9bd3.webp",
+          "slug": "cay-3",
+          "image": "11-cay-ve-playstation-setleri/cay-3.webp"
+        }
+      ]
+    },
+    {
+      "id": "5484",
+      "name": "PIVə Və PLAYSTATION SETLəRI",
+      "slug": "12-pive-ve-playstation-setleri",
+      "icon": "12-pive-ve-playstation-setleri/_category.webp",
+      "items": [
+        {
+          "id": "59580",
+          "name": "Pivə 1",
+          "price": "17.00",
+          "description": "4 pivə (NZS və ya Xırdalan), çips, suxarı, pendir və tum. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-e4506fd4-ceec-4010-89d3-ddeebb7dd6c8.webp",
+          "slug": "pive-1",
+          "image": "12-pive-ve-playstation-setleri/pive-1.webp"
+        },
+        {
+          "id": "59581",
+          "name": "Pivə 2",
+          "price": "25.00",
+          "description": "6 pivə (NZS və ya Xırdalan), çips, suxarı, tum, noxud, sadə pendir və qızardılmış pendir. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-3308fc62-86ad-4038-bccf-8a08b12829eb.webp",
+          "slug": "pive-2",
+          "image": "12-pive-ve-playstation-setleri/pive-2.webp"
+        },
+        {
+          "id": "59582",
+          "name": "Pivə 3",
+          "price": "29.00",
+          "description": "8 pivə (NZS və ya Xırdalan), pətəm, pendir, düşbərə, çips, suxarı, noxud və araxis. PlayStation.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-5255bde1-80a2-4885-a3c3-ed9b461664ef.webp",
+          "slug": "pive-3",
+          "image": "12-pive-ve-playstation-setleri/pive-3.webp"
+        },
+        {
+          "id": "59583",
+          "name": "Pivə 4",
+          "price": "18.00",
+          "description": "4 pivə (NZS və ya Xırdalan), pətəm, boğaz, düşbərə və qızardılmış pendir. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-81c6c40d-2a7a-482e-a971-f2b610c7a649.webp",
+          "slug": "pive-4",
+          "image": "12-pive-ve-playstation-setleri/pive-4.webp"
+        },
+        {
+          "id": "59584",
+          "name": "Pivə 5",
+          "price": "24.00",
+          "description": "5 pivə (NZS və ya Xırdalan), çips, suxarı, araxis, pendir və Fimi. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-8d17a0fe-eba6-4848-84a2-be2f77f9b958.webp",
+          "slug": "pive-5",
+          "image": "12-pive-ve-playstation-setleri/pive-5.webp"
+        },
+        {
+          "id": "59585",
+          "name": "Pivə 6",
+          "price": "29.00",
+          "description": "8 pivə (NZS və ya Xırdalan), sadə pendir, ət basdırması, düşbərə, pətəm, noxud, göbələk çipsi, tum və toyuq popkornu. PlayStation.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-05980f94-334d-4a88-80b7-63cdcdb3328c.webp",
+          "slug": "pive-6",
+          "image": "12-pive-ve-playstation-setleri/pive-6.webp"
+        },
+        {
+          "id": "59586",
+          "name": "Pivə 7",
+          "price": "43.00",
+          "description": "10 pivə (NZS və ya Xırdalan), çips, suxarı, araxis, tum, pendir, noxud, pətəm, boğaz, düşbərə və toyuq popkornu. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-08b6e7bc-cb35-4d75-a2f0-d4ad66e7c610.webp",
+          "slug": "pive-7",
+          "image": "12-pive-ve-playstation-setleri/pive-7.webp"
+        },
+        {
+          "id": "59587",
+          "name": "Pivə 8",
+          "price": "53.00",
+          "description": "12 pivə (NZS və ya Xırdalan), pətəm, boğaz, düşbərə, toyuq popkornu, göbələk çipsi, pendir (sadə), çips, suxarı, araxis, ət basdırması və Fimi. PlayStation 3/4 (2 saat).",
+          "image_url": "https://menu-in.com/storage/menu/bulk-162a2b07-925e-41e3-9e49-86f0faa5fccc.webp",
+          "slug": "pive-8",
+          "image": "12-pive-ve-playstation-setleri/pive-8.webp"
+        },
+        {
+          "id": "59588",
+          "name": "Pivə 9",
+          "price": "55.00",
+          "description": "14 pivə (NZS və ya Xırdalan), toyuq popkornu, göbələk çipsi, boğaz, pətəm, düşbərə, noxud, pendir, çips, suxarı, araxis, tum və qızardılmış noxud. PlayStation.",
+          "image_url": "https://menu-in.com/storage/menu/bulk-f793ccae-60fb-4d03-b277-abc9569268d0.webp",
+          "slug": "pive-9",
+          "image": "12-pive-ve-playstation-setleri/pive-9.webp"
+        }
+      ]
+    }
+  ],
+  "logos": [
+    "../brand/logo-original-1254.webp",
+    "../brand/logo-480.webp"
+  ]
+}

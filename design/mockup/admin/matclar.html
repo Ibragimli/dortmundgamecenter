@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Matçlar — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar2 .sp{flex:1}
+.vtabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.vtabs a{padding:10px 2px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:8px;align-items:center}
+.vtabs a small{font-size:11px;font-weight:800;color:var(--faint);background:rgba(255,255,255,.06);border-radius:7px;padding:1px 6px}
+.vtabs a.on{color:#fff;border-color:var(--magenta)}
+.day{margin-bottom:18px}
+.dayh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 4px 8px}
+.dayh h3{font-family:var(--head);font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+.dayh h3 span{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px}
+.rows{border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.mr{position:relative;display:grid;grid-template-columns:70px minmax(0,1.4fr) minmax(0,1fr) 150px 84px;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-top:1px solid var(--line)}
+.mr:first-child{border-top:0}
+.mr:hover{background:rgba(255,255,255,.03)}
+.mr .tm{font-family:var(--head);font-size:24px;line-height:1}
+.mr .tm small{display:block;font-family:var(--body);font-size:11.5px;color:var(--muted);margin-top:4px}
+.vs{display:flex;align-items:center;gap:10px;min-width:0}
+.vs a{display:flex;align-items:center;gap:10px;min-width:0;font-weight:700;font-size:15px}
+.vs a:hover{color:var(--cyan)}
+.vs .x{font-size:12px;color:var(--faint);font-weight:700}
+.tb{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;flex:none;font-family:var(--head);font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--tc) 85%,#fff 15%),var(--tc));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.tb.lg{width:54px;height:54px;border-radius:14px;font-size:17px}
+.mr .lg2{font-size:13px;font-weight:600}
+.mr .lg2 small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:3px}
+.tg.home{color:#170B2E;background:var(--yellow)}
+.tg.gone{color:var(--faint);background:rgba(255,255,255,.06)}
+.mr .acts{display:flex;gap:6px;justify-content:flex-end}
+.mr .acts .iconbtn{width:36px;height:36px}
+.mr.past{opacity:.6}
+.addrow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);color:var(--muted);font-weight:700;font-size:13.5px}
+.addrow:hover{color:#fff;background:rgba(255,255,255,.03)}
+.addrow svg{width:18px;height:18px}
+.legal{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.legal svg{width:17px;height:17px;flex:none;color:var(--cyan);margin-top:1px}
+
+/* teams grid */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-align:left;transition:border-color .15s}
+.tcard:hover{border-color:rgba(255,255,255,.3)}
+.tcard b{display:block;font-size:14.5px}
+.tcard small{color:var(--muted);font-size:12px}
+.tcard .ed2{margin-left:auto;color:var(--faint)}
+.tcard .ed2 svg{width:17px;height:17px}
+
+/* editor */
+.teamrow{display:grid;grid-template-columns:1fr 44px 1fr;gap:12px;align-items:start}
+.swap{margin-top:30px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.swap:hover{color:#fff;background:rgba(255,255,255,.06)}
+.swap svg{width:18px;height:18px}
+.tpick{position:relative}
+.tpick .tb{position:absolute;left:6px;top:4px;width:36px;height:36px}
+.tpick .in{padding-left:52px}
+.newteam{margin-top:10px;padding:12px;border-radius:12px;border:1px dashed rgba(60,200,240,.45);background:rgba(60,200,240,.05)}
+.newteam p{font-size:12.5px;color:#7FDDF7;font-weight:700;margin-bottom:10px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors label{width:32px;height:32px;border-radius:9px;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+.colors input{position:absolute;opacity:0;pointer-events:none}
+.colors label:has(input:checked){outline:3px solid #fff;outline-offset:2px}
+.colors label:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+.code{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+/* preview: next-match card like the home page */
+.mprev{padding:18px;border-radius:18px;background:linear-gradient(120deg,var(--surface-2),#34206A 60%,#3B2275);border:1px solid rgba(255,255,255,.12)}
+.mprev .lv{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(240,68,82,.13);border:1px solid rgba(240,68,82,.4);padding:5px 10px;border-radius:999px}
+.mprev .lv::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.mprev .tt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 10px}
+.mprev .tt div{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:0;text-align:center}
+.mprev .tt b{font-family:var(--head);font-size:18px;text-transform:uppercase;line-height:1.05;word-break:break-word}
+.mprev .tt i{font-style:normal;font-size:13px;color:var(--faint);font-weight:700}
+.mprev .meta{font-size:12.5px;color:var(--muted);text-align:center}
+.mprev .btnp{display:block;margin-top:14px;text-align:center;font-size:13px;font-weight:700;background:var(--magenta);border-radius:999px;padding:9px}
+.rules{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--muted)}
+.rules li{display:flex;gap:9px}
+.rules li svg{width:16px;height:16px;flex:none;color:var(--cyan);margin-top:2px}
+.rules b{color:#fff}
+.warnbox{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.35);color:#F8D777;font-size:13px;margin-top:10px}
+.warnbox svg{width:17px;height:17px;flex:none;margin-top:1px}
+.langsel{display:flex;gap:6px;flex-wrap:wrap}
+
+@media (max-width:1100px){ .mr{grid-template-columns:64px minmax(0,1fr) 140px 84px} .mr .lg2{display:none} }
+@media (max-width:700px){
+  #topList .btn-ghost span{display:none}
+  #topList .btn-ghost{width:40px;padding:0}
+  .mr{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"tm vs ac" "tm br br";gap:6px 12px;padding:12px}
+  .mr .tm{grid-area:tm}.mr .vs{grid-area:vs}.mr .acts{grid-area:ac}.mr .brc{grid-area:br}
+  .vs a{font-size:14px;gap:7px}
+  .vs .tb{width:30px;height:30px;font-size:11px}
+  .teamrow{grid-template-columns:1fr}
+  .swap{margin:0 auto;transform:rotate(90deg)}
+  .dayh{flex-direction:column;gap:2px}
+  .dayh h3 span{display:block;margin:2px 0 0}
+}
+</style>
+</head>
+<body class="adm" data-page="matclar">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topList">
+      <button class="iconbtn burger" data-burger aria-label="Menyu"></button>
+      <div><h1>Matçlar</h1><div class="sub" id="stats"></div></div>
+      <div class="sp"></div>
+      <a class="btn btn-ghost sm" id="siteLink" href="../matclar.html" target="_blank" rel="noopener"></a>
+      <a class="btn btn-primary sm" id="newBtn" href="?mac=yeni" data-nav></a>
+    </div>
+    <div class="top" id="topEdit" hidden></div>
+    <div id="listView"></div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+<script src="../branches-data.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var I=ICON, BR=BRANCHES, ALL=BR.map(function(b){return b.slug});
+  var PAL=["#3A4E8C","#8C3A4E","#8C5A2E","#2E4A8C","#3A3A44","#8C2E3A","#44444E","#8C3A2E","#3A6E8C","#2E7A4E","#6A3FC0","#B07A1E"];
+  /* team library: short code + colour instead of club crests (legal, spec 3.6) */
+  var TEAMS={
+    "Qarabağ":{code:"QAR",color:"#3A4E8C",lang:"az"},"Ajax":{code:"AJA",color:"#8C3A4E",lang:"en"},"Galatasaray":{code:"GAL",color:"#8C5A2E",lang:"tr"},
+    "Fenerbahçe":{code:"FEN",color:"#2E4A8C",lang:"tr"},"Beşiktaş":{code:"BJK",color:"#3A3A44",lang:"tr"},"Liverpool":{code:"LIV",color:"#8C2E3A",lang:"en"},
+    "Yuventus":{code:"JUV",color:"#44444E",lang:"az"},"İspaniya":{code:"ESP",color:"#8C3A2E",lang:"az"},"Argentina":{code:"ARG",color:"#3A6E8C",lang:"az"}
+  };
+  var LEAGUES=["UEFA Çempionlar Liqası","UEFA Avropa Liqası","Türkiyə Süper Liqası","Azərbaycan Premyer Liqası","İngiltərə Premyer Liqası","Yoldaşlıq oyunu"];
+  var M=[
+    ["2026-12-06T21:00","Qarabağ","Galatasaray","Yoldaşlıq oyunu",ALL],
+    ["2026-12-10T21:45","Qarabağ","Ajax","UEFA Çempionlar Liqası",ALL],
+    ["2026-12-12T21:30","Galatasaray","Fenerbahçe","Türkiyə Süper Liqası",ALL],
+    ["2026-12-14T20:00","Fenerbahçe","Beşiktaş","Türkiyə Süper Liqası",["bakixanov","ehmedli"]],
+    ["2026-12-17T23:00","Liverpool","Qarabağ","UEFA Çempionlar Liqası",ALL],
+    ["2026-12-20T21:30","Beşiktaş","Galatasaray","Türkiyə Süper Liqası",["ehmedli","xalqlar-dostlugu"]],
+    ["2026-12-27T23:00","Yuventus","Galatasaray","UEFA Çempionlar Liqası",ALL],
+    ["2027-01-04T23:00","İspaniya","Argentina","Yoldaşlıq oyunu",["xalqlar-dostlugu"]]
+  ].map(function(x,k){return {id:"m"+(k+1),date:x[0].slice(0,10),time:x[0].slice(11),home:x[1],away:x[2],league:x[3],branches:x[4].slice()};});
+  var view="list", when="up", uid=100, ev=document.getElementById("editView"), E=null, fromList=false, openPop=null;
+
+  document.querySelector("[data-burger]").innerHTML=I.burger;
+  document.getElementById("siteLink").innerHTML=I.ext+'<span>Saytda bax</span>';
+  document.getElementById("newBtn").innerHTML=I.plus+'<span>Matç</span>';
+
+  function at(m){return new Date(m.date+"T"+m.time+":00+04:00").getTime();} // Baku time
+  function past(m){return at(m)+3*36e5<Date.now();}
+  function next(){var up=M.filter(function(m){return at(m)>Date.now()-2*36e5}).sort(function(a,b){return at(a)-at(b)});return up[0];}
+  function team(n){return TEAMS[n]||{code:(n||"?").slice(0,3).toUpperCase(),color:"#6A3FC0",lang:"az"};}
+  function tb(n,lg){var t=team(n);return '<span class="tb'+(lg?' lg':'')+'" style="--tc:'+t.color+'">'+esc(t.code)+'</span>';}
+  function tn(n){var t=team(n);return '<span lang="'+t.lang+'">'+esc(n)+'</span>';}
+  function brTxt(l){return l.length===ALL.length?"Bütün filiallar":l.map(function(s){return BR.filter(function(b){return b.slug===s})[0].name}).join(", ");}
+  function find(id){for(var i=0;i<M.length;i++)if(M[i].id===id)return M[i];}
+  function resTime(m){ // "Yer ayırt" pre-fills the form ~15 min before kick-off, rounded down to :00/:30
+    var p=m.time.split(":"), mins=+p[0]*60+ +p[1]-15; mins=Math.floor(mins/30)*30; if(mins<0) mins=0;
+    return String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");
+  }
+
+  /* ---------- list ---------- */
+  function renderList(){
+    var lv=document.getElementById("listView"), nx=next();
+    var up=M.filter(function(m){return !past(m)}).length, ps=M.length-up;
+    document.getElementById("stats").textContent=up+" gələcək matç · keçmişlər başlayandan 3 saat sonra saytdan gizlənir";
+    var h='<nav class="vtabs" aria-label="Bölmə"><a href="matclar.html" data-view="list" class="'+(view==="list"?'on':'')+'">'+I.ball.replace('<svg','<svg width="17" height="17"')+'Matçlar<small>'+M.length+'</small></a>'+
+      '<a href="?bolme=komandalar" data-view="teams" class="'+(view==="teams"?'on':'')+'">'+I.users.replace('<svg','<svg width="17" height="17"')+'Komandalar<small>'+Object.keys(TEAMS).length+'</small></a></nav>';
+    if(view==="teams"){
+      h+='<div class="tgrid">'+Object.keys(TEAMS).sort(function(a,b){return a.localeCompare(b,"az")}).map(function(n){
+        var used=M.filter(function(m){return m.home===n||m.away===n}).length;
+        return '<a class="tcard" href="?komanda='+encodeURIComponent(n)+'" data-nav>'+tb(n,true)+'<div><b>'+tn(n)+'</b><small>'+used+' matç</small></div><span class="ed2">'+I.edit+'</span></a>';
+      }).join("")+'<a class="tcard" href="?komanda=yeni" data-nav style="justify-content:center;border-style:dashed;color:var(--muted)">'+I.plus.replace('<svg','<svg width="18" height="18"')+'<b>Komanda əlavə et</b></a></div>'+
+      '<div class="legal">'+I.alert+'<span>Klub loqoları yüklənmir: emblemlər müəllif hüququ ilə qorunur. Saytda öz nişanlarımız (qısa ad + rəng) göstərilir.</span></div>';
+      lv.innerHTML=h; return;
+    }
+    h+='<div class="bar2"><div class="tabs" role="tablist" aria-label="Vaxt"><button role="tab" data-w="up" class="'+(when==="up"?'on':'')+'" aria-selected="'+(when==="up")+'">Gələcək<small>'+up+'</small></button>'+
+      '<button role="tab" data-w="past" class="'+(when==="past"?'on':'')+'" aria-selected="'+(when==="past")+'">Keçmiş<small>'+ps+'</small></button></div><div class="sp"></div></div>';
+    var rows=M.filter(function(m){return when==="up"?!past(m):past(m)}).sort(function(a,b){return when==="up"?at(a)-at(b):at(b)-at(a)});
+    var groups={}, order=[];
+    rows.forEach(function(m){ if(!groups[m.date]){groups[m.date]=[];order.push(m.date);} groups[m.date].push(m); });
+    h+=order.map(function(dt){
+      var t=new Date(dt+"T12:00:00").getTime();
+      return '<section class="day"><div class="dayh"><h3>'+AZD.dayHead(t).h+'<span>'+AZD.dayHead(t).s+'</span></h3></div><div class="rows">'+groups[dt].map(function(m){
+        return '<div class="mr'+(past(m)?' past':'')+'" data-id="'+m.id+'"><div class="tm">'+m.time+'<small>Bakı vaxtı</small></div>'+
+          '<div class="vs"><a href="?mac='+m.id+'" data-nav>'+tb(m.home)+tn(m.home)+'<span class="x">vs</span>'+tb(m.away)+tn(m.away)+'</a></div>'+
+          '<div class="lg2">'+esc(m.league)+'<small>'+(m===nx?'<span class="tg home">Ana səhifədə</span>':past(m)?'<span class="tg gone">Saytdan gizlənib</span>':'')+'</small></div>'+
+          '<div class="brc" style="font-size:12.5px;color:var(--muted);font-weight:600">'+esc(brTxt(m.branches))+'</div>'+
+          '<span class="acts"><a class="iconbtn" href="?mac='+m.id+'" data-nav aria-label="Redaktə et">'+I.edit+'</a><button class="iconbtn" data-act="more" aria-label="Daha çox" aria-haspopup="menu">'+I.more+'</button></span></div>';
+      }).join("")+'</div></section>';
+    }).join("");
+    if(!rows.length) h+='<div class="card empty"><b>Matç yoxdur</b>'+(when==="up"?'Yaxın matçı əlavə et — ana səhifədə geri sayımla görünəcək.':'Keçmiş matç yoxdur.')+'</div>';
+    h+='<a class="addrow" href="?mac=yeni" data-nav>'+I.plus+'Matç əlavə et</a>';
+    lv.innerHTML=h;
+  }
+
+  document.addEventListener("click",function(e){
+    if(openPop&&!e.target.closest(".pop")&&!e.target.closest('[data-act="more"]')){openPop.remove();openPop=null;}
+    var nav=e.target.closest("[data-nav],[data-view]");
+    if(nav&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); fromList=!nav.dataset.view; go(nav.getAttribute("href")); return; }
+    if(EP.active) return;
+    var w=e.target.closest("[data-w]"); if(w){ when=w.dataset.w; renderList(); return; }
+    var a=e.target.closest('[data-act="more"]'); if(a) more(a.closest(".mr"),find(a.closest(".mr").dataset.id));
+  });
+  function more(row,m){
+    if(openPop){openPop.remove();openPop=null;}
+    var p=document.createElement("div"); p.className="pop"; p.setAttribute("role","menu");
+    p.innerHTML='<button role="menuitem" data-m="copy">'+I.copy+'Kopyala (növbəti həftə)</button><hr><button role="menuitem" class="bad" data-m="del">'+I.trash+'Sil</button>';
+    row.appendChild(p); openPop=p; p.querySelector("button").focus();
+    p.addEventListener("click",function(e){
+      var b=e.target.closest("[data-m]"); if(!b) return; p.remove(); openPop=null;
+      if(b.dataset.m==="copy"){ var d=new Date(m.date+"T12:00:00"); d.setDate(d.getDate()+7);
+        var cp={id:"m"+(uid++),date:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),time:m.time,home:m.home,away:m.away,league:m.league,branches:m.branches.slice()};
+        M.push(cp); toast("Kopya yaradıldı — komandaları dəyiş"); fromList=true; go("?mac="+cp.id); }
+      if(b.dataset.m==="del") del(m);
+    });
+  }
+  function del(m){
+    ask("Matç silinsin?",esc(m.home)+" – "+esc(m.away)+", "+AZD.long(new Date(m.date+"T12:00:00"))+" "+m.time+". Saytdan dərhal çıxacaq.","Sil",true).then(function(ok){
+      if(!ok) return; var k=M.indexOf(m); M.splice(k,1);
+      if(EP.active){ EP.dirty=false; backToList(); } else renderList();
+      toastUndo("Matç silindi",function(){M.splice(k,0,m);renderList();});
+    });
+  }
+
+  /* ---------- edit pages ---------- */
+  function backToList(){ if(fromList){ fromList=false; history.back(); } else go(view==="teams"?"?bolme=komandalar":"matclar.html"); }
+  function teamField(id,label,name){
+    var known=!!TEAMS[name];
+    return '<div class="fl"><label class="lbl" for="'+id+'">'+label+' *</label><div class="tpick"><span id="'+id+'Tb">'+tb(name||"?")+'</span>'+
+      '<input class="in" id="'+id+'" list="teamList" value="'+esc(name||"")+'" placeholder="Komanda adı" autocomplete="off"></div>'+
+      '<div class="newteam" id="'+id+'New"'+(name&&!known?'':' hidden')+'><p>Yeni komanda — kitabxanaya əlavə olunacaq</p>'+
+        '<div class="g2"><div><label class="lbl" for="'+id+'Code">Qısa ad</label><input class="in code" id="'+id+'Code" maxlength="4" placeholder="məs. NEF"></div>'+
+        '<div><span class="lbl">Rəng</span><div class="colors">'+PAL.map(function(c,k){return '<label style="--c:'+c+'"><input type="radio" name="'+id+'Col" value="'+c+'"'+(k===10?' checked':'')+' aria-label="Rəng '+(k+1)+'"></label>'}).join("")+'</div></div></div></div></div>';
+  }
+  function openMatch(m){
+    var isNew=!m, nx=next();
+    if(isNew){ var d=new Date(); d.setDate(d.getDate()+1); m={id:"m"+(uid++),date:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),time:"21:00",home:"",away:"",league:"",branches:ALL.slice()}; }
+    E={mode:"match",m:m,isNew:isNew};
+    var times=[]; for(var h=12;h<24;h++) ["00","15","30","45"].forEach(function(mm){times.push(String(h).padStart(2,"0")+":"+mm)}); ["00:00","00:30","01:00"].forEach(function(t){times.push(t)});
+    if(times.indexOf(m.time)<0) times.push(m.time);
+    var main='<datalist id="teamList">'+Object.keys(TEAMS).map(function(n){return '<option value="'+esc(n)+'">'}).join("")+'</datalist>'+
+      '<datalist id="leagueList">'+LEAGUES.map(function(n){return '<option value="'+esc(n)+'">'}).join("")+'</datalist>'+
+      '<div class="fgrp"><h4>'+I.ball+'Komandalar</h4><div class="teamrow">'+teamField("mH","Ev sahibi",m.home)+
+        '<button type="button" class="swap" data-a="swap" aria-label="Komandaların yerini dəyiş" title="Yerini dəyiş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></button>'+
+        teamField("mA","Qonaq",m.away)+'</div>'+
+        '<div class="fl" style="margin:12px 0 0"><label class="lbl" for="mL">Turnir / liqa</label><input class="in" id="mL" list="leagueList" value="'+esc(m.league)+'" placeholder="məs. UEFA Çempionlar Liqası"></div></div>'+
+      '<div class="fgrp"><h4>'+I.clock+'Vaxt (Bakı vaxtı)</h4><div class="g2"><div class="fl"><label class="lbl" for="mD">Tarix *</label><input class="in" type="date" id="mD" value="'+m.date+'"></div>'+
+        '<div class="fl"><label class="lbl" for="mT">Başlama saatı *</label><select class="fsel" id="mT" style="width:100%">'+times.map(function(t){return '<option'+(t===m.time?' selected':'')+'>'+t+'</option>'}).join("")+'</select></div></div>'+
+        '<div id="mPastW"></div></div>'+
+      branchBlock(m.branches,"Hansı filiallarda göstərilir");
+    var side='<div class="fgrp pvbox"><h4>'+I.ext+'Saytda belə görünəcək</h4><div id="mPv"></div></div>'+
+      '<div class="fgrp"><h4>'+I.help+'Avtomatik</h4><ul class="rules" id="mRules"></ul></div>'+
+      (isNew?'':'<button type="button" class="danger" data-a="del">'+I.trash+'Matçı sil</button>');
+    EP.show({back:"matclar.html",crumb:"Matçlar",kicker:isNew?"Yeni matç":"Matç",title:isNew?"Yeni matç":esc(m.home)+" – "+esc(m.away),docTitle:isNew?"Yeni matç":m.home+" – "+m.away,
+      main:main,side:side,saveLabel:isNew?"Əlavə et":"Yadda saxla",focus:isNew,
+      onAction:function(a){ if(a==="save") saveMatch(); if(a==="del") del(E.m); if(a==="swap") swap(); },
+      onLeave:backToList});
+    preview();
+  }
+  function swap(){ var h=document.getElementById("mH"), a=document.getElementById("mA"), t=h.value; h.value=a.value; a.value=t; EP.markDirty(); preview(); }
+  function draft(){ return {home:val("mH"),away:val("mA"),league:val("mL"),date:val("mD"),time:val("mT"),branches:checkedBranches(ev)}; }
+  function liveTeam(id){
+    var n=val(id), box=document.getElementById(id+"New"), known=!!TEAMS[n];
+    box.hidden=!n||known;
+    var code=n&&!known?(val(id+"Code")||n.replace(/[^A-Za-zƏəÖöÜüĞğŞşÇçİı]/g,"").slice(0,3)).toUpperCase():null;
+    var col=n&&!known?(ev.querySelector('input[name='+id+'Col]:checked')||{}).value:null;
+    if(code){ document.getElementById(id+"Code").placeholder=code; }
+    document.getElementById(id+"Tb").innerHTML=known||!n?tb(n||"?"):'<span class="tb" style="--tc:'+col+'">'+esc(code)+'</span>';
+    return {name:n,known:known,code:code,color:col};
+  }
+  function preview(){
+    if(!E||E.mode!=="match") return;
+    var f=draft(), h=liveTeam("mH"), a=liveTeam("mA");
+    var badge=function(t){return t.known||!t.name?tb(t.name||"?",true):'<span class="tb lg" style="--tc:'+t.color+'">'+esc(t.code)+'</span>';};
+    var nm=function(t){return t.name?esc(t.name):"Komanda";};
+    var tt=f.date?new Date(f.date+"T12:00:00").getTime():null;
+    document.getElementById("epTitle").textContent=(f.home||f.away)?(f.home||"?")+" – "+(f.away||"?"):(E.isNew?"Yeni matç":"—");
+    document.getElementById("mPv").innerHTML='<div class="mprev"><span class="lv">Növbəti matç</span><div class="tt"><div>'+badge(h)+'<b>'+nm(h)+'</b></div><i>vs</i><div>'+badge(a)+'<b>'+nm(a)+'</b></div></div>'+
+      '<div class="meta">'+(tt?AZD.long(tt):"tarix?")+' · '+esc(f.time)+(f.league?'<br>'+esc(f.league):'')+'<br>'+esc(f.branches.length?brTxt(f.branches):"filial seçilməyib")+'</div><span class="btnp">Yer ayırt</span></div>';
+    var start=f.date?new Date(f.date+"T"+f.time+":00+04:00").getTime():null, isPast=start&&start<Date.now();
+    document.getElementById("mPastW").innerHTML=isPast?'<div class="warnbox">'+I.alert+'<span>Bu vaxt artıq keçib — matç saytda görünməyəcək (başlayandan 3 saat sonra gizlənir).</span></div>':'';
+    var willBeNext=start&&!isPast&&(!next()||start<=at(next())||next()===E.m);
+    document.getElementById("mRules").innerHTML=
+      '<li>'+I.check+'<span>“Yer ayırt” rezervasiya formasını <b>'+(tt?AZD.rel(tt).toLowerCase():"")+' '+resTime(f)+'</b>'+(f.branches.length===1?' və <b>'+esc(brTxt(f.branches))+'</b> filialı':'')+' ilə açır (başlamazdan ~15 dəq əvvəl).</span></li>'+
+      '<li>'+I.check+'<span>Başlayandan <b>3 saat sonra</b> saytdan avtomatik gizlənir.</span></li>'+
+      '<li>'+I.check+'<span>'+(willBeNext?'Ən yaxın matç olduğu üçün <b>ana səhifədə</b> geri sayımla görünəcək.':'Ən yaxın matç olanda ana səhifədə görünəcək.')+'</span></li>';
+  }
+  ev.addEventListener("input",preview); ev.addEventListener("change",preview);
+  function saveMatch(){
+    clearErrs(ev); var f=draft(), bad=null;
+    if(!f.home){ bad=fieldErr("mH","Ev sahibini yaz."); }
+    if(!f.away){ var e1=fieldErr("mA","Qonaq komandanı yaz."); bad=bad||e1; }
+    if(f.home&&f.away&&f.home.toLowerCase()===f.away.toLowerCase()){ var e2=fieldErr("mA","Komanda öz-özü ilə oynaya bilməz."); bad=bad||e2; }
+    if(!f.date){ var e3=fieldErr("mD","Tarixi seç."); bad=bad||e3; }
+    document.getElementById("brErr").hidden=!!f.branches.length; if(!f.branches.length) bad=bad||document.getElementById("brErr");
+    if(bad){ firstErr(bad); toast("Formada düzəliş lazımdır"); return; }
+    var added=[];
+    [["mH",f.home],["mA",f.away]].forEach(function(x){ if(!TEAMS[x[1]]){ var t=liveTeam(x[0]); TEAMS[x[1]]={code:t.code,color:t.color,lang:"az"}; added.push(x[1]); } });
+    var m=E.m; Object.keys(f).forEach(function(k){m[k]=f[k];});
+    var wasNew=E.isNew; if(wasNew) M.push(m);
+    EP.dirty=false; when=past(m)?"past":"up"; backToList();
+    toast((wasNew?"Matç əlavə edildi":"Yadda saxlandı")+(added.length?" · yeni komanda: "+added.join(", "):""));
+  }
+
+  /* team page */
+  function openTeam(n){
+    var isNew=!n, t=isNew?{code:"",color:PAL[10],lang:"az"}:TEAMS[n];
+    E={mode:"team",name:n,isNew:isNew};
+    var used=isNew?0:M.filter(function(m){return m.home===n||m.away===n}).length;
+    var main='<div class="fgrp"><h4>'+I.users+'Komanda</h4><div class="fl"><label class="lbl" for="tN">Ad *</label><input class="in" id="tN" value="'+esc(n||"")+'" placeholder="məs. Neftçi"></div>'+
+      '<div class="g2"><div class="fl"><label class="lbl" for="tC">Qısa ad (nişanda) *</label><input class="in code" id="tC" maxlength="4" value="'+esc(t.code)+'" placeholder="məs. NEF"></div>'+
+      '<div class="fl"><span class="lbl">Adın yazılışı</span><select class="fsel" id="tL" style="width:100%"><option value="az"'+(t.lang==="az"?' selected':'')+'>Azərbaycanca</option><option value="en"'+(t.lang==="en"?' selected':'')+'>İngiliscə (LIVERPOOL)</option><option value="tr"'+(t.lang==="tr"?' selected':'')+'>Türkcə (BEŞİKTAŞ)</option></select></div></div>'+
+      '<p class="hint" style="margin-top:0">Yazılış böyük hərflərin düzgün çıxması üçündür: məs. ingiliscə “Liverpool” → LIVERPOOL (LİVERPOOL yox).</p>'+
+      '<div class="fl" style="margin-top:14px"><span class="lbl">Rəng</span><div class="colors">'+PAL.map(function(c){return '<label style="--c:'+c+'"><input type="radio" name="tCol" value="'+c+'"'+(t.color===c?' checked':'')+' aria-label="'+c+'"></label>'}).join("")+'</div></div></div>'+
+      '<div class="legal" style="margin-top:0">'+I.alert+'<span>Klub loqosu yükləmə yoxdur — emblemlər müəllif hüququ ilə qorunur. Nişan qısa ad və rəngdən yaranır.</span></div>';
+    var side='<div class="fgrp pvbox"><h4>'+I.ext+'Nişan</h4><div id="tPv" style="display:flex;align-items:center;gap:14px"></div></div>'+
+      (isNew?'':'<div class="fgrp"><h4>'+I.ball+'Matçlar</h4><p style="font-size:14px">'+used+' matçda iştirak edir.</p></div>'+
+        '<button type="button" class="danger" data-a="del"'+(used?' disabled style="opacity:.45;cursor:not-allowed" title="Əvvəl bu komandanın matçlarını sil"':'')+'>'+I.trash+'Komandanı sil</button>');
+    EP.show({back:"?bolme=komandalar",crumb:"Komandalar",kicker:isNew?"Yeni":"Komanda",title:isNew?"Yeni komanda":esc(n),docTitle:isNew?"Yeni komanda":n,
+      main:main,side:side,saveLabel:isNew?"Əlavə et":"Yadda saxla",focus:isNew,
+      onAction:function(a,el){ if(a==="save") saveTeam(); if(a==="del"&&!el.disabled) ask(esc(n)+" silinsin?","Komanda kitabxanadan silinəcək.","Sil",true).then(function(ok){ if(ok){ delete TEAMS[n]; EP.dirty=false; backToList(); toast(n+" silindi"); } }); },
+      onLeave:backToList});
+    teamPv();
+  }
+  function teamPv(){
+    if(!E||E.mode!=="team") return;
+    var c=(ev.querySelector("input[name=tCol]:checked")||{}).value, code=(val("tC")||"?").toUpperCase(), n=val("tN")||"Komanda", lg=val("tL");
+    document.getElementById("tPv").innerHTML='<span class="tb lg" style="--tc:'+c+'">'+esc(code)+'</span><b lang="'+lg+'" style="font-family:var(--head);font-size:22px;text-transform:uppercase">'+esc(n)+'</b>';
+    document.getElementById("epTitle").textContent=val("tN")||(E.isNew?"Yeni komanda":"—");
+  }
+  ev.addEventListener("input",teamPv); ev.addEventListener("change",teamPv);
+  function saveTeam(){
+    clearErrs(ev); var n=val("tN"), code=val("tC").toUpperCase(), bad=null;
+    if(!n) bad=fieldErr("tN","Adı yaz.");
+    else if(n!==E.name&&TEAMS[n]){ bad=fieldErr("tN","Bu adda komanda artıq var."); }
+    if(!code){ var e1=fieldErr("tC","Qısa adı yaz (2–4 hərf)."); bad=bad||e1; }
+    if(bad){ firstErr(bad); return; }
+    var t={code:code,color:ev.querySelector("input[name=tCol]:checked").value,lang:val("tL")};
+    if(!E.isNew&&n!==E.name){ delete TEAMS[E.name]; M.forEach(function(m){ if(m.home===E.name)m.home=n; if(m.away===E.name)m.away=n; }); }
+    TEAMS[n]=t; var wasNew=E.isNew; EP.dirty=false; view="teams"; backToList(); toast(wasNew?n+" əlavə edildi":"Yadda saxlandı — matçlarda da yeniləndi");
+  }
+
+  /* ---------- router ---------- */
+  window.route=function(){
+    var q=new URLSearchParams(location.search), m=q.get("mac"), k=q.get("komanda");
+    view=q.get("bolme")==="komandalar"||k?"teams":"list";
+    if(m){ if(m==="yeni"){ view="list"; openMatch(null); return; } if(find(m)){ view="list"; openMatch(find(m)); return; } }
+    if(k){ if(k==="yeni"){ openTeam(null); return; } if(TEAMS[k]){ openTeam(k); return; } }
+    E=null; EP.hide(); document.title="Matçlar — Dortmund Game Center Admin (maket)"; renderList();
+  };
+  renderSide(4);
+  route();
+})();
+</script>
+</body>
+</html>

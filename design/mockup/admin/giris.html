@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Giriş — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.art{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:48px;background:#1D1038 url(../_img/art/zal.svg) center/cover}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,41,.15),rgba(20,10,41,.92) 80%)}
+.art>*{position:relative;z-index:1}
+.art h2{font-family:var(--head);font-size:clamp(34px,3.6vw,52px);text-transform:uppercase;line-height:1;margin:12px 0 10px}
+.art p{color:#D9CFEE;max-width:420px}
+.pane{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.form{width:min(400px,100%)}
+.form .logo img{height:44px}
+.form h1{font-family:var(--head);font-size:34px;text-transform:uppercase;margin:26px 0 4px}
+.form .lead{color:var(--muted);margin-bottom:26px}
+.f{margin-bottom:16px}
+.pw{position:relative}
+.pw .in{padding-right:48px}
+.pw button{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.pw button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.pw button svg{width:18px;height:18px}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 22px;font-size:13.5px}
+.chk{display:flex;align-items:center;gap:9px;color:var(--muted);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--magenta)}
+.err{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(240,68,82,.1);border:1px solid rgba(240,68,82,.4);color:#FFC2C7;font-size:13.5px;margin-bottom:18px}
+.err svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--red)}
+.go{width:100%}
+.help{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:10px}
+.help svg{width:18px;height:18px;flex:none;color:var(--cyan)}
+.in.bad{border-color:rgba(240,68,82,.7)}
+@media (max-width:900px){
+  .login{grid-template-columns:1fr}
+  .art{display:none}
+  .pane{align-items:flex-start;padding-top:56px}
+}
+</style>
+</head>
+<body class="adm">
+<main class="login">
+  <section class="art" aria-hidden="true">
+    <span class="eyebrow" style="color:#E6DDF5"><i class="sh sh-plus"></i><i class="sh sh-sq"></i><i class="sh sh-tr"></i><i class="sh sh-ci"></i> İdarə paneli</span>
+    <h2>Rezervasiyalar, menyu,<br>kampaniyalar — bir yerdə</h2>
+    <p>Saytdakı hər şeyi proqramçısız dəyiş: yeni set əlavə et, matç yaz, filialda rezervasiyanı bağla.</p>
+  </section>
+  <section class="pane">
+    <form class="form" id="f" novalidate>
+      <a class="logo" href="../index.html" title="Sayta qayıt"><img src="../../../assets/brand/logo.svg" alt="Dortmund Game Center"></a>
+      <h1>Admin girişi</h1>
+      <p class="lead">Davam etmək üçün hesabına daxil ol.</p>
+      <div class="err" id="err" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>
+        <span id="errT">İstifadəçi adı və ya şifrə yanlışdır.</span>
+      </div>
+      <div class="f"><label class="lbl" for="u">İstifadəçi adı</label><input class="in" id="u" autocomplete="username" placeholder="məs. admin1" value="admin1"></div>
+      <div class="f"><label class="lbl" for="p">Şifrə</label>
+        <div class="pw"><input class="in" id="p" type="password" autocomplete="current-password" placeholder="••••••••">
+          <button type="button" id="eye" aria-label="Şifrəni göstər"></button></div></div>
+      <div class="row2"><label class="chk"><input type="checkbox" checked> Bu cihazda yadda saxla</label></div>
+      <button class="btn btn-primary go" type="submit">Daxil ol</button>
+      <div class="help">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
+        <span>Şifrəni unutmusan? Başqa bir admindən <b style="color:#fff">Adminlər</b> bölməsində şifrəni sıfırlamasını xahiş et.</span>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var p=document.getElementById("p"), eye=document.getElementById("eye"), err=document.getElementById("err");
+  function setEye(){ var shown=p.type==="text"; eye.innerHTML=shown?ICON.eyeoff:ICON.eye; eye.setAttribute("aria-label",shown?"Şifrəni gizlət":"Şifrəni göstər"); }
+  setEye(); eye.onclick=function(){ p.type=p.type==="password"?"text":"password"; setEye(); p.focus(); };
+  // demo: ?xeta=1 shows the wrong-password state; ?blok=1 shows the too-many-attempts state
+  var q=new URLSearchParams(location.search);
+  if(q.get("xeta")){ err.hidden=false; p.classList.add("bad"); }
+  if(q.get("blok")){ err.hidden=false; document.getElementById("errT").textContent="Çox sayda yanlış cəhd. 10 dəqiqə sonra yenidən yoxla."; }
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var u=document.getElementById("u");
+    if(!u.value.trim()||!p.value){ err.hidden=false; document.getElementById("errT").textContent="İstifadəçi adı və şifrəni yaz."; (u.value.trim()?p:u).focus(); return; }
+    location.href="index.html"; // mockup: any non-empty password logs in
+  });
+})();
+</script>
+</body>
+</html>

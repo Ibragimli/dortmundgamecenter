@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qalereya — Dortmund Game Center (maket)</title>
+<link rel="icon" href="../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* filters */
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.seg{display:flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{height:40px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.seg button small{font-size:11.5px;font-weight:700;color:var(--faint);background:rgba(255,255,255,.06);padding:2px 7px;border-radius:999px}
+.seg button.on{background:#fff;color:var(--bg)}
+.seg button.on small{background:rgba(23,11,46,0.1);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap;height:40px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);background:var(--bg-2);border:1px solid var(--line)}
+.chips button.on{background:var(--magenta);border-color:var(--magenta);color:#fff}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense;gap:12px}
+.it{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;text-align:left;padding:0}
+.it:not(.placeholder){background:var(--bg-2)}
+.it.w{grid-column:span 2}.it.t{grid-row:span 2}
+.it img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.it:hover img{transform:scale(1.05)}
+.it::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(23,11,46,0.85));opacity:.9;pointer-events:none}
+.it .cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;display:flex;flex-direction:column;gap:2px}
+.it .cap b{font-family:var(--head);font-size:20px;text-transform:uppercase;line-height:1.05}
+.it .cap small{font-size:12px;color:var(--muted);font-weight:600}
+.it .play{position:absolute;inset:0;margin:auto;z-index:1;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.45);transition:transform .2s,background .2s}
+.it:hover .play{transform:scale(1.08);background:var(--magenta);border-color:var(--magenta)}
+.it .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.it .dur{position:absolute;top:12px;right:12px;z-index:1;font-size:11.5px;font-weight:700;background:rgba(23,11,46,0.8);padding:4px 8px;border-radius:8px}
+.it .ph-label{top:12px;left:12px;right:auto;z-index:1;font-size:10px}
+.it:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.empty{display:none;text-align:center;padding:50px 20px;color:var(--muted)}
+.empty.show{display:block}
+.empty b{display:block;font-family:var(--head);font-size:28px;color:#fff;text-transform:uppercase;margin-bottom:6px}
+
+/* follow strip */
+.ig{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.ig .l{display:flex;align-items:center;gap:16px}
+.ig .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#D0289A,#9A6CF0,#3CC8F0);padding:2px;flex:none}
+.ig .av img{width:100%;height:100%;border-radius:50%;background:var(--brand);padding:8px;object-fit:contain}
+.ig b{display:block;font-size:16px}
+.ig span{font-size:13.5px;color:var(--muted)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,6,18,0.94);backdrop-filter:blur(8px);display:none;flex-direction:column;touch-action:pan-y}
+.lb.open{display:flex}
+.lb .top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
+.lb .count{font-size:14px;font-weight:700;color:var(--muted)}
+.lb .x{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:0 80px}
+.lb .media{max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+.lb .media img{max-width:100%;max-height:calc(100vh - 190px);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);user-select:none;-webkit-user-drag:none}
+.lb .ph-box{width:min(820px,80vw);aspect-ratio:16/10;border-radius:18px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+.lb .ph-box b{font-family:var(--head);font-size:clamp(28px,4vw,44px);text-transform:uppercase}
+.lb .ph-box span{color:var(--muted);font-size:14px;max-width:420px}
+.lb .ph-box .play{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.45)}
+.lb .ph-box .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:background .15s}
+.lb .nav:hover{background:rgba(255,255,255,.18)}
+.lb .prev{left:16px}.lb .next{right:16px}
+.lb .bot{padding:14px 20px 22px;text-align:center}
+.lb .bot b{font-family:var(--head);font-size:24px;text-transform:uppercase}
+.lb .bot span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.lb .thumbs{display:flex;gap:8px;justify-content:center;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.lb .thumbs button{width:52px;height:52px;border-radius:10px;overflow:hidden;flex:none;opacity:.45;border:2px solid transparent;background:var(--surface-2)}
+.lb .thumbs button.on{opacity:1;border-color:var(--magenta)}
+.lb .thumbs img{width:100%;height:100%;object-fit:cover}
+
+@media (max-width:960px){.grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:180px}}
+@media (max-width:640px){
+  .filters{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  .seg button{flex:1;justify-content:center;padding:0 6px;gap:5px;font-size:12.5px;min-width:0}
+  .seg button small{font-size:10.5px;padding:1px 5px}
+  .grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:8px}
+  .it.w{grid-column:span 2}
+  .it .cap b{font-size:16px}
+  .it .play{width:46px;height:46px}
+  .it .ph-label{display:none}
+  .ig{flex-direction:column;align-items:stretch;text-align:left}
+  .ig .btn{width:100%}
+  .lb .stage{padding:0 12px}
+  .lb .nav{display:none}
+  .lb .media img{max-height:calc(100vh - 230px)}
+  .lb .ph-box{width:100%}
+  .lb .thumbs{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="../../assets/brand/logo.svg" alt="Dortmund Game Center"></a>
+    <nav class="nav">
+      <a href="menu.html">Menyu</a>
+      <a href="filiallar.html">Filiallar</a>
+      <a href="matclar.html">Matçlar</a>
+      <a href="kampaniyalar.html">Kampaniyalar</a>
+      <a href="qalereya.html" class="on">Qalereya</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil"><button class="on">AZ</button><button>RU</button></div>
+    <a class="btn btn-primary btn-sm" href="rezervasiya.html">Rezervasiya</a>
+    <button class="burger" aria-label="Naviqasiya"><span></span></button>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow"><i class="sh sh-plus"></i><i class="sh sh-sq"></i><i class="sh sh-tr"></i><i class="sh sh-ci"></i> Atmosferi hiss et</span>
+    <h1 class="h">Qalereya</h1>
+    <p class="sub">Otaqlar, zal, matç gecələri və mətbəx — şəkil və videolarla.</p>
+    <div class="filters">
+      <div class="seg" role="tablist" aria-label="Növ" id="seg">
+        <button class="on" data-t="all">Hamısı <small></small></button>
+        <button data-t="photo">Şəkillər <small></small></button>
+        <button data-t="video">Videolar <small></small></button>
+      </div>
+      <div class="chips" id="chips" aria-label="Filial"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty"><b>Hələ material yoxdur</b>Bu filial üçün şəkil və videolar tezliklə əlavə olunacaq.</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="ig">
+      <div class="l"><div class="av"><img src="../../assets/brand/logo-mark.svg" alt=""></div><div><b>@dortmundgamecenter</b><span>Yeni videolar və matç elanları ilk Instagram-da</span></div></div>
+      <a class="btn btn-ghost" href="https://www.instagram.com/dortmundgamecenter/" target="_blank" rel="noopener">Instagram-da izlə</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="cta">
+      <div><h2 class="h">Atmosferi yerində hiss et</h2><p>Bəyəndiyin otağı seç — Zal və ya VIP, 1 dəqiqəyə rezervasiya.</p></div>
+      <a class="btn btn-primary" href="rezervasiya.html" style="height:56px;padding:0 32px">Rezervasiya et</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="../../assets/brand/logo.svg" alt="Dortmund Game Center"><p>Dortmund Game Center &amp; Lounge — <span lang="en">PlayStation</span>, VIP otaqlar, canlı futbol və mətbəx.</p></div>
+    <div><h5>Filiallar</h5><ul><li><b>Bakıxanov</b>(070) 363 09 09</li><li><b>Əhmədli</b>(055) 815 77 99</li><li><b>Xalqlar dostluğu</b>(077) 494 64 94</li></ul></div>
+    <div><h5>Sayt</h5><ul><li><a href="menu.html">Menyu</a></li><li><a href="filiallar.html">Filiallar</a></li><li><a href="matclar.html">Matçlar</a></li><li><a href="kampaniyalar.html">Kampaniyalar</a></li><li><a href="qalereya.html">Qalereya</a></li></ul></div>
+    <div><h5>Bizi izlə</h5><ul><li>Instagram · @dortmundgamecenter</li><li>AZ · RU</li></ul></div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-ghost" href="#" aria-label="Yuxarı" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  <a class="btn btn-primary" href="rezervasiya.html">Rezervasiya et</a>
+</div>
+
+<!-- lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Qalereya baxışı">
+  <div class="top"><span class="count" id="lbCount"></span><button class="x" id="lbX" aria-label="Bağla"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="stage" id="lbStage">
+    <button class="nav prev" id="lbPrev" aria-label="Əvvəlki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+    <div class="media" id="lbMedia"></div>
+    <button class="nav next" id="lbNext" aria-label="Növbəti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="bot"><b id="lbTitle"></b><span id="lbSub"></span><div class="thumbs" id="lbThumbs"></div></div>
+</div>
+
+
+<script src="branches-data.js"></script>
+<script src="menu-data.js"></script>
+<script>
+(function(){
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  var BR={}; BRANCHES.forEach(function(b){BR[b.slug]=b.name;});
+  var FOOD={}; MENU.forEach(function(c){c.items.forEach(function(i){FOOD[i.name]=i;});});
+
+  /* Gallery items. In the real site: uploaded in the admin panel (type, branch, caption, order). */
+  function food(name,size){var i=FOOD[name];return {type:"photo",src:i.img,big:i.imgLg,title:i.name,cat:"Mətbəx",branch:null,size:size||""};}
+  function ph(type,title,cat,branch,size,lang,dur){return {type:type,ph:true,title:title,cat:cat,branch:branch,size:size||"",lang:lang||"az",dur:dur};}
+  var ITEMS=[
+    ph("video","Video tur","Video","ehmedli","w t","az","0:42"),
+    ph("photo","England","VIP otaq","ehmedli","t","en"),
+    food("Set 8"),
+    ph("photo","Belgium","VIP otaq","xalqlar-dostlugu","","en"),
+    ph("photo","Ümumi zal","Zal","bakixanov","w"),
+    food("Pivə 7","t"),
+    ph("video","Matç gecəsi","Video","xalqlar-dostlugu","","az","0:28"),
+    ph("photo","Spain","VIP otaq","bakixanov","","en"),
+    food("Çay dəstgahı"),
+    ph("photo","Bar","Lounge","ehmedli","w"),
+    food("Ət burgeri"),
+    ph("photo","Italy","VIP otaq","xalqlar-dostlugu","t","en"),
+    food("Meyvə assortisi"),
+    ph("video","Video tur","Video","xalqlar-dostlugu","","az","0:35"),
+    ph("photo","Brazil","VIP otaq","bakixanov","","en"),
+    food("Məzə 2","w"),
+    food("Toyuq popkornu"),
+    ph("photo","Fasad","Bina","bakixanov",""),
+    food("Evsayağı limonad","t"),
+    food("Klub sendviçi"),
+    ph("video","Video tur","Video","bakixanov","w","az","0:51"),
+    food("Sezar salatı"),
+    food("Qarışıq çərəz"),
+    food("Şaurma")
+  ];
+
+  var state={t:"all",b:new URLSearchParams(location.search).get("filial")||""};
+  if(state.b && !BR[state.b]) state.b="";
+  var shown=[];
+
+  /* branch chips */
+  var chips='<button data-b="">Bütün filiallar</button>'+BRANCHES.map(function(b){return '<button data-b="'+b.slug+'">'+esc(b.name)+'</button>'}).join("");
+  document.getElementById("chips").innerHTML=chips;
+
+  function centerChip(){var on=document.querySelector("#chips button.on"), row=document.getElementById("chips");
+    if(on) row.scrollLeft=on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2;}
+  if(document.fonts) document.fonts.ready.then(centerChip);
+  function match(i,t,b){return (t==="all"||i.type===t) && (!b||i.branch===b||i.branch===null);}
+  function phStyle(i){ // stand-in illustration per item (shared.css .placeholder + _img/art)
+    var A={"England":"vip-england","Belgium":"vip-belgium","Spain":"vip-spain","Italy":"vip-italy","Brazil":"vip-brazil",
+           "Bar":"bar","Fasad":"facade","Matç gecəsi":"match","Ümumi zal":"zal","Video tur":"zal"};
+    return 'background-image:url(_img/art/'+(A[i.title]||"zal")+'.svg)';
+  }
+  function sub(i){return esc(i.cat)+(i.branch?' · '+esc(BR[i.branch]):'');}
+
+  function render(){
+    document.querySelectorAll("#seg button").forEach(function(x){
+      x.classList.toggle("on",x.dataset.t===state.t);
+      x.querySelector("small").textContent=ITEMS.filter(function(i){return match(i,x.dataset.t,state.b)}).length;
+    });
+    document.querySelectorAll("#chips button").forEach(function(x){x.classList.toggle("on",x.dataset.b===state.b);});
+    centerChip();
+    shown=ITEMS.filter(function(i){return match(i,state.t,state.b)});
+    document.getElementById("grid").innerHTML=shown.map(function(i,k){
+      var cls="it "+(i.size||"")+(i.ph?" placeholder":"");
+      return '<button class="'+cls+'" data-k="'+k+'" style="'+(i.ph?phStyle(i):'')+'" aria-label="'+esc(i.title)+' — böyüt">'+
+        (i.ph?'':'<img loading="lazy" src="'+i.src+'" alt="">')+
+        (i.ph&&i.type==="photo"?'<span class="ph-label">SMM-dən</span>':'')+
+        (i.type==="video"?'<span class="play"></span>'+(i.dur?'<span class="dur">'+i.dur+'</span>':''):'')+
+        '<span class="cap"><b lang="'+(i.lang||"az")+'">'+esc(i.title)+'</b><small>'+sub(i)+'</small></span></button>';
+    }).join("");
+    document.getElementById("empty").classList.toggle("show",!shown.length);
+  }
+  document.getElementById("seg").addEventListener("click",function(e){var b=e.target.closest("button");if(b){state.t=b.dataset.t;render();}});
+  document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(b){state.b=b.dataset.b;render();
+    var u=new URL(location.href); if(state.b) u.searchParams.set("filial",state.b); else u.searchParams.delete("filial"); history.replaceState(null,"",u);}});
+
+  /* lightbox */
+  var lb=document.getElementById("lb"), cur=0, lastFocus=null;
+  function show(k){
+    cur=(k+shown.length)%shown.length; var i=shown[cur];
+    document.getElementById("lbCount").textContent=(cur+1)+" / "+shown.length;
+    document.getElementById("lbMedia").innerHTML = i.ph
+      ? '<div class="ph-box placeholder" style="'+phStyle(i)+'">'+(i.type==="video"?'<span class="play"></span>':'')+'<b lang="'+(i.lang||"az")+'">'+esc(i.title)+'</b><span>'+(i.type==="video"?'Video':'Şəkil')+' SMM agentliyindən gələcək — burada tam ekranda oynayacaq.</span></div>'
+      : '<img src="'+i.big+'" alt="'+esc(i.title)+'">';
+    document.getElementById("lbTitle").textContent=i.title;
+    document.getElementById("lbTitle").lang=i.lang||"az";
+    document.getElementById("lbSub").innerHTML=sub(i);
+    var th=document.getElementById("lbThumbs");
+    th.innerHTML=shown.map(function(s,n){return '<button data-n="'+n+'" class="'+(n===cur?'on':'')+'" aria-label="'+esc(s.title)+'">'+(s.ph?'<span class="placeholder" style="display:block;width:100%;height:100%;'+phStyle(s)+'"></span>':'<img src="'+s.src+'" alt="">')+'</button>'}).join("");
+    var on=th.querySelector(".on"); if(on) th.scrollTo({left:on.offsetLeft-th.clientWidth/2+26,behavior:"smooth"});
+  }
+  function open(k){lastFocus=document.activeElement;lb.classList.add("open");document.body.style.overflow="hidden";show(k);document.getElementById("lbX").focus();}
+  function close(){lb.classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
+  document.getElementById("grid").addEventListener("click",function(e){var b=e.target.closest(".it");if(b)open(+b.dataset.k);});
+  document.getElementById("lbX").addEventListener("click",close);
+  document.getElementById("lbPrev").addEventListener("click",function(){show(cur-1)});
+  document.getElementById("lbNext").addEventListener("click",function(){show(cur+1)});
+  document.getElementById("lbThumbs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(+b.dataset.n);});
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.id==="lbStage")close();});
+  document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;
+    if(e.key==="Escape")close(); else if(e.key==="ArrowRight")show(cur+1); else if(e.key==="ArrowLeft")show(cur-1);});
+  /* swipe */
+  var sx=null;
+  lb.addEventListener("pointerdown",function(e){sx=e.clientX;});
+  lb.addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));});
+
+  render();
+  var sp=new URLSearchParams(location.search);
+  if(sp.get("open")!==null) open(+sp.get("open")||0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Qalereya — Dortmund Game Center Admin (maket)</title>
+<link rel="icon" href="../../../assets/brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+/* home-page strip */
+.homes{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);margin-bottom:14px}
+.homes .tx{min-width:0;flex:1}
+.homes b{display:flex;align-items:center;gap:8px;font-size:14px}
+.homes b svg{width:16px;height:16px;color:var(--yellow);fill:var(--yellow)}
+.homes small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.homes .th{display:flex;gap:6px}
+.homes .th span{width:54px;height:40px;border-radius:8px;background:var(--bg-2) center/cover;border:1px solid var(--line)}
+.homes .th span.e{border-style:dashed;background:none}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile{position:relative;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.tile .im{display:block;aspect-ratio:4/3;background:var(--bg-2) center/cover}
+.tile .cap{display:flex;align-items:center;gap:8px;padding:9px 10px}
+.tile .cap b{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .cap small{color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap}
+.tile .vd{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:7px;background:rgba(15,7,32,.8);font-size:11.5px;font-weight:800}
+.tile .vd svg{width:11px;height:11px}
+.tile .tb{position:absolute;right:8px;top:8px;display:flex;gap:6px;opacity:0;transition:opacity .15s}
+.tile:hover .tb,.tile:focus-within .tb,.tile .tb .on{opacity:1}
+.tile .tb button{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(15,7,32,.8);color:#fff}
+.tile .tb button svg{width:16px;height:16px}
+.tile .tb .st.on{color:var(--yellow)}
+.tile .tb .st.on svg{fill:var(--yellow)}
+.tile .tb:has(.st.on){opacity:1}
+.tile .br{position:absolute;left:8px;bottom:46px;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:rgba(15,7,32,.8);color:#C9B6F7}
+.tile .br.all{color:var(--muted)}
+.tile.off .im{opacity:.35}
+.tile.off .cap b{color:var(--muted)}
+.tile .hid{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:8px;background:rgba(15,7,32,.85)}
+.tile .hid svg{width:15px;height:15px}
+.tile .ck2{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:8px;border:2px solid #fff;background:rgba(15,7,32,.6);display:none;align-items:center;justify-content:center}
+.tile .ck2 svg{width:16px;height:16px;opacity:0}
+.sel .tile .ck2{display:flex}
+.sel .tile .tb,.sel .tile .vd{display:none}
+.sel .tile.picked{outline:3px solid var(--cyan);outline-offset:-3px}
+.sel .tile.picked .ck2{background:var(--cyan);border-color:var(--cyan)}
+.sel .tile.picked .ck2 svg{opacity:1;color:var(--bg)}
+.tile.drop-before{box-shadow:inset 4px 0 0 var(--cyan)}
+.tile.drop-after{box-shadow:inset -4px 0 0 var(--cyan)}
+.bulk{position:sticky;bottom:16px;z-index:25;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 12px;border-radius:16px;background:#2A1757;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px -10px rgba(0,0,0,.7)}
+.bulk b{margin-right:auto;font-size:14px;padding-left:4px}
+/* upload page */
+.dz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:200px;border-radius:18px;border:2px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.02);cursor:pointer;text-align:center;padding:24px;transition:border-color .15s,background .15s}
+.dz:hover,.dz.over{border-color:var(--cyan);background:rgba(60,200,240,.05)}
+.dz svg{width:36px;height:36px;color:var(--cyan)}
+.dz b{font-size:16px}
+.dz small{color:var(--muted);font-size:12.5px}
+.ups{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.up{display:grid;grid-template-columns:96px minmax(0,1fr) 190px 38px;gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.up .pv{position:relative;width:96px;height:72px;border-radius:10px;background:var(--bg-2) center/cover;overflow:hidden}
+.up .pv video{width:100%;height:100%;object-fit:cover}
+.up .pv i{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:rgba(15,7,32,.8)}
+.up .in{height:40px}
+.up .fsel{height:40px;width:100%}
+.up small{display:block;color:var(--faint);font-size:11.5px;margin-top:4px}
+.up.bad{border-color:rgba(240,68,82,.5)}
+/* edit page */
+.big{position:relative;border-radius:16px;overflow:hidden;background:var(--bg-2) center/contain no-repeat;aspect-ratio:16/10;border:1px solid var(--line)}
+.big .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(15,7,32,.75);display:flex;align-items:center;justify-content:center}
+.big .pl svg{width:26px;height:26px;margin-left:4px}
+.big .vd{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:7px;background:rgba(15,7,32,.8)}
+.bigbar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.bigbar small{color:var(--muted);font-size:12.5px;margin-left:auto}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sizes label{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);cursor:pointer;font-size:12.5px;font-weight:700}
+.sizes input{position:absolute;opacity:0;pointer-events:none}
+.sizes label:has(input:checked){border-color:var(--magenta);background:rgba(208,40,154,.1)}
+.sizes label:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+.sizes .gx{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px;gap:3px}
+.sizes .gx i{background:rgba(255,255,255,.14);border-radius:2px}
+.sizes .gx i.m{background:var(--magenta)}
+.brr{display:flex;flex-direction:column;gap:8px}
+.brr label{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);cursor:pointer;font-weight:700;font-size:13.5px}
+.brr label small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.brr input{accent-color:var(--magenta);width:17px;height:17px}
+.brr label:has(input:checked){border-color:rgba(208,40,154,.6);background:rgba(208,40,154,.08)}
+.homeck{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.homeck input{width:18px;height:18px;accent-color:var(--yellow);margin-top:2px}
+.homeck b{display:block}
+.homeck small{color:var(--muted);font-size:12px}
+.homeck:has(input:disabled){opacity:.55;cursor:not-allowed}
+@media (max-width:700px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .tile .tb{opacity:1}
+  .tile .cap small{display:none}
+  .homes .th{display:none}
+  .up{grid-template-columns:72px minmax(0,1fr) 38px}
+  .up .pv{width:72px;height:56px}
+  .up .brc{grid-column:2/3}
+  .sizes{grid-template-columns:repeat(2,1fr)}
+  #topList .btn-ghost span{display:none}
+  #topList .btn-ghost{width:40px;padding:0}
+  .bar2 .tabs{width:100%}
+}
+</style>
+</head>
+<body class="adm" data-page="qalereya">
+<div class="adm-shell">
+  <aside class="side" id="side"></aside>
+  <div class="scrim" id="sideScrim"></div>
+  <main class="main">
+    <div class="top" id="topList">
+      <button class="iconbtn burger" data-burger aria-label="Menyu"></button>
+      <div><h1>Qalereya</h1><div class="sub" id="stats"></div></div>
+      <div class="sp"></div>
+      <a class="btn btn-ghost sm" id="siteLink" href="../qalereya.html" target="_blank" rel="noopener"></a>
+      <a class="btn btn-primary sm" id="newBtn" href="?yukle=1" data-nav></a>
+    </div>
+    <div class="top" id="topEdit" hidden></div>
+
+    <div id="listView">
+      <div class="homes" id="homes"></div>
+      <div class="bar2">
+        <div class="tabs" id="fTabs" role="tablist" aria-label="Növ"></div>
+        <div class="sp"></div>
+        <select class="fsel" id="fBr" aria-label="Filial"></select>
+        <button class="btn btn-ghost sm" id="selBtn" type="button"></button>
+      </div>
+      <div id="gwrap"><div class="grid" id="grid"></div></div>
+      <div class="bulk" id="bulk" hidden></div>
+      <p class="legend" id="legend"></p>
+    </div>
+    <div id="editView" hidden></div>
+  </main>
+</div>
+
+<script src="../branches-data.js"></script>
+<script src="../menu-data.js"></script>
+<script src="admin.js"></script>
+<script>
+(function(){
+  var I=ICON, BR={}, ev=document.getElementById("editView"), E=null, fromList=false, uid=100;
+  BRANCHES.forEach(function(b){BR[b.slug]=b.name;});
+  var FOOD={}; MENU.forEach(function(c){c.items.forEach(function(i){FOOD[i.name]=i;});});
+  var ART={"England":"vip-england","Belgium":"vip-belgium","Spain":"vip-spain","Italy":"vip-italy","Brazil":"vip-brazil","Bar":"bar","Fasad":"facade","Matç gecəsi":"match"};
+  var CATS=["VIP otaq","Zal","Mətbəx","Lounge","Bina","Video","Tədbir"];
+  var SIZES=[["","Adi",[0]],["w","Enli",[0,1]],["t","Hündür",[0,3]],["w t","Böyük",[0,1,3,4]]];
+  /* same items as the public gallery mockup (qalereya.html); rooms/videos are stand-in art until the SMM photos arrive */
+  function food(name,size){var i=FOOD[name];return {type:"photo",src:"../"+i.img,title:i.name,cat:"Mətbəx",branch:null,size:size||"",w:960,h:960,kb:84};}
+  function ph(type,title,cat,branch,size,lang,dur){return {type:type,src:"../_img/art/"+(ART[title]||"zal")+".svg",ph:true,title:title,cat:cat,branch:branch,size:size||"",lang:lang||"az",dur:dur,w:1920,h:1080,kb:type==="video"?18400:640};}
+  var G=[
+    ph("video","Video tur","Video","ehmedli","w t","az","0:42"), ph("photo","England","VIP otaq","ehmedli","t","en"), food("Set 8"),
+    ph("photo","Belgium","VIP otaq","xalqlar-dostlugu","","en"), ph("photo","Ümumi zal","Zal","bakixanov","w"), food("Pivə 7","t"),
+    ph("video","Matç gecəsi","Video","xalqlar-dostlugu","","az","0:28"), ph("photo","Spain","VIP otaq","bakixanov","","en"), food("Çay dəstgahı"),
+    ph("photo","Bar","Lounge","ehmedli","w"), food("Ət burgeri"), ph("photo","Italy","VIP otaq","xalqlar-dostlugu","t","en"),
+    food("Meyvə assortisi"), ph("video","Video tur","Video","xalqlar-dostlugu","","az","0:35"), ph("photo","Brazil","VIP otaq","bakixanov","","en"),
+    food("Məzə 2","w"), food("Toyuq popkornu"), ph("photo","Fasad","Bina","bakixanov",""), food("Evsayağı limonad","t"), food("Klub sendviçi"),
+    ph("video","Video tur","Video","bakixanov","w","az","0:51"), food("Sezar salatı"), food("Qarışıq çərəz"), food("Şaurma")
+  ].map(function(x,k){ x.id="g"+(k+1); x.titleRu=""; x.hidden=false; x.home=false; x.added=Date.now()-(30-k)*864e5*0.7; x.by=["Admin 1","Admin 2","Admin 3"][k%3]; return x; });
+  ["g1","g2","g4","g3","g12","g15"].forEach(function(id){find(id).home=true;});
+  var HOMEMAX=6, f={t:"all",b:""}, sel=null;
+
+  document.querySelector("[data-burger]").innerHTML=I.burger;
+  document.getElementById("siteLink").innerHTML=I.ext+'<span>Saytda bax</span>';
+  document.getElementById("newBtn").innerHTML=I.upload+'<span>Yüklə</span>';
+  document.getElementById("fBr").innerHTML='<option value="">Bütün filiallar</option><option value="-">Ümumi (filialsız)</option>'+BRANCHES.map(function(b){return '<option value="'+b.slug+'">'+esc(b.name)+'</option>'}).join("");
+
+  function find(id){for(var i=0;i<G.length;i++)if(G[i].id===id)return G[i];}
+  function homeCount(){return G.filter(function(g){return g.home&&!g.hidden}).length;}
+  function brName(g){return g.branch?BR[g.branch]:"Ümumi";}
+  function lang(g){return g.lang&&g.lang!=="az"?' lang="'+g.lang+'"':'';}
+  function kb(n){return n>=1024?(n/1024).toFixed(1).replace(".",",")+" MB":n+" KB";}
+
+  /* ---------- list ---------- */
+  function shown(){return G.filter(function(g){
+    var tOk=f.t==="all"?true:f.t==="hidden"?g.hidden:(g.type===f.t);
+    var bOk=!f.b||(f.b==="-"?!g.branch:g.branch===f.b);
+    return tOk&&bOk;});}
+  function renderList(){
+    var src=G.filter(function(g){return !f.b||(f.b==="-"?!g.branch:g.branch===f.b)});
+    var T=[["all","Hamısı"],["photo","Şəkillər"],["video","Videolar"],["hidden","Gizli"]];
+    document.getElementById("fTabs").innerHTML=T.map(function(t){
+      var n=src.filter(function(g){return t[0]==="all"||(t[0]==="hidden"?g.hidden:g.type===t[0])}).length;
+      return '<button role="tab" aria-selected="'+(f.t===t[0])+'" class="'+(f.t===t[0]?'on':'')+'" data-f="'+t[0]+'">'+t[1]+'<small>'+n+'</small></button>';
+    }).join("");
+    var rows=shown();
+    document.getElementById("grid").innerHTML=rows.length?rows.map(function(g){
+      return '<div class="tile'+(g.hidden?' off':'')+(sel&&sel[g.id]?' picked':'')+'" data-id="'+g.id+'" draggable="'+(!sel)+'" tabindex="0" role="button" aria-label="'+esc(g.title)+'">'+
+        '<span class="im" style="background-image:url('+g.src+')"></span>'+
+        (g.type==="video"?'<span class="vd">'+I.play+(g.dur||"")+'</span>':'')+
+        (g.hidden?'<span class="hid">'+I.eyeoff+'Gizli</span>':'')+
+        '<span class="br'+(g.branch?'':' all')+'">'+esc(brName(g))+'</span>'+
+        '<span class="ck2">'+I.check+'</span>'+
+        '<span class="tb"><button type="button" class="st'+(g.home?' on':'')+'" data-act="home" aria-pressed="'+g.home+'" title="Ana səhifədə göstər" aria-label="Ana səhifədə göstər">'+I.star+'</button>'+
+          '<button type="button" data-act="more" data-pop aria-label="Daha çox" aria-haspopup="menu">'+I.more+'</button></span>'+
+        '<div class="cap"><b'+lang(g)+'>'+esc(g.title)+'</b><small>'+esc(g.cat)+'</small></div></div>';
+    }).join(""):'<div class="empty" style="grid-column:1/-1"><b>Material yoxdur</b>Bu filtrdə şəkil və ya video tapılmadı.</div>';
+    document.getElementById("gwrap").className=sel?"sel":"";
+    var hs=G.filter(function(g){return g.home&&!g.hidden}), hc=hs.length;
+    var th=hs.map(function(g){return '<span style="background-image:url('+g.src+')" title="'+esc(g.title)+'"></span>'}).join("");
+    for(var k=hc;k<HOMEMAX;k++) th+='<span class="e"></span>';
+    document.getElementById("homes").innerHTML='<div class="tx"><b>'+I.star+'Ana səhifədə: '+hc+' / '+HOMEMAX+'</b><small>Ulduzla seçilən materiallar ana səhifənin qalereya zolağında, bu sıra ilə görünür.</small></div><div class="th">'+th+'</div>';
+    var ph=G.filter(function(g){return g.type==="photo"}).length;
+    document.getElementById("stats").textContent=G.length+" material · "+ph+" şəkil · "+(G.length-ph)+" video";
+    document.getElementById("selBtn").innerHTML=sel?'Bitir':I.check+'<span>Seç</span>';
+    document.getElementById("legend").innerHTML=I.grip+'Sıranı sürükləyərək dəyiş — saytda da belə düzülür. “Ümumi” materiallar (məs. yeməklər) hər filialın qalereyasında görünür.';
+    renderBulk();
+  }
+  function renderBulk(){
+    var b=document.getElementById("bulk"); if(!sel){ b.hidden=true; return; }
+    var n=Object.keys(sel).length; b.hidden=false;
+    b.innerHTML='<b>'+n+' seçildi</b>'+
+      '<select class="fsel" id="bBr" aria-label="Filiala köçür"'+(n?'':' disabled')+'><option value="">Filiala köçür…</option><option value="-">Ümumi (filialsız)</option>'+BRANCHES.map(function(x){return '<option value="'+x.slug+'">'+esc(x.name)+'</option>'}).join("")+'</select>'+
+      '<button class="btn btn-ghost sm" data-bulk="hide"'+(n?'':' disabled')+'>'+I.eyeoff+'<span>Gizlət</span></button>'+
+      '<button class="btn btn-ghost sm" data-bulk="show"'+(n?'':' disabled')+'>'+I.eye+'<span>Göstər</span></button>'+
+      '<button class="btn btn-bad sm" data-bulk="del"'+(n?'':' disabled')+'>'+I.trash+'<span>Sil</span></button>';
+  }
+  function picked(){return Object.keys(sel).map(find);}
+  function snap(list){return list.map(function(g){return {g:g,b:g.branch,h:g.hidden,k:G.indexOf(g)}});}
+  document.getElementById("bulk").addEventListener("click",function(e){
+    var a=e.target.closest("[data-bulk]"); if(!a) return; var L=picked(), s=snap(L);
+    if(a.dataset.bulk==="hide"||a.dataset.bulk==="show"){ var hd=a.dataset.bulk==="hide"; L.forEach(function(g){g.hidden=hd}); sel=null; renderList();
+      toastUndo(L.length+" material "+(hd?"gizlədildi":"saytda göstərilir"),function(){s.forEach(function(x){x.g.hidden=x.h});renderList();}); }
+    if(a.dataset.bulk==="del") ask(L.length+" material silinsin?","Seçilmiş şəkil və videolar saytdan və serverdən silinəcək.","Sil",true).then(function(ok){
+      if(!ok) return; L.forEach(function(g){G.splice(G.indexOf(g),1)}); sel=null; renderList();
+      toastUndo(L.length+" material silindi",function(){s.sort(function(a,b){return a.k-b.k}).forEach(function(x){G.splice(x.k,0,x.g)});renderList();}); });
+  });
+  document.getElementById("bulk").addEventListener("change",function(e){
+    if(e.target.id!=="bBr"||!e.target.value) return; var v=e.target.value==="-"?null:e.target.value, L=picked(), s=snap(L);
+    L.forEach(function(g){g.branch=v}); sel=null; renderList();
+    toastUndo(L.length+" material → "+(v?BR[v]:"Ümumi"),function(){s.forEach(function(x){x.g.branch=x.b});renderList();});
+  });
+  document.getElementById("selBtn").addEventListener("click",function(){ sel=sel?null:{}; renderList(); });
+  document.getElementById("fBr").addEventListener("change",function(e){ f.b=e.target.value; renderList(); });
+  function toggleHome(g){
+    if(!g.home&&homeCount()>=HOMEMAX){ toast("Ana səhifədə artıq "+HOMEMAX+" material var — əvvəl birini çıxar"); return; }
+    g.home=!g.home; renderList(); toastUndo(g.home?"Ana səhifəyə əlavə edildi":"Ana səhifədən çıxarıldı",function(){g.home=!g.home;renderList();});
+  }
+  function openTile(t){ var g=find(t.dataset.id); if(sel){ if(sel[g.id]) delete sel[g.id]; else sel[g.id]=1; renderList(); return; } fromList=true; go("?media="+g.id); }
+  document.addEventListener("click",function(e){
+    var nav=e.target.closest("[data-nav]");
+    if(nav&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); EP.guard(function(){ fromList=!EP.active; go(nav.getAttribute("href")); }); return; }
+    if(EP.active) return;
+    var fb=e.target.closest("[data-f]"); if(fb){ f.t=fb.dataset.f; renderList(); return; }
+    var a=e.target.closest("[data-act]"), t=e.target.closest(".tile");
+    if(a&&t){ var g=find(t.dataset.id);
+      if(a.dataset.act==="home") toggleHome(g);
+      if(a.dataset.act==="more") popMenu(t,[["edit","edit","Redaktə et"],["vis",g.hidden?"eye":"eyeoff",g.hidden?"Saytda göstər":"Gizlət"],["first","up","Ən əvvələ köçür"],"hr",["del","trash","Sil",1]],function(m){
+        if(m==="edit"){ fromList=true; go("?media="+g.id); }
+        if(m==="vis"){ g.hidden=!g.hidden; renderList(); toastUndo(g.hidden?"Gizlədildi":"Saytda göstərilir",function(){g.hidden=!g.hidden;renderList();}); }
+        if(m==="first"){ var k=G.indexOf(g); G.splice(k,1); G.unshift(g); renderList(); toastUndo("Ən əvvələ köçürüldü",function(){G.splice(0,1);G.splice(k,0,g);renderList();}); }
+        if(m==="del") del(g);
+      });
+      return; }
+    if(t) openTile(t);
+  });
+  document.addEventListener("keydown",function(e){ var t=e.target.closest&&e.target.closest(".tile"); if(t&&!EP.active&&(e.key==="Enter"||e.key===" ")&&e.target===t){ e.preventDefault(); openTile(t); } });
+  sortable(document.getElementById("grid"),".tile",function(a,b,after){ if(sel) return; moveItem(G,find(a),find(b),after); renderList(); toast("Sıra yeniləndi"); });
+  function del(g){
+    ask3("Material silinsin?","“"+esc(g.title)+"” saytdan və serverdən silinəcək. Saxlamaq, amma göstərməmək üçün <b style='color:#fff'>gizlət</b>.",
+      [["cancel","Ləğv et","btn-ghost"],["hide","Gizlət","btn-ghost"],["del","Sil","btn-bad"]]).then(function(r){
+      if(!r) return;
+      if(r.a==="hide"){ g.hidden=true; leaveTo(); toast("Gizlədildi"); }
+      if(r.a==="del"){ var k=G.indexOf(g); G.splice(k,1); leaveTo(); toastUndo("Material silindi",function(){G.splice(k,0,g);renderList();}); }
+    });
+  }
+  function leaveTo(){ if(EP.active){ EP.dirty=false; backToList(); } else renderList(); }
+  function backToList(){ if(fromList){ fromList=false; history.back(); } else go("qalereya.html"); }
+
+  /* ---------- edit page ---------- */
+  function brRadios(name,cur){
+    return '<div class="brr"><label><input type="radio" name="'+name+'" value=""'+(cur?'':' checked')+'><span>Ümumi<small>Hər filialın qalereyasında görünür (məs. yeməklər)</small></span></label>'+
+      BRANCHES.map(function(b){return '<label><input type="radio" name="'+name+'" value="'+b.slug+'"'+(cur===b.slug?' checked':'')+'><span>'+esc(b.name)+'<small>Yalnız bu filialın qalereyasında və səhifəsində</small></span></label>'}).join("")+'</div>';
+  }
+  function openEdit(g){
+    E={g:g,src:g.src};
+    var vid=g.type==="video";
+    var main='<div class="fgrp"><h4>'+(vid?I.play:I.img)+(vid?'Video':'Şəkil')+'</h4><div class="big" id="gBig" style="background-image:url('+g.src+')">'+(vid?'<span class="pl">'+I.play+'</span><span class="vd">'+(g.dur||"")+'</span>':'')+'</div>'+
+        '<div class="bigbar"><label class="btn btn-ghost xs" style="cursor:pointer">'+I.upload+'<span>Faylı dəyiş</span><input type="file" id="gFile" accept="'+(vid?'video/*':'image/*')+'" hidden></label>'+
+        '<small>'+(vid?'Saytda səssiz başlayır; poster — ilk kadr':'Avtomatik kiçildilir: 1600 px + miniatür')+'</small></div></div>'+
+      '<div class="fgrp"><h4>'+I.edit+'Yazı</h4>'+langBlock("gT","Başlıq",g.title,g.titleRu,false,"Tam ekranda şəklin altında görünür")+
+        '<div class="g2"><div class="fl" style="margin:0"><label class="lbl" for="gCat">Növ</label><select class="fsel" id="gCat" style="width:100%">'+CATS.map(function(c){return '<option'+(g.cat===c?' selected':'')+'>'+c+'</option>'}).join("")+'</select></div>'+
+        '<div class="fl" style="margin:0"><label class="lbl" for="gLang">Başlığın dili</label><select class="fsel" id="gLang" style="width:100%"><option value="az"'+(g.lang!=="en"?' selected':'')+'>Azərbaycanca</option><option value="en"'+(g.lang==="en"?' selected':'')+'>İngiliscə (England, Spain…)</option></select></div></div>'+
+        '<p class="hint">Dil böyük hərflərin düzgün yazılması üçündür: England → ENGLAND (İ yox).</p></div>'+
+      '<div class="fgrp"><h4>'+I.pin+'Harada görünür</h4>'+brRadios("gBr",g.branch)+'</div>'+
+      '<div class="fgrp"><h4>'+I.layers+'Şəbəkədə ölçü</h4><div class="sizes">'+SIZES.map(function(s){
+        return '<label><input type="radio" name="gS" value="'+s[0]+'"'+(g.size===s[0]?' checked':'')+'><span class="gx">'+[0,1,2,3,4,5].map(function(k){return '<i'+(s[2].indexOf(k)>=0?' class="m"':'')+'></i>'}).join("")+'</span>'+s[1]+'</label>'}).join("")+'</div>'+
+        '<p class="hint">Telefonda hamısı eyni ölçüdə görünür. Enli/böyük kartları az işlət — 4–6 materialdan biri.</p></div>';
+    var hc=homeCount(), full=!g.home&&hc>=HOMEMAX;
+    var side='<div class="fgrp"><h4>'+I.eye+'Saytda</h4><div class="states">'+
+        '<label><input type="radio" name="gV" value="show"'+(g.hidden?'':' checked')+'>Göstər<small>Qalereyada və filial səhifəsində</small></label>'+
+        '<label><input type="radio" name="gV" value="hide"'+(g.hidden?' checked':'')+'>Gizli<small>Serverdə qalır, saytda görünmür</small></label></div></div>'+
+      '<div class="fgrp"><label class="homeck"><input type="checkbox" id="gHome"'+(g.home?' checked':'')+(full?' disabled':'')+'><span><b>Ana səhifədə göstər</b><small>'+(full?'Zolaq doludur ('+hc+'/'+HOMEMAX+') — əvvəl birini çıxar.':'Qalereya zolağında, '+hc+'/'+HOMEMAX+' yer tutulub.')+'</small></span></label></div>'+
+      '<div class="fgrp"><h4>'+I.note+'Fayl</h4><dl class="kvs"><dt>Növ</dt><dd>'+(vid?'Video · MP4':'Şəkil · WEBP')+'</dd><dt>Ölçü</dt><dd>'+g.w+' × '+g.h+'</dd>'+(vid?'<dt>Müddət</dt><dd>'+g.dur+'</dd>':'')+
+        '<dt>Həcm</dt><dd>'+kb(g.kb)+'</dd><dt>Yüklənib</dt><dd>'+AZD.rel(g.added)+' · '+g.by+'</dd></dl>'+(g.ph?'<p class="hint" style="margin-top:10px">Bu, müvəqqəti illüstrasiyadır — real şəkil SMM agentliyindən gələcək.</p>':'')+'</div>'+
+      '<button type="button" class="danger" data-a="del">'+I.trash+'Materialı sil</button>';
+    EP.show({back:"qalereya.html",crumb:"Qalereya",kicker:vid?"Video":"Şəkil",title:esc(g.title),docTitle:g.title,main:main,side:side,focus:false,
+      onAction:function(a){ if(a==="save") save(); if(a==="del") del(E.g); },onLeave:backToList});
+    document.getElementById("epTitle").setAttribute("lang",g.lang||"az");
+  }
+  ev.addEventListener("input",function(e){ if(E&&E.g&&e.target.id==="gTAz") document.getElementById("epTitle").textContent=e.target.value||"—"; });
+  ev.addEventListener("change",function(e){
+    if(E&&E.g&&e.target.id==="gLang") document.getElementById("epTitle").setAttribute("lang",e.target.value);
+    if(e.target.id!=="gFile"||!e.target.files[0]) return;
+    var u=URL.createObjectURL(e.target.files[0]); E.src=u; document.getElementById("gBig").style.backgroundImage="url("+u+")"; toast("Yeni fayl seçildi — yadda saxlayanda yüklənəcək");
+  });
+  function save(){
+    clearErrs(ev); var g=E.g, t=val("gTAz");
+    if(!t){ showAz("gT"); firstErr(fieldErr("gTAz","Başlıq lazımdır — tam ekranda və ekran oxuyucularda işlədilir.")); return; }
+    g.title=t; g.titleRu=val("gTRu"); g.cat=val("gCat"); g.lang=val("gLang"); g.src=E.src;
+    g.branch=(ev.querySelector("input[name=gBr]:checked").value)||null; g.size=ev.querySelector("input[name=gS]:checked").value;
+    g.hidden=ev.querySelector("input[name=gV]:checked").value==="hide"; g.home=document.getElementById("gHome").checked;
+    EP.dirty=false; backToList(); toast("Yadda saxlandı — saytda yeniləndi");
+  }
+
+  /* ---------- upload page ---------- */
+  var U=[];
+  function openUpload(){
+    U=[]; E={up:true};
+    var main='<label class="dz" id="dz">'+I.upload+'<b>Faylları bura at və ya seç</b><small>Şəkil: JPG, PNG, WEBP, HEIC · Video: MP4, MOV (60 MB-a qədər)<br>Bir dəfəyə çox fayl seçmək olar</small>'+
+        '<input type="file" id="upIn" accept="image/*,video/*" multiple hidden></label>'+
+      '<div class="ups" id="ups"></div>';
+    var side='<div class="fgrp"><h4>'+I.pin+'Hamısı üçün filial</h4><select class="fsel" id="upBr" style="width:100%"><option value="">Ümumi (hər filialda)</option>'+
+        BRANCHES.map(function(b){return '<option value="'+b.slug+'">'+esc(b.name)+'</option>'}).join("")+'</select><p class="hint">Hər fayl üçün ayrıca da dəyişmək olar.</p></div>'+
+      '<div class="fgrp"><h4>'+I.eye+'Yükləndikdən sonra</h4><div class="states">'+
+        '<label><input type="radio" name="upV" value="show" checked>Dərhal göstər<small>Qalereyanın əvvəlinə düşür</small></label>'+
+        '<label><input type="radio" name="upV" value="hide">Gizli saxla<small>Əvvəl yoxlayım, sonra açım</small></label></div></div>'+
+      '<div class="info blue">'+I.img+'<span>Şəkillər avtomatik kiçildilir və sıxılır (orijinal saxlanılır). Telefondan çəkilmiş şəkillərin yönü özü düzəlir.</span></div>';
+    EP.show({back:"qalereya.html",crumb:"Qalereya",kicker:"Yükləmə",title:"Şəkil və video yüklə",docTitle:"Yüklə",main:main,side:side,saveLabel:"Əlavə et",focus:false,
+      onAction:function(a){ if(a==="save") addAll(); },onLeave:backToList});
+    renderUps();
+  }
+  function renderUps(){
+    var box=document.getElementById("ups"); if(!box) return;
+    box.innerHTML=U.map(function(u,k){
+      return '<div class="up'+(u.err?' bad':'')+'" data-k="'+k+'"><div class="pv" style="'+(u.type==="photo"?'background-image:url('+u.url+')':'')+'">'+(u.type==="video"?'<video src="'+u.url+'" muted preload="metadata"></video>':'')+'<i>'+(u.type==="video"?'Video':'Şəkil')+'</i></div>'+
+        '<div><input class="in" data-u="t" value="'+esc(u.title)+'" placeholder="Başlıq (məs. England otağı)" aria-label="Başlıq"><small>'+esc(u.name)+' · '+kb(Math.round(u.size/1024))+(u.err?' · <b style="color:#FF9AA2">'+u.err+'</b>':'')+'</small></div>'+
+        '<div class="brc"><select class="fsel" data-u="b" aria-label="Filial"><option value="">Ümumi</option>'+BRANCHES.map(function(b){return '<option value="'+b.slug+'"'+(u.branch===b.slug?' selected':'')+'>'+esc(b.name)+'</option>'}).join("")+'</select></div>'+
+        '<button type="button" class="iconbtn" data-u="rm" aria-label="Siyahıdan çıxar">'+I.x+'</button></div>';
+    }).join("");
+    var ok=U.filter(function(u){return !u.err}).length;
+    EP.setActs('<button type="button" class="btn btn-ghost sm" data-a="cancel">Ləğv et</button><button type="button" class="btn btn-primary sm" data-a="save"'+(ok?'':' disabled')+'>'+I.check+'<span>'+(ok?ok+' materialı əlavə et':'Əlavə et')+'</span></button>');
+  }
+  function addFiles(files){
+    var br=val("upBr");
+    [].forEach.call(files,function(fl){
+      var vid=/^video\//.test(fl.type), img=/^image\//.test(fl.type);
+      var u={name:fl.name,size:fl.size,type:vid?"video":"photo",url:URL.createObjectURL(fl),title:fl.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "),branch:br};
+      if(!vid&&!img) u.err="bu fayl növü dəstəklənmir"; else if(vid&&fl.size>60*1048576) u.err="60 MB-dan böyükdür";
+      U.push(u);
+    });
+    EP.markDirty(); renderUps();
+  }
+  ev.addEventListener("change",function(e){
+    if(!E||!E.up) return;
+    if(e.target.id==="upIn"){ addFiles(e.target.files); e.target.value=""; }
+    if(e.target.id==="upBr"){ U.forEach(function(u){u.branch=e.target.value}); renderUps(); }
+    var r=e.target.closest(".up"); if(r&&e.target.dataset.u==="b") U[+r.dataset.k].branch=e.target.value;
+  });
+  ev.addEventListener("input",function(e){ var r=e.target.closest(".up"); if(E&&E.up&&r&&e.target.dataset.u==="t") U[+r.dataset.k].title=e.target.value; });
+  ev.addEventListener("click",function(e){ var b=e.target.closest('[data-u="rm"]'); if(!b) return; U.splice(+b.closest(".up").dataset.k,1); renderUps(); });
+  ["dragenter","dragover"].forEach(function(n){ ev.addEventListener(n,function(e){ var d=e.target.closest("#dz"); if(!d) return; e.preventDefault(); d.classList.add("over"); }); });
+  ev.addEventListener("dragleave",function(e){ var d=e.target.closest("#dz"); if(d) d.classList.remove("over"); });
+  ev.addEventListener("drop",function(e){ var d=e.target.closest("#dz"); if(!d) return; e.preventDefault(); d.classList.remove("over"); addFiles(e.dataTransfer.files); });
+  function addAll(){
+    var ok=U.filter(function(u){return !u.err}); if(!ok.length) return;
+    var hide=ev.querySelector("input[name=upV]:checked").value==="hide";
+    ok.slice().reverse().forEach(function(u){
+      G.unshift({id:"g"+(uid++),type:u.type,src:u.type==="video"?"../_img/art/zal.svg":u.url,title:u.title||"Material",titleRu:"",cat:u.type==="video"?"Video":"Zal",branch:u.branch||null,size:"",lang:"az",dur:u.type==="video"?"0:30":"",w:1600,h:1200,kb:Math.round(u.size/1024),hidden:hide,home:false,added:Date.now(),by:"Admin 1"});
+    });
+    EP.dirty=false; backToList(); toast(ok.length+" material əlavə edildi"+(hide?" — gizli vəziyyətdədir":" — qalereyanın əvvəlində"));
+  }
+
+  window.route=function(){
+    var p=new URLSearchParams(location.search), m=p.get("media");
+    if(p.get("yukle")){ openUpload(); return; }
+    if(m&&find(m)){ openEdit(find(m)); return; }
+    E=null; EP.hide(); document.title="Qalereya — Dortmund Game Center Admin (maket)"; renderList();
+  };
+  renderSide(4);
+  route();
+})();
+</script>
+</body>
+</html>
